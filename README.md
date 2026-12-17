@@ -1,6 +1,6 @@
 # Uniform Approximate Equilibria in Four-Player and General Quitting Games
 
-**Preprint, Lean 4.14.0 Kernel Formalization, and 34-Check Machine-Verification Suite**
+**Preprint, Lean 4.14.0 Kernel Formalization, and 35-Check Machine-Verification Suite**
 
 Companion repository to the working preprint:
 
@@ -19,7 +19,7 @@ Companion repository to the working preprint:
 2. **All-$n$ Existence Ladder & Multistate Cycle Lift (Sections 3–4)**
    - **Condition `(A)` & Positive-Index Criterion `(P)` (`thm:condA-critP`)**
    - **Protected-Player Theorem (`thm:sp33-ext`)**: Arbitrary protected subset $B \subseteq N$ with $m_b \ge s_b$ under uniform condition `(U)` (no acyclicity required).
-   - **Dynamic-Floor & Closed Upper-Set Existence Theorems (`thm:wave4a-dynfloor`, `thm:upper-set`, `thm:open-595-family`)**: Successive floor lifts $f^0 \le \dots \le f^p \le s$ and arbitrary closed upper-set invariance (polyhedral and disjunctive floors), strictly separated from rectangular chains and closing a **full-dimensional $60$-parameter open existence family** (plus arbitrary solo translations) on residual Graph~$595$ where all four players satisfy $m_i < s_i$ and every rectangular chain retains $\omega > 79/10000$.
+   - **Dynamic-Floor, Closed Upper-Set & Polyhedral Half-Space Existence Theorems (`thm:wave4a-dynfloor`, `thm:upper-set`, `thm:polyhedral-halfspace`, `thm:core4-open-ball`, `thm:open-595-family`)**: Successive floor lifts $f^0 \le \dots \le f^p \le s$, arbitrary closed upper-set invariance (closing a **full-dimensional $60$-parameter open ball** on residual Graph~$595$), and an explicit all-$n$ **polyhedral half-space criterion** via $\sum_i w_i(Q_i-s_i)=\sum_A P_q(A)c_A(w)$ closing a **full-dimensional $60$-parameter open existence ball on strongly connected `Core4` (Graph~$625$)** where every game has **no extinction, no stationary equilibrium (`65` interval Bernstein boxes), no expanding continuous drift**, all $m_i < s_i$, mutual pair bonus, defeats every rectangular Wave 4A chain ($\omega > 9/1000$) and all six pairwise disjunctive upper sets, yet satisfies $d_* = 0$ unconditionally.
    - **Small-Coalition Subgame Lifting (`thm:subgame-lift`)**: Lifts any solvable subcoalition $S \subsetneq N$ (in particular $|S| \le 3$) to $d_*(\Gamma) = 0$ under outsider deterrence, regardless of internal collisions.
    - **Multistate Retry-Cycle Upper-Set Lift (`thm:sp71-cycle`, `thm:multistate-upper-set`)**: Lifts closed upper-set chains to $d$-phase deterministic retry cycles and finite transient-to-cycle Markov kernels without external stopping theorems, strictly separated from static and rectangular phase chains on a two-phase retry game (`thm:open-595-family`).
    - **Fixed-Prefix Criterion (`thm:fixed-prefix`)**, **Schur-Complement Local Support-Switching Lemma (`thm:sp41-switch`)**, **Core4 Unbounded-$a$ Bridge (`thm:core4-unbounded`)**, **`HF5` 8/8 Closure**, and outward-rounded corner-homoclinic returns.
@@ -37,8 +37,8 @@ Companion repository to the working preprint:
 ## Repository Structure
 
 - [`paper/`](paper/) — Self-contained pure-ASCII arXiv-ready LaTeX source (`main.tex`, Sections 1–6, `references.bib`) and compiled PDF ([`paper/main.pdf`](paper/main.pdf)).
-- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **17/17** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
-- [`verification/`](verification/) — Reproducible **34-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
+- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **18/18** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
+- [`verification/`](verification/) — Reproducible **35-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
 
 ---
 
@@ -49,7 +49,7 @@ Companion repository to the working preprint:
 pip install -r requirements.txt
 ```
 
-### 2. Lean 4.14.0 Kernel Formalization (17/17 Theorems, 0 `sorry`)
+### 2. Lean 4.14.0 Kernel Formalization (18/18 Theorems, 0 `sorry`)
 Requires [Lean 4.14.0](https://github.com/leanprover/elan) (`lake` on `PATH` or `ELAN_HOME` set):
 ```bash
 cd lean4
@@ -60,12 +60,12 @@ Or via the wrapper:
 python verification/verify_lean4_quitting_4p.py
 ```
 
-### 3. Master 34-Check Certification Suite
+### 3. Master 35-Check Certification Suite
 ```bash
-# Run all 34 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
+# Run all 35 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
 python verification/run_all_line3_certifications.py
 
-# Run the recent core checks #23-#34 (SP1 218-digraphs, Waves 2-7, Lean 4.14.0) in ~80 seconds
+# Run the recent core checks #23-#35 (SP1 218-digraphs, Waves 2-8, Lean 4.14.0) in ~85 seconds
 python verification/run_all_line3_certifications.py --from 23
 ```
 

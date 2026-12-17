@@ -1456,6 +1456,60 @@ theorem wave7b_multistate_block_induction
     rw [hpow] at h3
     exact OrderedField.le_trans h2 (OrderedField.add_le_add_left h3 t)
 
+/-- Finite sum `∑_{m=0}^{n-1} f m` over an ordered field. -/
+def ksum (f : Nat → K) : Nat → K
+  | 0 => 𝟎
+  | n + 1 => ksum f n + f n
+
+theorem ksum_le_ksum (f g : Nat → K) :
+    ∀ n : Nat, (∀ m : Nat, m < n → f m ≤ g m) → ksum f n ≤ ksum g n
+  | 0, _ => OrderedField.le_refl 𝟎
+  | n + 1, h => by
+    unfold ksum
+    have ih := ksum_le_ksum f g n (fun m hm => h m (Nat.lt_succ_of_lt hm))
+    have hlast := h n (Nat.lt_succ_self n)
+    exact add_le_add ih hlast
+
+theorem ksum_const_mul (c : K) (p : Nat → K) :
+    ∀ n : Nat, ksum (fun m => p m * c) n = ksum p n * c
+  | 0 => by unfold ksum; rw [zero_mul]
+  | n + 1 => by
+    unfold ksum
+    rw [ksum_const_mul c p n, right_distrib]
+
+/- =========================================================================
+   THEOREM 18 (Wave 8B Lemma 8B.1 / Theorem 8B.1): All-n Polyhedral
+   Half-Space Upper-Set Invariance Bound
+   For arbitrary finite n players and M exit subsets:
+     1) If p m ≥ 0, ∑_{m<M} p m = 1, and every weighted joining surplus
+        c m ≥ -theta, then ∑_{m<M} p m * c m ≥ -theta.
+     2) If w i ≥ 0 and B i ≥ Q i for all i < n, and ∑_{i<n} w i * (Q i - s i)
+        ≥ -theta, then ∑_{i<n} w i * (B i - s i) ≥ -theta.
+   ========================================================================= -/
+theorem wave8b_polyhedral_halfspace_invariance
+    (p c : Nat → K) (M : Nat) (theta : K)
+    (hp : ∀ m : Nat, m < M → 𝟎 ≤ p m)
+    (hsum : ksum p M = 𝟏)
+    (hc : ∀ m : Nat, m < M → -theta ≤ c m)
+    (w B Q s : Nat → K) (n : Nat)
+    (hw : ∀ i : Nat, i < n → 𝟎 ≤ w i)
+    (hBQ : ∀ i : Nat, i < n → Q i ≤ B i)
+    (hident : ksum (fun i => w i * (Q i - s i)) n = ksum (fun m => p m * c m) M) :
+    -theta ≤ ksum (fun i => w i * (B i - s i)) n := by
+  have h1 : ksum (fun m => p m * (-theta)) M ≤ ksum (fun m => p m * c m) M :=
+    ksum_le_ksum (fun m => p m * (-theta)) (fun m => p m * c m) M
+      (fun m hm => mul_le_mul_of_nonneg_left (hc m hm) (hp m hm))
+  rw [ksum_const_mul (-theta) p M, hsum, one_mul] at h1
+  rw [← hident] at h1
+  have h2 : ksum (fun i => w i * (Q i - s i)) n ≤ ksum (fun i => w i * (B i - s i)) n :=
+    ksum_le_ksum (fun i => w i * (Q i - s i)) (fun i => w i * (B i - s i)) n
+      (fun i hi => by
+        have hsub : Q i - s i ≤ B i - s i := by
+          rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+          exact add_le_add_right (hBQ i hi) (-s i)
+        exact mul_le_mul_of_nonneg_left hsub (hw i hi))
+  exact OrderedField.le_trans h1 h2
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1476,5 +1530,6 @@ end OrderedFieldLemmas
 #print axioms wave6_singleton_chord_curvature_beats_8gap
 #print axioms wave7a_leaf_diff_convex_combination_lower
 #print axioms wave7b_multistate_block_induction
+#print axioms wave8b_polyhedral_halfspace_invariance
 
 end Quitting4P

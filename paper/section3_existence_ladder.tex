@@ -378,6 +378,87 @@ the disjunctive upper set $F=K\cap\{\max(v_0,v_1)\ge0\}$ satisfies
 $B(q,v)\in F$ everywhere on $K$ and eliminates the unique admissible
 triple support, proving $d_*=0$ unconditionally.
 
+\begin{theorem}[All-$n$ polyhedral half-space criterion]%
+\label{thm:polyhedral-halfspace}
+Fix a nonzero weight vector $w\in\R_{\ge0}^n\setminus\{0\}$ with support
+$W=\{i:w_i>0\}$, $\theta\ge0$, and $\sigma>0$, and define the finite
+joining surplus $c_A(w):=\sum_{i\in N}w_i(r_i(A\cup\{i\})-s_i)$ for
+every $A\subseteq N$. Then for every independent profile $q\in[0,1]^n$
+and every $y\in K$,
+\[
+ \sum_{i\in N}w_i\bigl(B_i(q,y)-s_i\bigr)
+ \ge\sum_{i\in N}w_i\bigl(Q_i(q)-s_i\bigr)
+ =\sum_{A\subseteq N}P_q(A)\,c_A(w)
+ \ge\min_{A\subseteq N}c_A(w).
+\]
+Consequently, if $c_A(w)\ge-\theta$ for all $A\subseteq N$, and if for
+every $\epsilon>0$ there exists $\eta\in(0,\sigma/2)$ such that every
+admissible regular positive profile with support $T$ satisfying
+$\sum_{j\in W\cap T}w_j(H_j-s_j)+\sum_{k\in W\setminus T}w_k(U_k-s_k)
+\ge-\theta-(\sum_{i\in W}w_i)\eta$ (or $H_j\ge s_j-\eta$ for all
+$j\in T$) obeys $\min_{j\in T}(Q_j-s_j)\le\epsilon$, then $d_*=0$ and an
+ordinary uniform Nash equilibrium payoff exists.
+\end{theorem}
+\begin{proof}
+Under $A\sim P_q$, player $i$'s action is independent of $S=A\setminus\{i\}$
+and $A\cup\{i\}=S\cup\{i\}$, giving $\E[r_i(A\cup\{i\})]=Q_i(q)$.
+Summing with weights $w_i\ge0$ proves the identity, and $B_i(q,y)\ge Q_i(q)$
+gives global invariance of $F_{w,\theta}=K\cap\{\sum_i w_i(v_i-s_i)\ge-\theta\}$
+(machine-verified in Lean~4.14.0). For any small-branch witness in
+$\mathcal A_\sigma(F_{w,\theta})$ with $\kappa<\eta/2$, $y_i-w_i^{\rm pert}<\eta$
+yields the displayed half-space inequality on $H_T$, so $\omega(F_{w,\theta})=0$
+and $\omega(s)=0$, and Theorem~\ref{thm:upper-set} concludes the proof.
+\end{proof}
+
+\begin{theorem}[60D open existence ball on strongly connected Core4
+and four-way separation]\label{thm:core4-open-ball}
+Let $M_{625}$ be the explicit rational center table certified in
+\textup{\texttt{verify\_\allowbreak wave8b\_\allowbreak polyhedral\_\allowbreak
+and\_\allowbreak core4.py}} (solo benchmark $s=0$, continuation
+$g=-\ones$). For every solo translation $s\in\R^4$ and every independent
+perturbation of all $60$ remaining normalized entries within strict
+radius $10^{-6}$ of $M_{625}$, the resulting four-player game $\Gamma$
+satisfies all of the following simultaneously:
+\begin{enumerate}
+\item $\Gamma$ lies in strongly connected residual graph~$625$
+(\textup{\texttt{Core4}}), has a mutual positive pair bonus on
+$\{2,3\}$ (defeating Condition~(A) and acyclic collision criteria), and
+satisfies $m_i<s_i$ for all four players (defeating
+Theorem~\ref{thm:sp33-ext}).
+\item $\Gamma$ has \emph{no extinction equilibrium}, \emph{no stationary
+equilibrium}, and \emph{no expanding continuous single-actor drift}.
+\item Every rectangular chain of Theorem~\ref{thm:wave4a-dynfloor}
+retains admissible bonus $>9/1000$, and every globally invariant
+pairwise disjunctive upper set
+$K\cap\{\max(v_i-s_i,v_j-s_j)\ge-\theta\}$ ($\{i,j\}\subset N$,
+$\theta\in\R$) fails to exclude the admissible triple
+$y^*=(1/20,1/50,1/20,0)$ (retaining bonus $>9/1000$).
+\item Nevertheless, Theorem~\ref{thm:polyhedral-halfspace} with
+$w=(1,1,1,0)$, $\theta=1/400$, and $\sigma=1/500$ proves $d_*(\Gamma)=0$
+and unconditional existence of an ordinary uniform equilibrium payoff.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Across the closed $60$-dimensional rational box $M_{625}\pm10^{-6}$,
+exact interval arithmetic in \texttt{verify\_\allowbreak
+wave8b\_\allowbreak polyhedral\_\allowbreak and\_\allowbreak core4.py}
+certifies: canonical digraph code~$625$ and nonvanishing of all $11$
+principal minors (excluding expanding continuous drift); strict-sign
+elimination of all four forced-quit players (no extinction); four lone
+actors and $65$ interval Bernstein boxes closing all $11$ multi-player
+supports (no stationary equilibrium); $c_\varnothing=0$,
+$c_{\{2\}}\ge-1/500-3\cdot10^{-6}>-1/400$, and $c_A>0$ on all other $14$
+subsets (global invariance of $F_{w,1/400}$); and exclusion of all $11$
+supports in $F_{w,1/400}$ (eight by negative quit coefficients, $\{2,3\}$
+by negative Jacobian determinant, and $\{0,1,2,3\}$ and $\{0,1,2\}$ by
+box coefficient bounds and native Z3 \texttt{QF\_NRA} UNSAT). Four
+regular pairs force every rectangular floor below
+$(-0.099,-0.124,-0.062,-0.714)$, strictly below $H(y^*)$, and for every
+pair $\{i,j\}$ an explicit pure exit mask forces
+$\max(B_i,B_j)<\max(H_i(y^*),H_j(y^*))$, defeating every invariant
+pairwise disjunction.
+\end{proof}
+
 \subsection{How much can a fixed prefix achieve?}
 
 Allow an arbitrary stationary tail after $H$ independent rounds and
