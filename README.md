@@ -1,6 +1,6 @@
 # Uniform Approximate Equilibria in Four-Player and General Quitting Games
 
-**Preprint, Lean 4.14.0 Kernel Formalization, and 37-Check Machine-Verification Suite**
+**Preprint, Lean 4.14.0 Kernel Formalization, and 39-Check Machine-Verification Suite**
 
 Companion repository to the working preprint:
 
@@ -20,6 +20,7 @@ Companion repository to the working preprint:
    - **Condition `(A)` & Positive-Index Criterion `(P)` (`thm:condA-critP`)**
    - **Protected-Player Theorem (`thm:sp33-ext`)**: Arbitrary protected subset $B \subseteq N$ with $m_b \ge s_b$ under uniform condition `(U)` (no acyclicity required).
    - **Dynamic-Floor, Closed Upper-Set & Polyhedral Half-Space Existence Theorems (`thm:wave4a-dynfloor`, `thm:upper-set`, `thm:polyhedral-halfspace`, `thm:core4-open-ball`, `thm:graph694-open-ball`, `thm:open-595-family`)**: Successive floor lifts $f^0 \le \dots \le f^p \le s$, arbitrary closed upper-set invariance, and an explicit all-$n$ **polyhedral half-space criterion** via $\sum_i w_i(Q_i-s_i)=\sum_A P_q(A)c_A(w)$ closing **full-dimensional $60$-parameter open existence balls across all three residual structural archetypes**: non-SC Graph~$595$, strongly connected flagship `Core4` (Graph~$625$, `65` interval Bernstein boxes, defeating all rectangular Wave 4A chains and all six pairwise disjunctive upper sets), and the unique mutual-pair lone-actor bottleneck Graph~$694$ (SC with derangement, `1,873` interval Bernstein boxes, pure ceilings $< H(y^*)$ on all 4 players, uniform bonus $> 1/16$) — every game having **no extinction, no stationary equilibrium, no expanding continuous drift**, all $m_i < s_i$, and mutual pair bonus, yet satisfying $d_* = 0$ unconditionally.
+   - **Periodic Return Equations, Vertex-Only Miranda Corner Theorem & Code~$660$ Separation (`thm:return-schedule`)**: Eliminates continuation variables for arbitrary periodic mixing schedules ($G_k \le 2R(\max_i \prod_t d_{it})^k \to 0 \implies d_* = 0$), gives a multi-affine **vertex-only Miranda corner certificate** for arbitrary pair schedules, leaves **$40$ of $48$ collision entries arbitrary across every one of the $218$ sign classes** with full-dimensional open balls in every generic singleton fiber, and certifies an exact period-$2$ witness on residual **Code~$660$** (zero extinction, zero stationary in `335` exact Bernstein nodes) **strictly defeating Subgame Lifting (all 14 subcoalitions), SP3.3, all Wave 4A rectangular chains, AND every Wave 8B polyhedral half-space** (paired with an honest Z3 obstruction to two-pair cycles on `593`/`594`/`660`).
    - **Small-Coalition Subgame Lifting (`thm:subgame-lift`)**: Lifts any solvable subcoalition $S \subsetneq N$ (in particular $|S| \le 3$) to $d_*(\Gamma) = 0$ under outsider deterrence, regardless of internal collisions.
    - **Multistate Retry-Cycle Upper-Set & Polyhedral Lifts (`thm:sp71-cycle`, `thm:multistate-upper-set`, `thm:multistate-polyhedral`)**: Lifts closed upper-set chains and multiplicative-retry polyhedral half-space criteria (via exact convex decomposition $Q_i^k(q,y_i)=\alpha_i^k(q)R_i^{k,\mathrm{abs}}(\tilde q^k)+(1-\alpha_i^k(q))y_i$ and automatic empty-visit upper-set invariance) to $d$-phase deterministic retry cycles and finite transient-to-cycle Markov kernels without external stopping theorems, strictly separated from static and rectangular phase chains on a two-phase retry game (`thm:open-595-family`).
    - **Fixed-Prefix Criterion (`thm:fixed-prefix`)**, **Schur-Complement Local Support-Switching Lemma (`thm:sp41-switch`)**, **Core4 Unbounded-$a$ Bridge (`thm:core4-unbounded`)**, **`HF5` 8/8 Closure**, and outward-rounded corner-homoclinic returns.
@@ -29,6 +30,7 @@ Companion repository to the working preprint:
    - **Exact Cubic Jensen--Hessian Identity & Singleton-Hull Chord Theorem (`thm:cubic-jensen`, `thm:singleton-chord`)**: Exact $1/3$-point cubic Hessian formula, singleton-hull chord curvature beating $8m/n$ without sunspots, exclusions of all disconnected additive partitions, multiaffine polynomials, submodular negative-cubic barriers, and quadratic-plus-diagonal-cubic barriers on a Core4 interval ($497/1000 \le t \le 512/1000$), plus an exact rational mixed cubic passing every finite singleton Bellman cut on lower-face minima.
    - **Degree-$\ge 4$ Barrier Obstructions Across Three Strongly Connected Residual Classes (`thm:core4-degree4`, `thm:core4-collision-deg4`, `thm:sc670-bare-deg4`, `thm:sc755-jump-deg4`)**:
      - *Central Core4 (Graph~$625$, $|t-1/2|\le 10^{-16}$)*: five exact integer SOS certificates (`3,500` rational equations, `6,001` positive-definite Gram matrices) exclude **every** $35$-monomial cubic with an interior/stationary minimum under lower-face singleton PDEs and upper-face normalization (forcing total degree $\ge 4$ regardless of collision completion, $\sup\|D_x^4 H\|_{\mathrm{op}} > m/2000$), complemented by single-collision-jump exclusions ($\|D^4 H\|_{\mathrm{op}} > 43m, 19m, 26m$) without stationarity.
+     - *Unnormalized Core4 (`NO (U)`, Pure $B=[0,1]^4$, `thm:core4-unnorm-deg4`)*: removing upper-face normalization `(U)`, derivative caps, and all negative-coordinate evaluations entirely on central Core4 ($|t-1/2|\le 10^{-14}$), **50 exact integer tetrahedral SOS certificates** (`398` cube rows, `35,000` polynomial identities, pure integer arithmetic) exclude all cubics with stationary minima on $[1/4,1]^4$, $\{a+b+(c+d)/2 \ge 11/8\}$, and six boundary-reaching boxes with **$\sup_B \|D_x^4 H\|_{\mathrm{op}} > m/10$** (`200x` sharper than Wave 7A), paired with an explicit homogeneous cubic obstruction at the origin.
      - *Strongly Connected Class~$670$*: even the **bare** system `(A) + (U) + floor on B=[0,1]^4` — with **no interior minimum** and **no collision jump** — admits a `36`-row exact rational Farkas dual excluding all $35$-monomial cubics, forcing $\sup\|D_x^4 H\|_{\mathrm{op}} > 19m$, and extending via exact Neumann bounds across a full-dimensional $12$-parameter normalized singleton open ball ($\|M'-M_{670}\|_\infty \le 10^{-9}$, arbitrary $48$-parameter collisions).
      - *Strongly Connected Class~$755$*: a single collision jump ($l_2 \le -1/8$, without stationarity) admits a `36`-row exact rational Farkas dual with $\sup\|D_x^4 H\|_{\mathrm{op}} > 83m$, realized by a 2-entry modification of Wave 5's certified SC~$755$ game (`4x` native Z3 `UNSAT`, `375` exact Bernstein boxes).
    - **Independent-Word Bound & Frozen-Word Information Cost (`thm:indep-word`, `prop:nonstraddling`)**: Sharp bound $\sqrt{\pi_W(01)} + \sqrt{\pi_W(23)} \le 1$ (minimum TV distance $\sqrt{2}-1$ to a balanced pair lottery), exact frozen-word kink premium recursion, non-straddling sunspot derandomization, and a symmetric four-player strict-kink separation example ($E_0 = 0$, $J_i = 1/16 > 0$ on all four players, yet $G(W^*) = 0$).
@@ -40,8 +42,8 @@ Companion repository to the working preprint:
 ## Repository Structure
 
 - [`paper/`](paper/) — Self-contained pure-ASCII arXiv-ready LaTeX source (`main.tex`, Sections 1–6, `references.bib`) and compiled PDF ([`paper/main.pdf`](paper/main.pdf)).
-- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **20/20** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
-- [`verification/`](verification/) — Reproducible **37-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
+- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **22/22** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
+- [`verification/`](verification/) — Reproducible **39-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
 
 ---
 
@@ -52,7 +54,7 @@ Companion repository to the working preprint:
 pip install -r requirements.txt
 ```
 
-### 2. Lean 4.14.0 Kernel Formalization (20/20 Theorems, 0 `sorry`)
+### 2. Lean 4.14.0 Kernel Formalization (22/22 Theorems, 0 `sorry`)
 Requires [Lean 4.14.0](https://github.com/leanprover/elan) (`lake` on `PATH` or `ELAN_HOME` set):
 ```bash
 cd lean4
@@ -63,12 +65,12 @@ Or via the wrapper:
 python verification/verify_lean4_quitting_4p.py
 ```
 
-### 3. Master 37-Check Certification Suite
+### 3. Master 39-Check Certification Suite
 ```bash
-# Run all 37 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
+# Run all 39 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
 python verification/run_all_line3_certifications.py
 
-# Run the recent core checks #23-#37 (SP1 218-digraphs, Waves 2-9, Lean 4.14.0) in ~95 seconds
+# Run the recent core checks #23-#39 (SP1 218-digraphs, Waves 2-10, Lean 4.14.0) in ~100 seconds
 python verification/run_all_line3_certifications.py --from 23
 ```
 

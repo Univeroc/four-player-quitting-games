@@ -1599,6 +1599,97 @@ theorem wave9b_farkas_fourth_derivative_lower_bound
       ksum_mul_left J (fun j => w j * E j) M] at hsum
   exact hsum
 
+/- =========================================================================
+   THEOREM 21 (Wave 10A Return-Equation Half-Space Domination & Contraction):
+   1) Coordinatewise domination q_i <= v_i with w_i >= 0 preserves any
+      half-space lower bound -theta <= sum w_i q_i (proving separation from
+      every Wave 8B polyhedral half-space).
+   2) Multi-cycle geometric gap contraction: G_0 <= twoR and
+      G_{k+1} <= d * G_k (0 <= d) implies G_k <= kpow d k * twoR.
+   ========================================================================= -/
+theorem wave10a_halfspace_domination_and_cycle_contraction
+    (w q v : Nat → K) (n : Nat) (theta : K)
+    (hw : ∀ i : Nat, i < n → 𝟎 ≤ w i)
+    (hqv : ∀ i : Nat, i < n → q i ≤ v i)
+    (hbound : -theta ≤ ksum (fun i => w i * q i) n)
+    (d twoR : K) (G : Nat → K)
+    (hd0 : 𝟎 ≤ d)
+    (hG0 : G 0 ≤ twoR)
+    (hstep : ∀ k : Nat, G (k + 1) ≤ d * G k) :
+    (-theta ≤ ksum (fun i => w i * v i) n) ∧
+    (∀ k : Nat, G k ≤ kpow d k * twoR) := by
+  constructor
+  · have hmon : ksum (fun i => w i * q i) n ≤ ksum (fun i => w i * v i) n :=
+      ksum_le_ksum (fun i => w i * q i) (fun i => w i * v i) n
+        (fun i hi => mul_le_mul_of_nonneg_left (hqv i hi) (hw i hi))
+    exact OrderedField.le_trans hbound hmon
+  · intro k
+    induction k with
+    | zero =>
+      unfold kpow
+      rwa [one_mul]
+    | succ m ih =>
+      have h1 : d * G m ≤ d * (kpow d m * twoR) := mul_le_mul_of_nonneg_left ih hd0
+      have h2 : G (m + 1) ≤ d * (kpow d m * twoR) := OrderedField.le_trans (hstep m) h1
+      have hassoc : d * (kpow d m * twoR) = kpow d (m + 1) * twoR := by
+        change d * (kpow d m * twoR) = (d * kpow d m) * twoR
+        rw [OrderedField.mul_assoc]
+      rwa [hassoc] at h2
+
+/- =========================================================================
+   THEOREM 22 (Wave 10B Unnormalized Perturbation-Taylor Lower Bound):
+   If perturbed active and total weights satisfy a_num * p <= p',
+   h' <= b_num * h, and Taylor remainder gives p' * m <= h' * (c_err * J),
+   then (a_num * p) * m <= ((c_err * b_num) * h) * J; moreover if
+   (c_err * b_num) * h <= (a_num * Kscale) * p with J >= 0 and a_num * p > 0,
+   then (a_num * p) * m <= (a_num * p) * (Kscale * J), i.e., m <= Kscale * J.
+   ========================================================================= -/
+theorem wave10b_unnormalized_taylor_ratio_bound
+    (p p' h h' m J a_num b_num c_err Kscale : K)
+    (hm : 𝟎 ≤ m) (hJ : 𝟎 ≤ J) (hc : 𝟎 ≤ c_err)
+    (hap : 𝟎 < a_num * p)
+    (hp' : a_num * p ≤ p') (hh' : h' ≤ b_num * h)
+    (htaylor : p' * m ≤ h' * (c_err * J))
+    (hratio : (c_err * b_num) * h ≤ (a_num * Kscale) * p) :
+    m ≤ Kscale * J := by
+  have h1 : (a_num * p) * m ≤ p' * m := mul_le_mul_of_nonneg_right hp' hm
+  have h2 : h' * (c_err * J) ≤ (b_num * h) * (c_err * J) :=
+    mul_le_mul_of_nonneg_right hh' (OrderedField.mul_nonneg hc hJ)
+  have h3 : (a_num * p) * m ≤ (b_num * h) * (c_err * J) :=
+    OrderedField.le_trans (OrderedField.le_trans h1 htaylor) h2
+  have hre1 : (b_num * h) * (c_err * J) = ((c_err * b_num) * h) * J := by
+    rw [OrderedField.mul_comm (b_num * h) (c_err * J), OrderedField.mul_assoc,
+        OrderedField.mul_comm J (b_num * h), ← OrderedField.mul_assoc,
+        ← OrderedField.mul_assoc]
+  rw [hre1] at h3
+  have h4 : ((c_err * b_num) * h) * J ≤ ((a_num * Kscale) * p) * J :=
+    mul_le_mul_of_nonneg_right hratio hJ
+  have hre2 : ((a_num * Kscale) * p) * J = (a_num * p) * (Kscale * J) := by
+    rw [OrderedField.mul_assoc (a_num * Kscale) p J,
+        OrderedField.mul_assoc a_num Kscale (p * J),
+        OrderedField.mul_comm Kscale (p * J),
+        OrderedField.mul_assoc p J Kscale,
+        OrderedField.mul_comm J Kscale,
+        ← OrderedField.mul_assoc a_num p (Kscale * J)]
+  rw [hre2] at h4
+  have h5 : (a_num * p) * m ≤ (a_num * p) * (Kscale * J) := OrderedField.le_trans h3 h4
+  have hne : a_num * p ≠ 𝟎 := ne_of_gt hap
+  have hinv : 𝟎 ≤ 𝟏 / (a_num * p) := by
+    cases OrderedField.le_total 𝟎 (𝟏 / (a_num * p)) with
+    | inl hp => exact hp
+    | inr hn =>
+      have hbad : 𝟏 ≤ 𝟎 := by
+        have := mul_le_mul_of_nonneg_right hn (le_of_lt hap)
+        rw [OrderedField.div_mul_cancel 𝟏 (a_num * p) hne, zero_mul] at this
+        exact this
+      exact False.elim (not_le_of_lt OrderedField.zero_lt_one hbad)
+  have h6 := mul_le_mul_of_nonneg_right h5 hinv
+  rw [OrderedField.mul_comm ((a_num * p) * m) (𝟏 / (a_num * p)),
+      ← OrderedField.mul_assoc, OrderedField.div_mul_cancel 𝟏 (a_num * p) hne, one_mul,
+      OrderedField.mul_comm ((a_num * p) * (Kscale * J)) (𝟏 / (a_num * p)),
+      ← OrderedField.mul_assoc, OrderedField.div_mul_cancel 𝟏 (a_num * p) hne, one_mul] at h6
+  exact h6
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1622,5 +1713,7 @@ end OrderedFieldLemmas
 #print axioms wave8b_polyhedral_halfspace_invariance
 #print axioms wave9a_multistate_retry_polyhedral_invariance
 #print axioms wave9b_farkas_fourth_derivative_lower_bound
+#print axioms wave10a_halfspace_domination_and_cycle_contraction
+#print axioms wave10b_unnormalized_taylor_ratio_bound
 
 end Quitting4P

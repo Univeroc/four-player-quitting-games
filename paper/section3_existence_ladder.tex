@@ -630,3 +630,83 @@ Theorem~\ref{thm:subgame-lift} gives $d_*=0$ unconditionally (checked in
 \texttt{verify\_\allowbreak wave5\_\allowbreak cubic\_\allowbreak
 kink\_\allowbreak and\_\allowbreak lift.py}).
 \end{example}
+
+\subsection{Return equations for periodic mixing schedules}
+
+In solo-centered coordinates ($s=0$), let $M_{ij}=r_i(\{j\})$ and
+$B_{ij}=r_i(\{i,j\})$. Fix a periodic list of nonempty supports covering
+all $n\ge2$ players with interior mixing probabilities $q_{it}\in(0,1)$
+on each active date $t$. For each player $i$ and date $t$, let $Q_{it}$
+be the expected immediate-quit payoff, $C_{it}$ the contribution from
+nonempty opponent exits on continuing, $d_{it}$ the probability no
+opponent exits, $H_{it}=(Q_{it}-C_{it})/d_{it}$,
+$P_i(a,b)=\prod_{a\le u<b}d_{iu}$, and
+$J_i(a,b)=\sum_{a\le u<b}P_i(a,u)C_{iu}+P_i(a,b)Q_{ib}$ for a mixing
+date $b$ of player~$i$.
+
+\begin{theorem}[Periodic return equations and Code~660
+separation]\label{thm:return-schedule}
+\begin{enumerate}
+\item \emph{All-$n$ return criterion.} Periodic mixing probabilities
+yield exact periodic best responses if and only if, for every player~$i$
+and consecutive mixing dates $t<b$ (including across the cycle cut),
+\[
+ H_{it}=J_i(t+1,b),\qquad Q_{iu}\le J_i(u,b)\quad(t<u<b).
+\]
+Whenever these hold, repeating the cycle $k$ times before perpetual
+continuation has deviation gap at most $2R(\max_i\prod_t d_{it})^k\to0$,
+proving $d_*(\Gamma)=0$ for arbitrary perpetual payoffs $g$.
+\item \emph{Vertex-only corner theorem for pair schedules.} For any
+periodic schedule of two-player supports on a closed probability box
+strictly inside $(0,1)^m$, assign equation $(i,t)$ to partner $j$'s
+probability $q_{jt}$ (a bijection swapping partners at each date). Then
+every face residual $H_{it}-J_i(t+1,b)$ and every waiting residual
+$J_i(u,b)-Q_{iu}$ is multi-affine in the remaining box variables; hence
+opposite weak signs on paired faces and nonnegative waiting residuals
+checked \emph{solely at box vertices} certify a Brouwer/Miranda root and
+$d_*(\Gamma)=0$.
+\item \emph{Exact two-pair projection across all $218$ sign classes.}
+For any partition $ij\mid ab$ of four players alternating once per
+period, solving $H_{it}=J_i(t+1,b)$ and $Q_{iu}\le J_i(u,b)$ expresses
+$r_i(\{a,b\})$ explicitly and bounds $r_i(\{i,a,b\})$ from above; hence
+for \emph{every} singleton table and \emph{every} assignment of the
+other $40$ collision entries (including all $12$ pair-joining payoffs
+and all four-way outcomes), the feasible fiber is nonempty, and around
+generic choices of the four matched $B_{ij}$ at $q=\tfrac12\ones$ the
+return Jacobian is strictly diagonally dominant ($15/4>|-3/2|+|-3/2|$),
+yielding a full-dimensional open existence ball.
+\item \emph{Strict separation on residual graph~$660$ and method
+obstruction.} An explicit integer table on residual graph~$660$
+(certified in \textup{\texttt{verify\_\allowbreak wave10a\_\allowbreak
+nonsc\_\allowbreak closure.py}}) has no extinction ($4\times$ Z3
+\textup{\texttt{QF\_NRA}} UNSAT), no stationary equilibrium ($335$ exact
+Bernstein nodes across all $11$ supports), an exact period-$2$
+alternating-pair equilibrium at $q=\tfrac12\ones$ with strict Miranda
+box $[49/100,51/100]^4$, and simultaneously defeats
+Theorem~\ref{thm:subgame-lift} (all $14$ proper subcoalitions),
+Theorem~\ref{thm:sp33-ext}, every rectangular chain of
+Theorem~\ref{thm:wave4a-dynfloor}, and \emph{every} polyhedral
+half-space of Theorem~\ref{thm:polyhedral-halfspace}. Conversely, an
+explicit collision assignment on classes~$593$, $594$, and~$660$
+obstructs all fully mixed two-player-per-date cycles (Z3 UNSAT), leaving
+the residual class count at~$21$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) follows from exact Bellman substitution between mixing dates
+and the geometric contraction $G_k\le(\max_i\prod_td_{it})^k(2R)$
+(machine-verified in Lean~4.14.0). In part~(2),
+$H_{it}=(B_{ij}-M_{ij})q_{jt}/(1-q_{jt})$ depends only on the assigned
+partner variable, which is fixed on its two faces, rendering all face
+and waiting residuals multi-affine so vertex interpolation and a
+projected Brouwer map yield a root. In part~(3), direct algebraic
+inversion isolates the four $r_i(\{a,b\})$ and four upper bounds on
+$r_i(\{i,a,b\})$, and differentiating before substituting yields diagonal
+entries $15/4$ against two off-diagonals $-3/2$. In part~(4), on the
+Code~$660$ witness, sure exits $\{1,3\}$ yield quit vector
+$(-5,2,-5,2)$, which is coordinatewise dominated by the admissible
+$\{0,2\}$ witness $(H_0,U_1,H_2,U_3)=(1/20,\ge3,-1/20,\ge3)$; by the
+half-space domination lemma (machine-verified in Lean~4.14.0), every
+globally invariant weighted bound of Theorem~\ref{thm:polyhedral-halfspace}
+admits this positive-bonus witness ($2/21>0$).
+\end{proof}

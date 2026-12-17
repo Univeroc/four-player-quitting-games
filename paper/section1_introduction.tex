@@ -62,7 +62,13 @@ A separate lifting result, Theorem~\ref{thm:subgame-lift}, transfers any
 solvable subcoalition (including all coalitions of size at most three)
 to the full $n$-player game under outsider deterrence, while
 Theorem~\ref{thm:fixed-prefix} shows precisely when a bounded number of
-initial rounds before stationary play suffices.
+initial rounds before stationary play suffices, and
+Theorem~\ref{thm:return-schedule} eliminates continuation variables for
+arbitrary periodic mixing schedules via a vertex-only Miranda corner
+certificate for pair schedules (leaving $40$ of $48$ collision entries
+free across every sign class and strictly separating from subgame lifting,
+SP3.3, all rectangular chains, and every polyhedral half-space on residual
+graph~$660$).
 Section~4 extends the construction to deterministic cycles with retry
 (Theorem~\ref{thm:sp71-cycle}) and lifts both closed upper-set chains
 (Theorem~\ref{thm:multistate-upper-set}) and multiplicative-retry
@@ -97,6 +103,13 @@ polynomial certificate regardless of collision completion, while
 Theorem~\ref{thm:core4-collision-deg4} shows that a single collision jump
 yields degree-$\ge4$ and quantitative fourth-derivative bounds without
 stationarity on a zero-extinction, zero-stationary Core4 completion.
+Removing upper-face normalization and all negative-coordinate evaluations
+entirely on central Core4 ($|t-1/2|\le10^{-14}$),
+Theorem~\ref{thm:core4-unnorm-deg4} certifies $50$ exact integer
+tetrahedral sum-of-squares identities ($35{,}000$ equations) excluding
+all cubics with stationary minima on $[1/4,1]^4$, $\{a+b+(c+d)/2\ge11/8\}$,
+and six boundary-reaching boxes with $\sup_{B}\|D_x^4H\|_{\mathrm{op}}>m/10$,
+together with an explicit homogeneous cubic obstruction at the origin.
 Extending these obstructions across three distinct strongly connected
 residual digraph classes, Theorem~\ref{thm:sc670-bare-deg4} proves that
 on strongly connected class~$670$ even the \emph{bare} lower-face PDEs,

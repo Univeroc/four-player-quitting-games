@@ -59,6 +59,8 @@ def main():
         "wave8b_polyhedral_halfspace_invariance",
         "wave9a_multistate_retry_polyhedral_invariance",
         "wave9b_farkas_fourth_derivative_lower_bound",
+        "wave10a_halfspace_domination_and_cycle_contraction",
+        "wave10b_unnormalized_taylor_ratio_bound",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

@@ -538,6 +538,66 @@ distinct strongly connected residual digraph classes ($625$, $670$, and
 $755$).
 \end{proof}
 
+\begin{theorem}[Unnormalized Core4 cubic exclusion without upper tests
+and origin obstruction]\label{thm:core4-unnorm-deg4}
+On central Core4 ($M_t$, $|t-1/2|\le10^{-14}$) and the unit cube
+$B=[0,1]^4$, impose \emph{only} the positivity floor
+$H\ge m=H(x^*)>0$ on $B$, stationarity $\nabla H(x^*)=0$ and
+$D^2H(x^*)\succeq0$ at $x^*=(a,b,c,d)\in B$, and the lower-face
+singleton inequalities $(x-M_t^j)\cdot\nabla H(x)-H(x)\ge0$ ($x\in B$,
+$x_j=0$)---with \emph{no} upper-face derivative condition~(U), \emph{no}
+derivative cap, \emph{no} collision inequality, and \emph{no}
+evaluation outside $[0,1]^4$. Set $z=(c+d)/2$, $k=|c-d|$, and
+$s=a+b+z$, and let $\mathcal{R}\subset B$ be the union of the eight
+closed regions defined by $(k\le1,\,s\ge11/8)$, $(k\le1/2,\,s\ge5/4)$,
+and the six boxes with $(K;8a,8b,8z)$ bounded below by
+$(1/2;2,2,2)$, $(3/4;2,2,4)$, $(1;3,3,2)$, $(1;0,4,4)$, $(1;5,0,5)$, and
+$(1/2;4,4,0)$ (in particular, $[1/4,1]^4\subset\mathcal{R}$). Then:
+\begin{enumerate}
+\item No polynomial $H$ of total degree at most three ($35$ monomials)
+satisfies these unnormalized inequalities with $x^*\in\mathcal{R}$, and
+every $C^4(B)$ solution obeys
+\[
+ \sup_{x\in B}\|D_x^4H(x)\|_{\mathrm{op}}>\frac{m}{10}.
+\]
+For any fixed leaf separation $k\ge\kappa>0$, the same exclusion extends
+to a full $12$-dimensional open off-diagonal neighborhood of radius
+$10^{-15}\kappa$ around $M_{1/2}$ with arbitrary collision payoffs.
+\item \emph{Origin obstruction.} The nonzero homogeneous-plus-quadratic
+cubic
+\[
+\begin{aligned}
+ H_0(a,b,c,d)&=a^3+64b^3+8z^3+6a^2z+12az^2+96b^2z\\
+ &\quad+48bz^2+336ab^2+2688abz+50000(c-d)^2
+\end{aligned}
+\]
+satisfies $H_0\ge0$ on $B$, $H_0(0)=0$, $\nabla H_0(0)=0$,
+$D^2H_0(0)\succeq0$, and all four lower-face inequalities~(A) with
+$m=0$. Consequently, no polynomial identity with strictly positive
+weights on fixed nonzero floor points can extend unchanged to $x^*=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Exchange leaves so $c\ge d$ and apply
+$T(A,B',Z,R)=(A,B',Z+kR/(2K),Z-kR/(2K))$ with $y=(a,b,z,K)$. Dividing
+the two $s$-polytopes into $7$ tetrahedra each (coning from $(1,1,1)$)
+and each of the six boxes into $6$ Kuhn tetrahedra yields $50$
+tetrahedra covering $\mathcal{R}$. In \texttt{verify\_\allowbreak
+wave10b\_\allowbreak unnormalized\_\allowbreak cubic.py} (pure integer
+arithmetic, zero floats), $50$ exact sum-of-squares certificates over
+$398$ cube rows verify $35{,}000$ exact polynomial identities and
+positive-definiteness of all $50$ $16\times16$ Gram matrices by
+fraction-free elimination, together with exact margin checks
+$210Nh<10^{12}b$ and $100p>53h$. Exact Neumann perturbation bounds keep
+the perturbed ratio above $0.99p/(1.01h)$, and the perturbation--Taylor
+ratio lemma (machine-verified in Lean~4.14.0) with row error
+$\le14J/3$ yields $J>m/10$. For part~(2), direct differentiation gives
+$Q_b/2-Q_z=0$ on $a=0$, $Q_z/2-Q_a=0$ on $b=0$,
+$Q_a/2-Q_b+Q_z/4=3a^2\ge0$ on $z=0$, and Euler contribution $2Q\ge0$,
+while $50000(c-d)^2$ dominates the residual leaf derivatives on $B$.
+(The full-cube unnormalized problem near the origin remains open.)
+\end{proof}
+
 \subsection{Independent words and public information}
 \begin{theorem}[4A.4]\label{thm:indep-word}
 Let $\pi_W$ be the first-exit law of an independent word, including
