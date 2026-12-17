@@ -1,0 +1,457 @@
+\section{Existence criteria from collision payoffs}
+
+\subsection{Selecting a round}
+
+The singleton reduction uses only rare isolated exits. To exploit
+collisions we instead choose a one-round equilibrium after lowering
+continuation values slightly. The perturbation must do two jobs. It
+must keep absorption probable enough to erase the terminal error, and
+it must leave at least one best value close to or below the solo payoff
+so the construction can continue.
+
+For $c>0$ write $T=\supp q$, $z_i=q_i/(1-q_i)$ and
+$z_J=\prod_{j\in J}z_j$. With both sums over nonempty
+$J\subseteq T\setminus\{i\}$ define
+\[
+ \begin{aligned}
+ H_i&=s_i+\sum_J (r_i(J\cup\{i\})-r_i(J))z_J
+      =(Q_i-C_i)/c_{-i},\\
+ G_i&=\sum_J (r_i(J\cup\{i\})-s_i)z_J=(Q_i-s_i)/c_{-i}.
+ \end{aligned}
+\]
+Thus $H_i$ is the continuation value giving indifference, whereas
+$G_i$ measures the bonus from quitting relative to a solo exit.
+A \emph{regular positive-index point} has $|T|\ge2$ and
+$\det(-D H_T)>0$, differentiating in the active odds. Call it
+\emph{admissible} if also $G_j>0$ for all $j\in T$.
+
+We first prove a selection argument shared by the criteria below.
+Fix $0<\kappa\le t<R$ and a finite tail with
+$x=\min_j(v_j-s_j)\le t$. Choose a minimizer $i$ and any
+$\max(x,\kappa)\le d\le t$. For $0<\alpha<1$ choose $w=v-\delta$ with
+\[
+ d+\alpha<\delta_i<d+\alpha+\alpha^2,\qquad
+ 0<\delta_j<\alpha^2\quad(j\ne i).
+\]
+In the one-round game with continuation $w$, zero play fails since
+$w_i<s_i$. Choose $w$ in this open box so that for every nonempty
+$T$, $w_T$ avoids the critical values of $H_T$ and for each $k\notin T$,
+$(w_T,w_k)$ avoids the image of $(H_T,H_k)$ on positive active odds.
+Sard's theorem applies to these polynomial maps, the latter having
+domain of smaller dimension than its target. The finitely many
+exceptional cylinders have measure zero.
+
+Use any equilibrium with $c=0$ if one exists. Otherwise write
+$D_j=Q_j-C_j-c_{-j}w_j$. Equilibria are the fixed points of
+$\Pi(q+D(q))$, using polynomial extension in probabilities. At each,
+active players mix with $H_j=w_j$ and inactive players strictly
+continue with $H_j<w_j$. Singleton supports are excluded since their
+active polynomial is constant. The residual has identity inactive
+rows and active derivative block
+\[
+ \diag(c_{-j})_{j\in T}(-D H_T)\diag((1-q_j)^{-2})_{j\in T}.
+\]
+Indeed projection is locally constant on inactive rows and locally
+the identity on active ones. The zeros are isolated by regularity,
+hence finite by compactness. The total degree on $(-1,2)^n$ is one
+by deforming the projected map to a cube-valued constant. Summing
+local signs gives an equilibrium of positive index. Select one.
+
+Restoring $v$ increases only the continue branch. Its increase is
+$c_{-j}\delta_j$, so optimality at $w$ gives
+\[
+ 0\le\ell_j(q,v)\le q_jc_{-j}\delta_j\le\rho(t+2\alpha),\qquad
+ B_j(q,v)\le Q_j+c_{-j}\delta_j\quad(q_j>0),\qquad \rho=1-c.
+\]
+Here $q_jc_{-j}$ is the probability that $j$ alone quits.
+When $c>0$, $D_i\le0$ and $D_j=0$ for some active $j\ne i$.
+Separating the empty opponent event gives
+$D_k=c_{-k}(s_k-v_k+\delta_k)+\xi_k$, $|\xi_k|\le\rho R$.
+Since $v_j-s_j\ge x$ and $c_{-k}\ge c$,
+\[
+ \delta_i-x\le\rho R/c,\qquad x-\delta_j\le\rho R/c,\qquad
+ \rho\ge\frac{\kappa}{2R+\kappa}.
+\]
+The last bound follows by addition since $\delta_i-\delta_j>\kappa$.
+It holds also for extinction.
+
+In each application we show that on the selected $c>0$ branch
+$\min_j(B_j(q,v)-s_j)\le t+o(1)$, preserving any required closed
+floor constraints as well. Take a convergent probability subsequence
+as $\alpha\downarrow0$. The limiting action has $\ell_j\le t\rho$
+and the stated hazard bound. Either $c=0$ and we stop, or continuity
+gives the exact constraints, since eventually $c>0$. This argument
+requires no bound on odds or regularity of a limiting support.
+The limiting action itself can be prepended to the given finite tail.
+
+Unless $g\ge s$ already solves the game, the empty word has $x=0$.
+Iterating gives maximal regret at most $t$ on stopping, or after $H$
+steps at most
+\[
+ t+R\left(1-\frac{\kappa}{2R+\kappa}\right)^H
+\]
+since $e'=ce+\ell$. In particular $d_*\le t$ whenever the constraints
+hold initially and are preserved in this way.
+
+\subsection{Two tests on supports}
+
+Consider the following condition on the entire probability cube,
+including profiles with sure quitters,
+\[
+ \forall q\ne0\quad \exists j\in\supp q\quad Q_j\le s_j . \tag{A}
+\]
+For example, it suffices that some weights $w_i>0$ satisfy
+$\sum_{i\in J}w_i(r_i(J)-s_i)\le0$ for every $|J|\ge2$.
+Taking expectations gives $\sum_i w_i q_i(Q_i-s_i)\le0$.
+The positive-index criterion asks instead that no support $|T|\ge2$
+admit a solution of
+\[
+ z_T>0,\qquad G_j(z)>0\ (j\in T),\qquad \det(-D H_T(z))>0. \tag{P}
+\]
+
+\begin{theorem}[Condition (A) and criterion (P)]\label{thm:condA-critP}
+Under (A), for every $0<h<1$ and $H\ge1$ there is a word of length
+$H$ with $G\le hR+R(1-h)^H$. In general
+\[
+ d_*\le\beta=\sup_{\text{regular positive-index points}}
+ \left[\min_{j\in T}\frac{Q_j-s_j}{1-c_{-j}}\right]_+,
+\]
+with empty supremum zero. In particular exclusion of (P) gives $d_*=0$.
+\end{theorem}
+\begin{proof}
+For (A) take $\tau=hR$ and select $i$ with $v_i\le s_i+\tau$.
+In the one-round game with continuation $v$ constrain $q_i\in[h,1]$.
+An equilibrium exists by treating the two endpoints as pure choices.
+Only $i$ can incur loss, and only at $q_i=h$, where
+\[
+ \ell_i\le h(c_{-i}\tau+(1-c_{-i})R)=\tau(1-c).
+\]
+If $q_i>h$ every active row obtains its quit value and (A) preserves
+the band. At $q_i=h$ with no other actor,
+$B_i=\max(s_i,v_i)\le s_i+\tau$. Otherwise apply (A) with $q_i$
+set to zero. Restoring $h$ raises the selected other actor's quit
+value by at most $hR$ and this actor optimally quits at the actual
+profile. Thus the band persists. Iterate from the empty word using
+$c\le1-h$ (if $g\ge s$, use all zeros).
+
+For the general bound take $\beta<t<R$ and $d=\kappa=t$ in the
+selection argument. At positive survival some active $j$ satisfies
+$Q_j-s_j\le t(1-c_{-j})$. Consequently
+$B_j-s_j\le t+2\alpha$. Iteration and $t\downarrow\beta$ prove the
+bound. If $\beta\ge R$ or $R=0$ it follows from the payoff range.
+\end{proof}
+
+\subsection{Protected players}
+
+The previous test ignores the continuation needed to sustain mixing.
+A player whose best value cannot fall below the solo payoff may
+exclude a whole range of odds.
+
+\begin{theorem}[SP3.3 extended]\label{thm:sp33-ext}
+Let $B\subseteq N$ satisfy $m_b\ge s_b$ for each $b\in B$. Suppose
+for every $\epsilon>0$ some $\eta>0$ gives, at every admissible point
+with $H_j\le U_j$ on $T$,
+\[
+ \bigl[H_b\ge s_b-\eta\quad(b\in B\cap T)\bigr]
+ \quad\Longrightarrow\quad
+ \min_{j\in T}(Q_j-s_j)\le\epsilon . \tag{U}
+\]
+Then $d_*=0$. No acyclicity assumption is required.
+\end{theorem}
+\begin{proof}
+Assume $R>0$. Fix $0<t<R$, take $\eta$ for $\epsilon=t/3$ and fix
+$0<\kappa<\min(t/3,\eta/2)$. At each step of the selection argument
+take $m=\min_j(v_j-s_j)$ and $d=\max(m,\kappa)$.
+On positive survival all active $H_j=w_j\le U_j$. If any active
+bonus is nonpositive, $B_j(q,v)-s_j\le t+2\alpha$ for that row.
+Otherwise the point is admissible. Each protected active row other
+than $i$ satisfies $H_b\ge s_b-\alpha^2$ by its individual floor.
+If $i$ is protected and active then $m\ge0$, hence
+$H_i-s_i=m-\delta_i\ge-\kappa-2\alpha$.
+
+For $m\le\kappa$ condition (U) gives a new minimum at most
+$t/3+\kappa+2\alpha$ for small $\alpha$. For $m>\kappa$ we have
+$d=m$, so every protected active deficit is at most $2\alpha$.
+Applying (U) for every positive tolerance shows the minimum active
+bonus tends to zero. The new minimum is therefore at most $t+o(1)$.
+The selection argument gives $d_*\le t$ with hazard at least
+$\kappa/(2R+\kappa)$. Send $t$ to zero.
+\end{proof}
+
+\begin{example}[A star with three profitable pairs]
+Let $g=-\ones$, $s=0$ and $K=10^9$. Against any nonempty opponent
+set the center $0$ earns $2$ by continuing and each leaf earns $-1$.
+Quitting pays the same except that the center gets $1$ against a
+singleton and each leaf gets $K$ against the singleton center.
+Sure quitting and the empty word give $m_0=0$. Direct expansion gives
+\[
+ H_0=-\sum_{a=1}^3 z_a,\qquad H_a=(K+1)z_0\quad(a=1,2,3).
+\]
+The derivative has rank at most two. Exactly the three incident pairs
+are admissible, each with determinant $K+1$. At unit odds both bonuses
+are positive, violating (A) and giving solutions to (P). Even the
+weighted test restricted to any nonempty set of players fails, since
+an incident pair meeting the set gives positive total bonus there.
+Yet $H_0\ge-\eta$ on such a pair forces $z_a\le\eta$, hence
+$Q_0\le\eta/(1+\eta)$. Thus (U) holds with $B=\{0\}$.
+The eleven support calculations are exact (Tier 2), with the pair
+inequality and weight exclusions also checked by Z3 (Tier 3).
+\end{example}
+\subsection{Successive improvements of the floors}
+
+A guarantee need only hold for tails generated by the construction.
+For $\sigma>0$ let $\mathcal A(a)$ contain all regular positive-index
+points with $H_j\le U_j$ for every $j$ and $H_j\ge a_j-\sigma$
+for $j\in T$. In particular the test includes points with nonpositive
+bonuses. Given a final floor $f$, define, for $a\le s$,
+\[
+ \omega(a)=\lim_{\eta\downarrow0}\sup\left(
+ \{0\}\cup\left\{\min_{j\in T}(Q_j-s_j)\ \middle|\
+ \begin{array}{l}
+ q\in\mathcal A(f)\text{ admissible},\\
+ H_j\ge a_j-\eta\quad(j\in T)
+ \end{array}\right\}\right).
+\]
+The sets decrease as $\eta$ decreases. This definition retains the
+strict determinant condition at each point of the approximating sets.
+
+\begin{theorem}[Dynamic floors, 4A.1]\label{thm:wave4a-dynfloor}
+Let $f^0\le\cdots\le f^p=f\le s$ with $f^0\le m$. Suppose that for
+each $k<p$ and $i$ with $f_i^{k+1}>f_i^k$, every $q\in\mathcal A(f^k)$
+satisfies
+\[
+ Q_i\ge f_i^{k+1}\qquad\text{or}\qquad
+ C_i\ge h_i f_i^{k+1}. \tag{F}
+\]
+If $\omega(s)=0$, then $d_*\le\omega(f)$.
+\end{theorem}
+\begin{proof}
+The range bound suffices if $\omega(f)\ge R$. Otherwise take
+$\omega(f)<t<R$. Choose $\eta>0$ so the supremum defining $\omega(f)$
+at $\eta$ is less than $(t+\omega(f))/2$. Fix
+\[
+ 0<\kappa<\min\{\sigma/2,\eta/2,(t-\omega(f))/3\}.
+\]
+Start with $v^0\ge s$. Given $v\ge f$ in the band $x\le t$, use the
+selection argument with $d=\max(x,\kappa)$. At positive survival,
+$w_i\ge f_i-\kappa-2\alpha$ since for $d=x$ we even have
+$w_i\ge s_i-2\alpha$. Other rows lose at most $\alpha^2$.
+Thus $H_j\le w_j\le U_j$ everywhere with equality $H_j=w_j$ on
+the support, giving membership in $\mathcal A(f)$ for small $\alpha$.
+Since these sets shrink with increasing floors, (F) at the last
+increase of each raised row gives $B_i(q,v)\ge f_i$, using
+$C_i+c_{-i}v_i\ge h_i f_i+c_{-i}f_i$ in the second case.
+Unraised rows retain their global guarantees on every finite word.
+
+An active nonpositive bonus gives a new minimum at most $t+2\alpha$.
+Otherwise, if $x\le\kappa$, active rows have $H_j\ge f_j-\eta$,
+giving a new minimum at most $(t+\omega(f))/2+\kappa+2\alpha$.
+If $x>\kappa$, all active $H_j\ge s_j-2\alpha$ by minimality of $x$.
+Thus $\omega(s)=0$ bounds the new minimum by $t+o(1)$.
+The limiting selection and iteration above give $d_*\le t$.
+Let $t\downarrow\omega(f)$.
+\end{proof}
+
+\paragraph{The pair bound.}
+Suppose every admissible point of $\mathcal A(f)$ has two actors.
+Write $B_{ij}=r_i(\{i,j\})-s_i$ and
+$L_{ij}=r_i(\{i,j\})-r_i(\{j\})$. Orient each passing pair $a,b$
+so $L_{ab}>0>L_{ba}$, possible since the determinant is
+$-L_{ab}L_{ba}>0$. Both bonuses $B_{ab},B_{ba}$ are positive.
+With $K_b=-L_{ba}$ and $\psi_b=s_b-f_b$,
+\[
+ d_*\le\max_{ab}\min\left\{
+ \frac{B_{ba}\psi_b}{K_b+\psi_b},\
+ \frac{B_{ab}(U_a-s_a)}{L_{ab}+U_a-s_a}\right\},
+\]
+where an empty maximum is zero. Indeed $H_b=s_b-K_b z_a$ and
+$H_a=s_a+L_{ab}z_b$ give $z_a\le(\psi_b+\eta)/K_b$ and
+$z_b\le(U_a-s_a)/L_{ab}$ in the supremum for $f$. Substitute in
+$Q_b-s_b=B_{ba}z_a/(1+z_a)$ and its counterpart, then let $\eta$
+decrease to zero. At threshold $s$ the first bound vanishes, proving
+$\omega(s)=0$. The first fraction is the exact supremum under the
+scalar deficit constraint alone, by monotonicity, with the zero
+endpoint interpreted by a limit. Game-level equality need not follow.
+
+\subsection{A family on graph 595}
+
+Index the payoff vectors by $\sum_{i\in J}2^i$ and take $4\le u\le5$,
+using $u$ locally as a parameter. Mask zero denotes $g$.
+\begin{center}
+\begin{tabular}{r rrrr@{\qquad}r rrrr}
+\toprule
+Mask&$r_0$&$r_1$&$r_2$&$r_3$&Mask&$r_0$&$r_1$&$r_2$&$r_3$\\
+\midrule
+0&$-1$&$-1$&$-1$&$-1$&8&$-1$&$-1/9$&$-7/38$&0\\
+1&0&$-1$&$5/19$&1&9&0&0&0&$-1$\\
+2&1&0&$-1$&$-2/9$&10&0&$-2$&$-u$&$-1$\\
+3&$1/2$&$1/2$&0&0&11&0&$-1$&0&$-1$\\
+4&1&1&0&$-5/6$&12&$-1/4$&0&$-2$&$-7/10$\\
+5&$1/2$&0&0&0&13&$-1/4$&0&$-1$&$-1$\\
+6&0&0&0&0&14&$-1/2$&$-1$&$-u-1$&$-1$\\
+7&0&$-1$&$-1$&0&15&0&$-1$&$-1$&$-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $s=v^0=0$. Sure quitting guarantees $-1/4$ to player zero
+and forced exits $\{2,3\}$ attain this upper bound on the floor.
+Always continuing guarantees $-u$ to player two, attained against
+forced exits $\{1,3\}$. Thus $m_0=-1/4<0$ and $m_2=-u$.
+Only $01$ can be admissible since players two and three have no
+positive quit rewards. On $01$ the bonuses are $q_1/2,q_0/2$ and
+$L_{01}=-1/2$, $L_{10}=3/2$. At unit odds (U) fails for every
+permitted $B$ since player zero cannot be protected and $H_1>0$.
+The global pair estimate gives $1/6$.
+
+Take $\sigma=1/10$, $f^0=(-1/4,-2,-u,-1)$, using row minima for
+the remaining players. Write $(a,b,c,d)$ locally for the four odds,
+zero off the support. Expansion yields
+\[
+ \begin{aligned}
+ H_1&=3a/2-17d/9-c-ac-ad-cd-acd,\\
+ H_2&=-5a/19+b-69d/38-ab-ad-bd-abd,\\
+ G_0&=(b+c)/2-cd/4 .
+ \end{aligned}
+\]
+If player one is active, $H_1\ge-21/10$ implies $d\le3/2$ since
+otherwise $a(3/2-d)\le0$ and $-17d/9<-21/10$.
+Conditional on any opponent exit for player two, exactly $\{1,3\}$
+then has probability at most $q_3\le3/5$, since the conditioning
+event has probability at least $q_1$. If one is inactive the exceptional
+event is impossible. Every other continuing reward on opponent exit is
+at least $-1$. Thus (F) raises row two to $-1-3(u-1)/5$, equal to
+$-14/5$ at $u=4$ and at least $-17/5$ throughout. At zero opponent
+hazard the second inequality in (F) holds automatically.
+
+On the smaller set, activity of two implies $H_2\ge-17/5-1/10$.
+For $d>2$ this is impossible since $b(1-d)\le0$ and
+$-69d/38<-69/19$. Hence either $c=0$ in odds notation or $d\le2$.
+In both cases $G_0\ge0$. Raise row zero to zero by (F). The pair
+bound now gives $d_*=0$ throughout the family. The polynomial and
+inequality checks are also recorded at Tiers 2 and 3 in
+\texttt{verify\_wave4a\_dynamic\_floor\_and\_dual.py}.
+
+\subsection{How much can a fixed prefix achieve?}
+
+Allow an arbitrary stationary tail after $H$ independent rounds and
+denote the infimum of maximal terminal regret by $\delta_H$.
+In particular $\delta_0$ tests stationary profiles. Put
+\[
+ \eta_0=\min_{q:c(q)=0}\max_i\ell_i(q,m).
+\]
+The constraint applies to prescribed play only. The minimum exists by
+compactness and continuity.
+
+\begin{theorem}[Fixed-prefix criterion]\label{thm:fixed-prefix}
+For each finite $H\ge1$,
+\[
+ \delta_H=0\quad\Longleftrightarrow\quad\delta_1=0
+ \quad\Longleftrightarrow\quad(\delta_0=0\ \text{or}\ \eta_0=0).
+\]
+If both quantities on the right are positive, then
+$\delta_H\ge(\eta_0/(4R))^{nH}\min(\delta_0,\eta_0/2)$.
+\end{theorem}
+\begin{proof}
+The scalar floor formula shows that stationary opponents approximate
+each individual floor, and all finite prefixes preserve these bounds
+on best values. If $\eta_0=0$, use a minimizing round. With two sure
+quitters no unilateral move reaches the tail. With a unique sure
+quitter $j$, only $j$ can reach it. Choose stationary opponents giving
+$v_j\le m_j+\epsilon$. The continue branch rises by at most $\epsilon$
+and compliance is unchanged. Thus $\delta_1=0$. A stationary tail
+can always be repeated in extra prefix slots, so
+$\delta_H\le\delta_1\le\delta_0$.
+
+Suppose now both quantities are positive. For an arbitrary first
+round $q$ and actual tail $(u,v)$ choose $j$ maximizing $q_j$ and
+raise $q_j$ to one, obtaining $\widehat q$. At $\widehat q$ losses
+for the others ignore the continuation, while $j$'s loss is
+nondecreasing in $v_j$. Hence $\max_i\ell_i(\widehat q,v)\ge\eta_0$.
+Changing one probability moves each pure branch and the prescribed
+mixture by at most $R(1-q_j)$ since all actual values lie in their
+row ranges. Taking maxima preserves this bound. Thus
+\[
+ \|e'\|_\infty\ge
+ \max\{\eta_0-2R(1-q_j),\ c\|e\|_\infty\}.
+\]
+If $1-q_j\le\eta_0/(4R)$ the first term is at least $\eta_0/2$.
+Otherwise $c\ge(1-q_j)^n>\lambda=(\eta_0/(4R))^n$.
+Taking infima gives $\delta_H\ge\min(\eta_0/2,\lambda\delta_{H-1})$.
+Iteration proves the bound since $\lambda\le1$.
+\end{proof}
+
+For each fixed profile of this form, a positive stationary opponent
+hazard bounds the expected tail waiting time uniformly over deviations
+by a geometric mean waiting time $1/h_i$. With zero opponent hazard
+every tail average is bounded above by $\max(g_i,s_i)$. Compliance
+averages converge by bounded convergence. Thus vanishing terminal gaps
+again yield a uniform payoff by subsequence selection. The lower bound
+for fixed $H$ allows the necessary prefix length to diverge as the
+tolerance decreases.
+
+\subsection{Lifting solvable subcoalitions}
+
+When a proper subcoalition can already play an approximate equilibrium
+by itself, a mild deterrence condition lifts it to the full game
+regardless of how severe the collisions inside the subcoalition are.
+
+\begin{theorem}[Subgame lifting]\label{thm:subgame-lift}
+Let $S\subsetneq N$ be a nonempty proper coalition whose restricted game
+$\Gamma_S$ (fixing $q_j=0$ for all $j\notin S$) satisfies
+$d_*(\Gamma_S)=0$---in particular any coalition with $|S|\le3$ by
+Theorem~\ref{thm:sp1-dim}, or any four-player coalition in the $197/218$
+classes of Theorem~\ref{thm:sp1-218}. Suppose that for every outsider
+$j\notin S$ and every nonempty $T\subseteq S$,
+\[
+ r_j(T\cup\{j\})\le r_j(T)\qquad\text{and}\qquad r_j(T)\ge s_j.
+\]
+Assume further that either $g_j\ge s_j$ for all $j\notin S$, or there
+exists $i\in S$ with $g_i<s_i$. Then $d_*(\Gamma)=0$.
+\end{theorem}
+\begin{proof}
+Extend any finite word $W_S=(q^1,\ldots,q^H)$ of $\Gamma_S$ to $N$ by
+setting $q_j^t=0$ for $j\notin S$, with total survival
+$c_W=\prod_{t=1}^H c(q^t)$. Consider an outsider $j\notin S$ who
+deviates to quit at date $d\in\{1,\ldots,H+1\}$. Before date $d$ the
+outcome matches compliance. At date $d\le H$, if a nonempty
+$T\subseteq S$ quits simultaneously, $j$ receives
+$r_j(T\cup\{j\})\le r_j(T)$, yielding nonpositive gain. If nobody in
+$S$ quits through date $d$, which occurs with probability
+$P_d=\prod_{t=1}^{\min(d,H)}c(q^t)$, then $j$ receives $s_j$, whereas
+compliance pays the continuation average over dates $d+1,\ldots,H$ with
+conditional survival $Q_d=\prod_{t=d+1}^H c(q^t)$:
+\[
+ u_j^{(d+1)}\ge (1-Q_d)s_j+Q_d g_j.
+\]
+Since $P_d Q_d=c_W$ for every $d$, every unilateral deviation of $j$
+gains at most
+\[
+ G_j(W_S)\le P_d\bigl(s_j-((1-Q_d)s_j+Q_d g_j)\bigr)_+
+ =c_W(s_j-g_j)_+.
+\]
+If $g_j\ge s_j$ for all $j\notin S$, then $G_j(W_S)=0$. Otherwise some
+$i\in S$ has $g_i<s_i$; deviating to quit at date $H+1$ gives
+$G_i(W_S)\ge c_W(s_i-g_i)$, whence
+\[
+ G_j(W_S)\le\frac{(s_j-g_j)_+}{s_i-g_i}\,G_i(W_S)
+ \qquad(\forall j\notin S).
+\]
+Choosing words $W_S$ with $\max_{i\in S}G_i(W_S)\to0$ drives
+$G(W_S)\to0$ across all $n$ players.
+\end{proof}
+
+\begin{example}[Separation from (A), (P), and static SP3.3]
+Take $n=4$, $S=\{0,1,2\}$, $g=-\ones$, and $s=0$. Set singletons to
+$r(\{0\})=(0,1,-2,1)$, $r(\{1\})=(-2,0,1,1)$, $r(\{2\})=(1,-2,0,1)$,
+and $r(\{3\})=(-2,-2,-2,0)$. On pairs inside $S$ set
+$r(\{0,1\})=(10,\tfrac12,-2,1)$, $r(\{1,2\})=(-2,10,\tfrac12,1)$, and
+$r(\{0,2\})=(\tfrac12,-2,10,1)$; set $r(\{0,1,2\})=(-3,-3,-3,1)$ and
+$r(T\cup\{3\})=(-2,-2,-2,0)$ for every nonempty $T\subseteq S$. Then
+all three pairs inside $S$ are admissible positive-index points
+($\det(-DH)=6>0$) and $m_i\le-2<0$ for every $i\in S$ (attained against
+the opposite pair), so (A), (P), and static SP3.3 all fail, whereas
+Theorem~\ref{thm:subgame-lift} gives $d_*=0$ unconditionally (checked in
+\texttt{verify\_\allowbreak wave5\_\allowbreak cubic\_\allowbreak
+kink\_\allowbreak and\_\allowbreak lift.py}).
+\end{example}

@@ -1,0 +1,10 @@
+name = "quitting_4p"
+version = "0.1.0"
+defaultTargets = ["Quitting4P"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "Quitting4P"

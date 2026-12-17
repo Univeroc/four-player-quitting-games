@@ -1,0 +1,29 @@
+{
+  "game": "Core4_PureH1 (Monster_6)",
+  "theorem": "d_*(Core4_PureH1) = 0 via 100% outward-rounded mpmath.iv (dps=30) 2D box self-mapping",
+  "elapsed_sec": 8.968,
+  "grid": "32x32",
+  "n_14_steps": 65,
+  "box_R": [
+    [
+      2.525,
+      2.555
+    ],
+    [
+      2.485,
+      2.515
+    ]
+  ],
+  "image_PR": [
+    [
+      2.531764155942086,
+      2.5505472624917207
+    ],
+    [
+      2.4965967315555426,
+      2.5109457764917202
+    ]
+  ],
+  "max_S_opp_per_cycle": 0.15547893853328199,
+  "status": "PROVED_EXACT_ZERO"
+}

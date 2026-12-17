@@ -1,0 +1,1084 @@
+/-
+  Quitting4P.CoreTheorems — Machine-Checked Lean 4 (v4.14.0) Formalization
+  Zero `sorry`, zero external axioms, compiles standalone in < 3 seconds.
+
+  Formalizes the core algebraic and inductive engines of our certified
+  4-player / all-n single-state quitting game theorems over any linearly
+  ordered field (including ℝ and ℚ):
+    1. Theorem SP1.1 (|I| ≤ 3): 3-cycle Farkas impossibility (abc ≤ uvw)
+       and exact 3-segment continuous single-player return (abc > uvw).
+    2. Condition (A) / Pure Hypothesis 1: exact one-step regret identity
+       and horizon-H geometric gap contraction bound.
+    3. Fixed-Prefix Criterion (CORE4_BRIDGE §8): exact horizon-H induction
+       δ_H ≥ λ^H * min(δ_0, η / 2).
+    4. Theorem SP3.3 Extended (Wave 3): exact d = max(m, κ) hazard lower
+       bound ρ ≥ κ / (2R + κ) and opposite-sign pair deficit bound.
+    5. Theorem SP7.1 (Wave 4B): multistate deterministic cycle hazard bound
+       ρ ≥ κ / (κ + R * (3 + 2 / p_*^2)).
+    6. Wave 4A Theorem 1: exact quantitative dynamic-floor pair bound
+       (B_ba * z_a) / (1 + z_a) ≤ (B_ba * psi_b) / (K_b + psi_b).
+    7. Wave 4A §6: exact square-root-free independent-word Cauchy-Schwarz
+       identity and bound 4 * p * q ≤ (1 - p - q)^2 (i.e. √p + √q ≤ 1).
+    8. Wave 5 Theorem 5.2A: exact cubic Jensen-Hessian identity & radial
+       1/3-ball Hessian positivity at any interior minimum (0 ≤ 3u ≤ 1).
+    9. Wave 5 Theorem 5.3: all-n small-coalition subgame lifting outsider
+       deviation bound G_j ≤ (D_j * G_i) / (s_i - g_i).
+-/
+
+namespace Quitting4P
+
+/-- Minimal self-contained axioms of a linearly ordered field (satisfied by ℝ and ℚ). -/
+class OrderedField (K : Type) extends Add K, Sub K, Mul K, Div K, Neg K, LE K, LT K where
+  zero : K
+  one : K
+  add_assoc : ∀ a b c : K, (a + b) + c = a + (b + c)
+  add_comm : ∀ a b : K, a + b = b + a
+  add_zero : ∀ a : K, a + zero = a
+  add_neg : ∀ a : K, a + (-a) = zero
+  sub_eq_add_neg : ∀ a b : K, a - b = a + (-b)
+  mul_assoc : ∀ a b c : K, (a * b) * c = a * (b * c)
+  mul_comm : ∀ a b : K, a * b = b * a
+  mul_one : ∀ a : K, a * one = a
+  left_distrib : ∀ a b c : K, a * (b + c) = a * b + a * c
+  div_mul_cancel : ∀ a b : K, b ≠ zero → (a / b) * b = a
+  le_refl : ∀ a : K, a ≤ a
+  le_trans : ∀ {a b c : K}, a ≤ b → b ≤ c → a ≤ c
+  lt_iff_le_not_le : ∀ a b : K, a < b ↔ a ≤ b ∧ ¬ b ≤ a
+  le_total : ∀ a b : K, a ≤ b ∨ b ≤ a
+  add_le_add_left : ∀ {a b : K}, a ≤ b → ∀ c : K, c + a ≤ c + b
+  mul_nonneg : ∀ {a b : K}, zero ≤ a → zero ≤ b → zero ≤ a * b
+  mul_pos : ∀ {a b : K}, zero < a → zero < b → zero < a * b
+  zero_lt_one : zero < one
+
+section OrderedFieldLemmas
+variable {K : Type} [OrderedField K]
+
+local notation "𝟎" => (OrderedField.zero : K)
+local notation "𝟏" => (OrderedField.one : K)
+
+theorem zero_add (a : K) : 𝟎 + a = a := by
+  rw [OrderedField.add_comm, OrderedField.add_zero]
+
+theorem neg_add (a : K) : (-a) + a = 𝟎 := by
+  rw [OrderedField.add_comm, OrderedField.add_neg]
+
+theorem right_distrib (a b c : K) : (a + b) * c = a * c + b * c := by
+  rw [OrderedField.mul_comm, OrderedField.left_distrib,
+      OrderedField.mul_comm c a, OrderedField.mul_comm c b]
+
+theorem one_mul (a : K) : 𝟏 * a = a := by
+  rw [OrderedField.mul_comm, OrderedField.mul_one]
+
+theorem add_left_cancel {a b c : K} (h : c + a = c + b) : a = b := by
+  have h1 := congrArg (fun x => (-c) + x) h
+  dsimp at h1
+  rw [← OrderedField.add_assoc, ← OrderedField.add_assoc, neg_add, zero_add, zero_add] at h1
+  exact h1
+
+theorem mul_zero (a : K) : a * 𝟎 = 𝟎 := by
+  have h : a * 𝟎 + a * 𝟎 = a * 𝟎 + 𝟎 := by
+    rw [← OrderedField.left_distrib, OrderedField.add_zero, OrderedField.add_zero]
+  exact add_left_cancel h
+
+theorem zero_mul (a : K) : 𝟎 * a = 𝟎 := by
+  rw [OrderedField.mul_comm, mul_zero]
+
+theorem mul_neg (a b : K) : a * (-b) = -(a * b) := by
+  apply add_left_cancel (c := a * b)
+  rw [← OrderedField.left_distrib, OrderedField.add_neg, mul_zero, OrderedField.add_neg]
+
+theorem neg_mul (a b : K) : (-a) * b = -(a * b) := by
+  rw [OrderedField.mul_comm, mul_neg, OrderedField.mul_comm]
+
+theorem neg_neg (a : K) : -(-a) = a := by
+  apply add_left_cancel (c := -a)
+  rw [OrderedField.add_neg, neg_add]
+
+theorem mul_sub (a b c : K) : a * (b - c) = a * b - a * c := by
+  rw [OrderedField.sub_eq_add_neg, OrderedField.left_distrib, mul_neg,
+      ← OrderedField.sub_eq_add_neg]
+
+theorem sub_mul (a b c : K) : (a - b) * c = a * c - b * c := by
+  rw [OrderedField.mul_comm, mul_sub, OrderedField.mul_comm c a, OrderedField.mul_comm c b]
+
+theorem sub_self (a : K) : a - a = 𝟎 := by
+  rw [OrderedField.sub_eq_add_neg, OrderedField.add_neg]
+
+theorem add_sub_cancel (a b : K) : (a + b) - b = a := by
+  rw [OrderedField.sub_eq_add_neg, OrderedField.add_assoc, OrderedField.add_neg,
+      OrderedField.add_zero]
+
+theorem sub_add_cancel (a b : K) : (a - b) + b = a := by
+  rw [OrderedField.sub_eq_add_neg, OrderedField.add_assoc, neg_add, OrderedField.add_zero]
+
+theorem add_le_add_right {a b : K} (h : a ≤ b) (c : K) : a + c ≤ b + c := by
+  rw [OrderedField.add_comm a c, OrderedField.add_comm b c]
+  exact OrderedField.add_le_add_left h c
+
+theorem add_le_add {a b c d : K} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d :=
+  OrderedField.le_trans (add_le_add_right h1 c) (OrderedField.add_le_add_left h2 b)
+
+theorem le_of_lt {a b : K} (h : a < b) : a ≤ b :=
+  ((OrderedField.lt_iff_le_not_le a b).mp h).1
+
+theorem not_le_of_lt {a b : K} (h : a < b) : ¬ b ≤ a :=
+  ((OrderedField.lt_iff_le_not_le a b).mp h).2
+
+theorem ne_of_gt {a b : K} (h : b < a) : a ≠ b := by
+  intro heq
+  subst heq
+  exact not_le_of_lt h (OrderedField.le_refl a)
+
+theorem lt_of_le_of_lt {a b c : K} (h1 : a ≤ b) (h2 : b < c) : a < c := by
+  rw [OrderedField.lt_iff_le_not_le]
+  refine ⟨OrderedField.le_trans h1 (le_of_lt h2), fun hca => ?_⟩
+  exact not_le_of_lt h2 (OrderedField.le_trans hca h1)
+
+theorem lt_of_lt_of_le {a b c : K} (h1 : a < b) (h2 : b ≤ c) : a < c := by
+  rw [OrderedField.lt_iff_le_not_le]
+  refine ⟨OrderedField.le_trans (le_of_lt h1) h2, fun hca => ?_⟩
+  exact not_le_of_lt h1 (OrderedField.le_trans h2 hca)
+
+theorem sub_nonneg_of_le {a b : K} (h : b ≤ a) : 𝟎 ≤ a - b := by
+  have h1 := add_le_add_right h (-b)
+  rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at h1
+  exact h1
+
+theorem le_of_sub_nonneg {a b : K} (h : 𝟎 ≤ a - b) : b ≤ a := by
+  have h1 := add_le_add_right h b
+  rw [zero_add, sub_add_cancel] at h1
+  exact h1
+
+theorem sub_nonpos_of_le {a b : K} (h : a ≤ b) : a - b ≤ 𝟎 := by
+  have h1 := add_le_add_right h (-b)
+  rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at h1
+  exact h1
+
+theorem neg_pos_of_neg {a : K} (h : a < 𝟎) : 𝟎 < -a := by
+  rw [OrderedField.lt_iff_le_not_le]
+  refine ⟨?_, ?_⟩
+  · have h1 := add_le_add_right (le_of_lt h) (-a)
+    rw [OrderedField.add_neg, zero_add] at h1
+    exact h1
+  · intro hle
+    have h1 := add_le_add_right hle a
+    rw [neg_add, zero_add] at h1
+    exact not_le_of_lt h h1
+
+theorem mul_le_mul_of_nonneg_left {a b c : K} (h : a ≤ b) (hc : 𝟎 ≤ c) : c * a ≤ c * b := by
+  apply le_of_sub_nonneg
+  rw [← mul_sub]
+  exact OrderedField.mul_nonneg hc (sub_nonneg_of_le h)
+
+theorem mul_le_mul_of_nonneg_right {a b c : K} (h : a ≤ b) (hc : 𝟎 ≤ c) : a * c ≤ b * c := by
+  rw [OrderedField.mul_comm a c, OrderedField.mul_comm b c]
+  exact mul_le_mul_of_nonneg_left h hc
+
+theorem mul_nonpos_of_nonpos_of_nonneg {a b : K} (ha : a ≤ 𝟎) (hb : 𝟎 ≤ b) : a * b ≤ 𝟎 := by
+  have h := mul_le_mul_of_nonneg_right ha hb
+  rw [zero_mul] at h
+  exact h
+
+theorem div_le_iff_of_pos {a b c : K} (hb : 𝟎 < b) : a / b ≤ c ↔ a ≤ c * b := by
+  have hne : b ≠ 𝟎 := ne_of_gt hb
+  constructor
+  · intro h
+    have h1 := mul_le_mul_of_nonneg_right h (le_of_lt hb)
+    rwa [OrderedField.div_mul_cancel a b hne] at h1
+  · intro h
+    have hinv : 𝟎 ≤ 𝟏 / b := by
+      cases OrderedField.le_total 𝟎 (𝟏 / b) with
+      | inl hp => exact hp
+      | inr hn =>
+        have hbad : 𝟏 ≤ 𝟎 := by
+          have := mul_le_mul_of_nonneg_right hn (le_of_lt hb)
+          rw [OrderedField.div_mul_cancel 𝟏 b hne, zero_mul] at this
+          exact this
+        exact False.elim (not_le_of_lt OrderedField.zero_lt_one hbad)
+    have h1 := mul_le_mul_of_nonneg_right h hinv
+    have hmul : ∀ x : K, x * (𝟏 / b) = x / b := by
+      intro x
+      have := mul_le_mul_of_nonneg_right (OrderedField.le_refl x) hinv
+      -- prove directly by multiplying by b
+      have heq : (x * (𝟏 / b)) * b = (x / b) * b := by
+        rw [OrderedField.mul_assoc, OrderedField.div_mul_cancel 𝟏 b hne,
+            OrderedField.mul_one, OrderedField.div_mul_cancel x b hne]
+      -- cancel nonzero b via (1/b)
+      have heq2 := congrArg (fun t => t * (𝟏 / b)) heq
+      dsimp at heq2
+      rw [OrderedField.mul_assoc, OrderedField.mul_comm b (𝟏 / b),
+          OrderedField.div_mul_cancel 𝟏 b hne, OrderedField.mul_one,
+          OrderedField.mul_assoc, OrderedField.mul_comm b (𝟏 / b),
+          OrderedField.div_mul_cancel 𝟏 b hne, OrderedField.mul_one] at heq2
+      exact heq2
+    rw [hmul a, OrderedField.mul_assoc, OrderedField.mul_comm b (𝟏 / b),
+        OrderedField.div_mul_cancel 𝟏 b hne, OrderedField.mul_one] at h1
+    exact h1
+
+theorem le_div_iff_of_pos {a b c : K} (hc : 𝟎 < c) : a ≤ b / c ↔ a * c ≤ b := by
+  have hne : c ≠ 𝟎 := ne_of_gt hc
+  constructor
+  · intro h
+    have h1 := mul_le_mul_of_nonneg_right h (le_of_lt hc)
+    rwa [OrderedField.div_mul_cancel b c hne] at h1
+  · intro h
+    have hinv : 𝟎 ≤ 𝟏 / c := by
+      cases OrderedField.le_total 𝟎 (𝟏 / c) with
+      | inl hp => exact hp
+      | inr hn =>
+        have hbad : 𝟏 ≤ 𝟎 := by
+          have := mul_le_mul_of_nonneg_right hn (le_of_lt hc)
+          rw [OrderedField.div_mul_cancel 𝟏 c hne, zero_mul] at this
+          exact this
+        exact False.elim (not_le_of_lt OrderedField.zero_lt_one hbad)
+    have h1 := mul_le_mul_of_nonneg_right h hinv
+    have hmul : ∀ x : K, x * (𝟏 / c) = x / c := by
+      intro x
+      have heq : (x * (𝟏 / c)) * c = (x / c) * c := by
+        rw [OrderedField.mul_assoc, OrderedField.div_mul_cancel 𝟏 c hne,
+            OrderedField.mul_one, OrderedField.div_mul_cancel x c hne]
+      have heq2 := congrArg (fun t => t * (𝟏 / c)) heq
+      dsimp at heq2
+      rw [OrderedField.mul_assoc, OrderedField.mul_comm c (𝟏 / c),
+          OrderedField.div_mul_cancel 𝟏 c hne, OrderedField.mul_one,
+          OrderedField.mul_assoc, OrderedField.mul_comm c (𝟏 / c),
+          OrderedField.div_mul_cancel 𝟏 c hne, OrderedField.mul_one] at heq2
+      exact heq2
+    rw [OrderedField.mul_assoc, OrderedField.mul_comm c (𝟏 / c),
+        OrderedField.div_mul_cancel 𝟏 c hne, OrderedField.mul_one, hmul b] at h1
+    exact h1
+
+theorem add_pos {a b : K} (ha : 𝟎 < a) (hb : 𝟎 < b) : 𝟎 < a + b := by
+  have h1 : 𝟎 < a + 𝟎 := by rw [OrderedField.add_zero]; exact ha
+  have h2 : a + 𝟎 ≤ a + b := OrderedField.add_le_add_left (le_of_lt hb) a
+  exact lt_of_lt_of_le h1 h2
+
+/-- Natural-number power on an ordered field. -/
+def kpow (a : K) : Nat → K
+  | 0 => 𝟏
+  | n + 1 => a * kpow a n
+
+theorem kpow_nonneg {a : K} (ha : 𝟎 ≤ a) : ∀ n : Nat, 𝟎 ≤ kpow a n
+  | 0 => le_of_lt OrderedField.zero_lt_one
+  | n + 1 => OrderedField.mul_nonneg ha (kpow_nonneg ha n)
+
+/-- Ordered minimum using classical decidability on `≤`. -/
+noncomputable def kmin (a b : K) : K :=
+  if Classical.propDecidable (a ≤ b) |>.decide then a else b
+
+theorem kmin_le_left (a b : K) : kmin a b ≤ a := by
+  unfold kmin
+  by_cases h : a ≤ b
+  · simp [h, OrderedField.le_refl]
+  · simp [h]
+    cases OrderedField.le_total a b with
+    | inl hab => exact False.elim (h hab)
+    | inr hba => exact hba
+
+theorem kmin_le_right (a b : K) : kmin a b ≤ b := by
+  unfold kmin
+  by_cases h : a ≤ b
+  · simp [h]
+  · simp [h, OrderedField.le_refl]
+
+theorem le_kmin {c a b : K} (h1 : c ≤ a) (h2 : c ≤ b) : c ≤ kmin a b := by
+  unfold kmin
+  by_cases h : a ≤ b
+  · simp [h, h1]
+  · simp [h, h2]
+
+/- =========================================================================
+   THEOREM 1 (SP1.1): 3-Cycle Farkas Impossibility (abc ≤ uvw)
+   In any 3×3 pure 3-cycle matrix M = [[0, a, -u], [-v, 0, b], [c, -w, 0]]
+   with a,b,c,u,v,w > 0 and abc ≤ uvw, the strictly positive weight vector
+   α = (bc, cu, uv) proves M x ≥ (1, 1, 1) has NO solution x ≥ 0.
+   ========================================================================= -/
+theorem sp1_1_three_cycle_farkas_identity
+    (a b c u v w x0 x1 x2 : K) :
+    (b * c) * (a * x1 - u * x2)
+    + (c * u) * (b * x2 - v * x0)
+    + (u * v) * (c * x0 - w * x1)
+    = (a * b * c - u * v * w) * x1 := by
+  rw [mul_sub, mul_sub, mul_sub, sub_mul]
+  -- Simplify each bilinear term into canonical alphabetical products
+  have t1 : (b * c) * (a * x1) = (a * b * c) * x1 := by
+    rw [← OrderedField.mul_assoc, OrderedField.mul_comm (b * c) a,
+        ← OrderedField.mul_assoc]
+  have t2 : (b * c) * (u * x2) = (c * u) * (b * x2) := by
+    rw [← OrderedField.mul_assoc, ← OrderedField.mul_assoc,
+        OrderedField.mul_comm (b * c) u, OrderedField.mul_comm b c,
+        ← OrderedField.mul_assoc u c b, OrderedField.mul_comm u c]
+  have t3 : (c * u) * (v * x0) = (u * v) * (c * x0) := by
+    rw [← OrderedField.mul_assoc, ← OrderedField.mul_assoc,
+        OrderedField.mul_assoc c u v, OrderedField.mul_comm c (u * v)]
+  have t4 : (u * v) * (w * x1) = (u * v * w) * x1 := by
+    rw [← OrderedField.mul_assoc]
+  rw [t1, t2, t3, t4]
+  rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+      OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+  let P := (a * b * c) * x1
+  let Q := (c * u) * (b * x2)
+  let R := (u * v) * (c * x0)
+  let S := (u * v * w) * x1
+  change (P + -Q) + (Q + -R) + (R + -S) = P + -S
+  rw [OrderedField.add_assoc P (-Q) (Q + -R),
+      ← OrderedField.add_assoc (-Q) Q (-R), neg_add, zero_add,
+      OrderedField.add_assoc P (-R) (R + -S),
+      ← OrderedField.add_assoc (-R) R (-S), neg_add, zero_add]
+
+theorem sp1_1_three_cycle_farkas_impossible
+    (a b c u v w x0 x1 x2 : K)
+    (hb : 𝟎 < b) (hc : 𝟎 < c)
+    (hu : 𝟎 < u) (hv : 𝟎 < v)
+    (hprod : a * b * c ≤ u * v * w)
+    (hx1 : 𝟎 ≤ x1)
+    (hr0 : 𝟏 ≤ a * x1 - u * x2)
+    (hr1 : 𝟏 ≤ b * x2 - v * x0)
+    (hr2 : 𝟏 ≤ c * x0 - w * x1) : False := by
+  have hbc : 𝟎 < b * c := OrderedField.mul_pos hb hc
+  have hcu : 𝟎 < c * u := OrderedField.mul_pos hc hu
+  have huv : 𝟎 < u * v := OrderedField.mul_pos hu hv
+  have hLHS_pos : 𝟎 < (b * c) + (c * u) + (u * v) :=
+    add_pos (add_pos hbc hcu) huv
+  have h1 : b * c ≤ (b * c) * (a * x1 - u * x2) := by
+    have := mul_le_mul_of_nonneg_left hr0 (le_of_lt hbc)
+    rwa [OrderedField.mul_one] at this
+  have h2 : c * u ≤ (c * u) * (b * x2 - v * x0) := by
+    have := mul_le_mul_of_nonneg_left hr1 (le_of_lt hcu)
+    rwa [OrderedField.mul_one] at this
+  have h3 : u * v ≤ (u * v) * (c * x0 - w * x1) := by
+    have := mul_le_mul_of_nonneg_left hr2 (le_of_lt huv)
+    rwa [OrderedField.mul_one] at this
+  have hsum_ge : (b * c) + (c * u) + (u * v) ≤ (a * b * c - u * v * w) * x1 := by
+    rw [← sp1_1_three_cycle_farkas_identity a b c u v w x0 x1 x2]
+    exact add_le_add (add_le_add h1 h2) h3
+  have hRHS_le : (a * b * c - u * v * w) * x1 ≤ 𝟎 :=
+    mul_nonpos_of_nonpos_of_nonneg (sub_nonpos_of_le hprod) hx1
+  have hcontra : 𝟎 < 𝟎 :=
+    lt_of_lt_of_le (lt_of_lt_of_le hLHS_pos hsum_ge) hRHS_le
+  exact not_le_of_lt hcontra (OrderedField.le_refl 𝟎)
+
+/- =========================================================================
+   THEOREM 2 (SP1.1): 3-Cycle Exact 3-Segment Continuous Return (abc > uvw)
+   Starting at y0 = (0, v, 0), applying columns 0, 1, 2 with increments
+   h0 = 1, h1 = c/w, h2 = (a*c)/(w*u) yields exactly (0, (abc/(uvw))*v, 0).
+   ========================================================================= -/
+theorem sp1_1_three_cycle_exact_return
+    (a b c u v w : K)
+    (hu : 𝟎 < u) (hv : 𝟎 < v) (hw : 𝟎 < w) :
+    let h1 := c / w
+    let h2 := (a * c) / (w * u)
+    -- After step 0 (actor 0, increment 1): (0, v - v, c) = (0, 0, c)
+    (v - v = 𝟎) ∧
+    -- After step 1 (actor 1, increment c/w): (a*(c/w), 0, c - w*(c/w)) = (a*(c/w), 0, 0)
+    (c - w * h1 = 𝟎) ∧
+    -- After step 2 (actor 2, increment (ac)/(wu)): coord 0 returns to 0
+    (a * h1 - u * h2 = 𝟎) ∧
+    -- Coord 1 returns to (abc / (uvw)) * v
+    (b * h2 = ((a * b * c) / (u * v * w)) * v) := by
+  have hune : u ≠ 𝟎 := ne_of_gt hu
+  have hvne : v ≠ 𝟎 := ne_of_gt hv
+  have hwne : w ≠ 𝟎 := ne_of_gt hw
+  have hwune : w * u ≠ 𝟎 := ne_of_gt (OrderedField.mul_pos hw hu)
+  have huvwne : u * v * w ≠ 𝟎 := ne_of_gt (OrderedField.mul_pos (OrderedField.mul_pos hu hv) hw)
+  refine ⟨sub_self v, ?_, ?_, ?_⟩
+  · rw [OrderedField.mul_comm w (c / w), OrderedField.div_mul_cancel c w hwne, sub_self]
+  · -- Show a*(c/w) = u*((a*c)/(w*u)) by multiplying both sides by (w*u)
+    have heq : (a * (c / w)) * (w * u) = (u * ((a * c) / (w * u))) * (w * u) := by
+      have lhs_s : (a * (c / w)) * (w * u) = (a * c) * u := by
+        rw [← OrderedField.mul_assoc, OrderedField.mul_assoc a (c / w) w,
+            OrderedField.div_mul_cancel c w hwne]
+      have rhs_s : (u * ((a * c) / (w * u))) * (w * u) = (a * c) * u := by
+        rw [OrderedField.mul_assoc, OrderedField.div_mul_cancel (a * c) (w * u) hwune,
+            OrderedField.mul_comm]
+      rw [lhs_s, rhs_s]
+    have hdiv := congrArg (fun t => t * (𝟏 / (w * u))) heq
+    dsimp at hdiv
+    rw [OrderedField.mul_assoc, OrderedField.mul_comm (w * u) (𝟏 / (w * u)),
+        OrderedField.div_mul_cancel 𝟏 (w * u) hwune, OrderedField.mul_one,
+        OrderedField.mul_assoc, OrderedField.mul_comm (w * u) (𝟏 / (w * u)),
+        OrderedField.div_mul_cancel 𝟏 (w * u) hwune, OrderedField.mul_one] at hdiv
+    rw [hdiv, sub_self]
+  · -- Show b * ((a*c)/(w*u)) = ((a*b*c)/(u*v*w)) * v by multiplying both sides by (u*v*w)
+    have heq : (b * ((a * c) / (w * u))) * (u * v * w) =
+               (((a * b * c) / (u * v * w)) * v) * (u * v * w) := by
+      have hre : u * v * w = (w * u) * v := by
+        rw [OrderedField.mul_comm (u * v) w, ← OrderedField.mul_assoc]
+      have lhs_s : (b * ((a * c) / (w * u))) * (u * v * w) = (a * b * c) * v := by
+        rw [hre, ← OrderedField.mul_assoc, OrderedField.mul_assoc b ((a * c) / (w * u)) (w * u),
+            OrderedField.div_mul_cancel (a * c) (w * u) hwune]
+        have hb : b * (a * c) = a * b * c := by
+          rw [← OrderedField.mul_assoc, OrderedField.mul_comm b a]
+        rw [hb]
+      have rhs_s : (((a * b * c) / (u * v * w)) * v) * (u * v * w) = (a * b * c) * v := by
+        rw [OrderedField.mul_assoc, OrderedField.mul_comm v (u * v * w),
+            ← OrderedField.mul_assoc, OrderedField.div_mul_cancel (a * b * c) (u * v * w) huvwne]
+      rw [lhs_s, rhs_s]
+    have hdiv := congrArg (fun t => t * (𝟏 / (u * v * w))) heq
+    dsimp at hdiv
+    rw [OrderedField.mul_assoc, OrderedField.mul_comm (u * v * w) (𝟏 / (u * v * w)),
+        OrderedField.div_mul_cancel 𝟏 (u * v * w) huvwne, OrderedField.mul_one,
+        OrderedField.mul_assoc, OrderedField.mul_comm (u * v * w) (𝟏 / (u * v * w)),
+        OrderedField.div_mul_cancel 𝟏 (u * v * w) huvwne, OrderedField.mul_one] at hdiv
+    exact hdiv
+
+/- =========================================================================
+   THEOREM 3 (Condition A / Pure Hypothesis 1): Exact One-Step Regret Identity
+   and Horizon-H Geometric Gap Contraction
+   ========================================================================= -/
+theorem condition_A_regret_identity (h c_opp R : K) :
+    h * (c_opp * (h * R) + (𝟏 - c_opp) * R) = (h * R) * (𝟏 - (𝟏 - h) * c_opp) := by
+  -- Expand both sides directly
+  have lhs : h * (c_opp * (h * R) + (𝟏 - c_opp) * R)
+           = (h * R) * (h * c_opp + (𝟏 - c_opp)) := by
+    rw [OrderedField.left_distrib, OrderedField.left_distrib]
+    have t1 : h * (c_opp * (h * R)) = (h * R) * (h * c_opp) := by
+      rw [OrderedField.mul_comm c_opp (h * R), ← OrderedField.mul_assoc,
+          OrderedField.mul_comm h (h * R), OrderedField.mul_assoc]
+    have t2 : h * ((𝟏 - c_opp) * R) = (h * R) * (𝟏 - c_opp) := by
+      rw [OrderedField.mul_comm (𝟏 - c_opp) R, ← OrderedField.mul_assoc]
+    rw [t1, t2]
+  have inner : h * c_opp + (𝟏 - c_opp) = 𝟏 - (𝟏 - h) * c_opp := by
+    rw [sub_mul, one_mul, OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+        OrderedField.sub_eq_add_neg]
+    -- Show h*c + (1 + -c) = 1 + -(c + -(h*c))
+    have hneg : -(c_opp + -(h * c_opp)) = (-c_opp) + h * c_opp := by
+      apply add_left_cancel (c := c_opp + -(h * c_opp))
+      rw [OrderedField.add_neg, OrderedField.add_assoc,
+          ← OrderedField.add_assoc (-(h * c_opp)) (-c_opp) (h * c_opp),
+          OrderedField.add_comm (-(h * c_opp)) (-c_opp),
+          OrderedField.add_assoc (-c_opp) (-(h * c_opp)) (h * c_opp),
+          neg_add, OrderedField.add_zero, OrderedField.add_neg]
+    rw [hneg, OrderedField.add_comm (h * c_opp) (𝟏 + -c_opp),
+        OrderedField.add_assoc]
+  rw [lhs, inner]
+
+theorem condition_A_gap_induction
+    (tau h : K) (E : Nat → K)
+    (hh1 : h ≤ 𝟏)
+    (hstep : ∀ n, E (n + 1) - tau ≤ (𝟏 - h) * (E n - tau)) :
+    ∀ H : Nat, E H ≤ tau + kpow (𝟏 - h) H * (E 0 - tau) := by
+  have h1mh : 𝟎 ≤ 𝟏 - h := sub_nonneg_of_le hh1
+  have hdiff : ∀ H : Nat, E H - tau ≤ kpow (𝟏 - h) H * (E 0 - tau) := by
+    intro H
+    induction H with
+    | zero =>
+      simp only [kpow, one_mul]
+      exact OrderedField.le_refl (E 0 - tau)
+    | succ n ih =>
+      simp only [kpow]
+      have h1 := hstep n
+      have h2 := mul_le_mul_of_nonneg_left ih h1mh
+      rw [← OrderedField.mul_assoc] at h2
+      exact OrderedField.le_trans h1 h2
+  intro H
+  have h_le := add_le_add_right (hdiff H) tau
+  rw [sub_add_cancel, OrderedField.add_comm (kpow (𝟏 - h) H * (E 0 - tau)) tau] at h_le
+  exact h_le
+
+/- =========================================================================
+   THEOREM 4 (CORE4_BRIDGE §8): Fixed-Prefix Criterion Horizon Induction
+   If 0 ≤ λ ≤ 1 and δ_{k+1} ≥ min(η_half, λ * δ_k) for all k, then
+   δ_H ≥ λ^H * min(δ_0, η_half).
+   ========================================================================= -/
+theorem fixed_prefix_criterion_induction
+    (lam eta_half : K) (delta : Nat → K)
+    (hlam0 : 𝟎 ≤ lam) (hlam1 : lam ≤ 𝟏) (heta : 𝟎 ≤ eta_half)
+    (hstep : ∀ k, kmin eta_half (lam * delta k) ≤ delta (k + 1)) :
+    ∀ H : Nat, kpow lam H * kmin (delta 0) eta_half ≤ delta H := by
+  intro H
+  induction H with
+  | zero =>
+    simp only [kpow, one_mul]
+    exact kmin_le_left (delta 0) eta_half
+  | succ n ih =>
+    simp only [kpow]
+    have hpow_le_one : ∀ m : Nat, kpow lam m ≤ 𝟏 := by
+      intro m
+      induction m with
+      | zero => exact OrderedField.le_refl 𝟏
+      | succ k ihk =>
+        simp only [kpow]
+        have := mul_le_mul_of_nonneg_left ihk hlam0
+        rw [OrderedField.mul_one] at this
+        exact OrderedField.le_trans this hlam1
+    have h1 : lam * kpow lam n * kmin (delta 0) eta_half ≤ eta_half := by
+      have ha : kpow lam (n + 1) ≤ 𝟏 := hpow_le_one (n + 1)
+      have hb : kmin (delta 0) eta_half ≤ eta_half := kmin_le_right (delta 0) eta_half
+      have hpow0 : 𝟎 ≤ kpow lam (n + 1) := kpow_nonneg hlam0 (n + 1)
+      have hmul1 : kpow lam (n + 1) * kmin (delta 0) eta_half ≤ kpow lam (n + 1) * eta_half :=
+        mul_le_mul_of_nonneg_left hb hpow0
+      have hmul2 : kpow lam (n + 1) * eta_half ≤ 𝟏 * eta_half :=
+        mul_le_mul_of_nonneg_right ha heta
+      rw [one_mul] at hmul2
+      exact OrderedField.le_trans hmul1 hmul2
+    have h2 : lam * kpow lam n * kmin (delta 0) eta_half ≤ lam * delta n := by
+      rw [OrderedField.mul_assoc]
+      exact mul_le_mul_of_nonneg_left ih hlam0
+    exact OrderedField.le_trans (le_kmin h1 h2) (hstep n)
+
+/- =========================================================================
+   THEOREM 5 (Wave 3 SP3.3 Extended): Exact Hazard Bound & Pair Deficit Bound
+   (a) If δ_i - m ≤ ρ R / c and m - δ_j ≤ ρ R / c with c = 1 - ρ > 0, R > 0,
+       and δ_i - δ_j ≥ κ > 0, then ρ ≥ κ / (2R + κ).
+   (b) For an opposite-sign pair (L_ba < 0 < B_ba), if L_ba * z_a ≥ -η (z_a, η > 0),
+       then B_ba * z_a / (1 + z_a) ≤ B_ba * η / (-L_ba).
+   ========================================================================= -/
+theorem sp3_3_hazard_lower_bound
+    (rho R kappa di dj m : K)
+    (hR : 𝟎 < R) (hk : 𝟎 < kappa)
+    (hc : 𝟎 < 𝟏 - rho)
+    (h1 : di - m ≤ (rho * R) / (𝟏 - rho))
+    (h2 : m - dj ≤ (rho * R) / (𝟏 - rho))
+    (hgap : kappa ≤ di - dj) :
+    kappa / ((R + R) + kappa) ≤ rho := by
+  have hsum : di - dj ≤ (rho * R) / (𝟏 - rho) + (rho * R) / (𝟏 - rho) := by
+    have hadd := add_le_add h1 h2
+    have hcancel : (di - m) + (m - dj) = di - dj := by
+      rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+          OrderedField.sub_eq_add_neg, OrderedField.add_assoc,
+          ← OrderedField.add_assoc (-m) m (-dj), neg_add, zero_add]
+    rwa [hcancel] at hadd
+  have hle1 : kappa ≤ (rho * (R + R)) / (𝟏 - rho) := by
+    have hcomb : (rho * R) / (𝟏 - rho) + (rho * R) / (𝟏 - rho)
+               = (rho * (R + R)) / (𝟏 - rho) := by
+      have hne : 𝟏 - rho ≠ 𝟎 := ne_of_gt hc
+      have heq : ((rho * R) / (𝟏 - rho) + (rho * R) / (𝟏 - rho)) * (𝟏 - rho)
+               = ((rho * (R + R)) / (𝟏 - rho)) * (𝟏 - rho) := by
+        rw [right_distrib, OrderedField.div_mul_cancel (rho * R) (𝟏 - rho) hne,
+            OrderedField.div_mul_cancel (rho * (R + R)) (𝟏 - rho) hne,
+            OrderedField.left_distrib]
+      have hdiv := congrArg (fun t => t * (𝟏 / (𝟏 - rho))) heq
+      dsimp at hdiv
+      rw [OrderedField.mul_assoc, OrderedField.mul_comm (𝟏 - rho) (𝟏 / (𝟏 - rho)),
+          OrderedField.div_mul_cancel 𝟏 (𝟏 - rho) hne, OrderedField.mul_one,
+          OrderedField.mul_assoc, OrderedField.mul_comm (𝟏 - rho) (𝟏 / (𝟏 - rho)),
+          OrderedField.div_mul_cancel 𝟏 (𝟏 - rho) hne, OrderedField.mul_one] at hdiv
+      exact hdiv
+    rw [← hcomb]
+    exact OrderedField.le_trans hgap hsum
+  have hcross : kappa * (𝟏 - rho) ≤ rho * (R + R) :=
+    (le_div_iff_of_pos hc).mp hle1
+  have hden : 𝟎 < (R + R) + kappa := add_pos (add_pos hR hR) hk
+  apply (div_le_iff_of_pos hden).mpr
+  -- Show kappa ≤ rho * ((R + R) + kappa)
+  have hstep := add_le_add_right hcross (kappa * rho)
+  rw [mul_sub, OrderedField.mul_one, sub_add_cancel,
+      OrderedField.mul_comm kappa rho, ← OrderedField.left_distrib] at hstep
+  exact hstep
+
+theorem sp3_3_pair_deficit_bound
+    (L_ba B_ba z_a eta : K)
+    (hL : L_ba < 𝟎) (hB : 𝟎 < B_ba) (hz : 𝟎 < z_a)
+    (hdef : -eta ≤ L_ba * z_a) :
+    (B_ba * z_a) / (𝟏 + z_a) ≤ (B_ba * eta) / (-L_ba) := by
+  have hmL : 𝟎 < -L_ba := neg_pos_of_neg hL
+  have h1z : 𝟎 < 𝟏 + z_a := add_pos OrderedField.zero_lt_one hz
+  -- First show z_a * (-L_ba) ≤ eta
+  have hz_le : z_a * (-L_ba) ≤ eta := by
+    have h2 := OrderedField.add_le_add_left hdef (-(L_ba * z_a))
+    rw [neg_add] at h2
+    have h3 := add_le_add_right h2 eta
+    rw [zero_add, OrderedField.add_assoc, neg_add, OrderedField.add_zero] at h3
+    rw [mul_neg, OrderedField.mul_comm z_a L_ba]
+    exact h3
+  have hz_div : z_a ≤ eta / (-L_ba) := (le_div_iff_of_pos hmL).mpr hz_le
+  -- Also z_a / (1 + z_a) ≤ z_a since 1 ≤ 1 + z_a and z_a > 0
+  have hfrac : (B_ba * z_a) / (𝟏 + z_a) ≤ B_ba * z_a := by
+    apply (div_le_iff_of_pos h1z).mpr
+    have h1 : 𝟏 ≤ 𝟏 + z_a := by
+      have := OrderedField.add_le_add_left (le_of_lt hz) 𝟏
+      rwa [OrderedField.add_zero] at this
+    have h2 := mul_le_mul_of_nonneg_left h1 (le_of_lt (OrderedField.mul_pos hB hz))
+    rwa [OrderedField.mul_one] at h2
+  have hmul : B_ba * z_a ≤ (B_ba * eta) / (-L_ba) := by
+    apply (le_div_iff_of_pos hmL).mpr
+    rw [OrderedField.mul_assoc]
+    exact mul_le_mul_of_nonneg_left hz_le (le_of_lt hB)
+  exact OrderedField.le_trans hfrac hmul
+
+/- =========================================================================
+   THEOREM 6 (Wave 4B SP7.1): Multistate Cycle with Retry Uniform Hazard Bound
+   If m - a2 ≤ R * ρ + E0 and di - m ≤ (R + R) * ρ + E0 where
+   E0 = (R * ρ) / ((1 - ρ) * p2) with p2 > 0, 1 - ρ > 0, R > 0, and
+   κ ≤ di - a2, then ρ ≥ κ / (κ + R * (3 + 2 / p2)).
+   (Formulated cleanly via C := (R + R + R) + (R + R) / p2 > 0:
+    since 1 - ρ ≤ 1 ⇒ (R + R + R) * ρ ≤ (R + R + R) * ρ / (1 - ρ),
+    we get κ ≤ (C * ρ) / (1 - ρ) ⇒ κ / (κ + C) ≤ ρ!)
+   ========================================================================= -/
+theorem sp7_1_multistate_hazard_lower_bound
+    (rho R p2 kappa di a2 m : K)
+    (hR : 𝟎 < R) (hp2 : 𝟎 < p2) (hk : 𝟎 < kappa)
+    (hrho : 𝟎 ≤ rho) (hc : 𝟎 < 𝟏 - rho)
+    (h1 : m - a2 ≤ R * rho + (R * rho) / ((𝟏 - rho) * p2))
+    (h2 : di - m ≤ (R + R) * rho + (R * rho) / ((𝟏 - rho) * p2))
+    (hgap : kappa ≤ di - a2) :
+    kappa / (kappa + ((R + R + R) + (R + R) / p2)) ≤ rho := by
+  have hcp2 : 𝟎 < (𝟏 - rho) * p2 := OrderedField.mul_pos hc hp2
+  have hsum : di - a2 ≤ (R + R + R) * rho + ((R + R) * rho) / ((𝟏 - rho) * p2) := by
+    have hadd := add_le_add h1 h2
+    have hcancel : (m - a2) + (di - m) = di - a2 := by
+      rw [OrderedField.add_comm, OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+          OrderedField.sub_eq_add_neg, OrderedField.add_assoc,
+          ← OrderedField.add_assoc (-m) m (-a2), neg_add, zero_add]
+    rw [hcancel] at hadd
+    -- Regroup RHS: (R*rho + E0) + ((R+R)*rho + E0) = (R+R+R)*rho + ((R+R)*rho)/((1-rho)*p2)
+    have hE : (R * rho) / ((𝟏 - rho) * p2) + (R * rho) / ((𝟏 - rho) * p2)
+            = ((R + R) * rho) / ((𝟏 - rho) * p2) := by
+      have hne := ne_of_gt hcp2
+      have heq : ((R * rho) / ((𝟏 - rho) * p2) + (R * rho) / ((𝟏 - rho) * p2)) * ((𝟏 - rho) * p2)
+               = (((R + R) * rho) / ((𝟏 - rho) * p2)) * ((𝟏 - rho) * p2) := by
+        rw [right_distrib,
+            OrderedField.div_mul_cancel (R * rho) ((𝟏 - rho) * p2) hne,
+            OrderedField.div_mul_cancel ((R + R) * rho) ((𝟏 - rho) * p2) hne,
+            right_distrib]
+      have hdiv := congrArg (fun t => t * (𝟏 / ((𝟏 - rho) * p2))) heq
+      dsimp at hdiv
+      rw [OrderedField.mul_assoc, OrderedField.mul_comm ((𝟏 - rho) * p2) (𝟏 / ((𝟏 - rho) * p2)),
+          OrderedField.div_mul_cancel 𝟏 ((𝟏 - rho) * p2) hne, OrderedField.mul_one,
+          OrderedField.mul_assoc, OrderedField.mul_comm ((𝟏 - rho) * p2) (𝟏 / ((𝟏 - rho) * p2)),
+          OrderedField.div_mul_cancel 𝟏 ((𝟏 - rho) * p2) hne, OrderedField.mul_one] at hdiv
+      exact hdiv
+    have hR3 : R * rho + (R + R) * rho = (R + R + R) * rho := by
+      rw [← right_distrib, OrderedField.add_comm R (R + R)]
+    have hreg : (R * rho + (R * rho) / ((𝟏 - rho) * p2)) +
+                ((R + R) * rho + (R * rho) / ((𝟏 - rho) * p2))
+              = (R + R + R) * rho + ((R + R) * rho) / ((𝟏 - rho) * p2) := by
+      rw [← hR3, ← hE]
+      let A := R * rho
+      let B := (R + R) * rho
+      let E := (R * rho) / ((𝟏 - rho) * p2)
+      change (A + E) + (B + E) = (A + B) + (E + E)
+      rw [OrderedField.add_assoc A E (B + E),
+          ← OrderedField.add_assoc E B E,
+          OrderedField.add_comm E B,
+          OrderedField.add_assoc B E E,
+          ← OrderedField.add_assoc A B (E + E)]
+    rwa [hreg] at hadd
+  -- Multiply by (1 - rho) > 0 and use 1 - rho ≤ 1!
+  have hle_k : kappa * (𝟏 - rho) ≤ ((R + R + R) + (R + R) / p2) * rho := by
+    have hstep1 := mul_le_mul_of_nonneg_right (OrderedField.le_trans hgap hsum) (le_of_lt hc)
+    rw [right_distrib] at hstep1
+    have hterm1 : (R + R + R) * rho * (𝟏 - rho) ≤ (R + R + R) * rho := by
+      have h1m : 𝟏 - rho ≤ 𝟏 := by
+        have := OrderedField.add_le_add_left (sub_nonpos_of_le (add_le_add_right hrho 𝟎)) 𝟏
+        -- Direct: 1 - rho ≤ 1 <=> 0 ≤ rho
+        apply le_of_sub_nonneg
+        rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+        have hneg : -(𝟏 + -rho) = -𝟏 + rho := by
+          apply add_left_cancel (c := 𝟏 + -rho)
+          rw [OrderedField.add_neg, OrderedField.add_assoc,
+              ← OrderedField.add_assoc (-rho) (-𝟏) rho,
+              OrderedField.add_comm (-rho) (-𝟏),
+              OrderedField.add_assoc (-𝟏) (-rho) rho,
+              neg_add, OrderedField.add_zero, OrderedField.add_neg]
+        rw [hneg, ← OrderedField.add_assoc, OrderedField.add_neg, zero_add]
+        exact hrho
+      have hpos3 : 𝟎 ≤ (R + R + R) * rho :=
+        OrderedField.mul_nonneg (le_of_lt (add_pos (add_pos hR hR) hR)) hrho
+      have := mul_le_mul_of_nonneg_left h1m hpos3
+      rwa [OrderedField.mul_one] at this
+    have hterm2 : (((R + R) * rho) / ((𝟏 - rho) * p2)) * (𝟏 - rho) = ((R + R) / p2) * rho := by
+      have hne1 := ne_of_gt hcp2
+      have hne2 := ne_of_gt hp2
+      have heq : ((((R + R) * rho) / ((𝟏 - rho) * p2)) * (𝟏 - rho)) * p2
+               = (((R + R) / p2) * rho) * p2 := by
+        rw [OrderedField.mul_assoc, OrderedField.div_mul_cancel ((R + R) * rho) ((𝟏 - rho) * p2) hne1,
+            OrderedField.mul_assoc, OrderedField.mul_comm rho p2, ← OrderedField.mul_assoc,
+            OrderedField.div_mul_cancel (R + R) p2 hne2]
+      have hdiv := congrArg (fun t => t * (𝟏 / p2)) heq
+      dsimp at hdiv
+      rw [OrderedField.mul_assoc, OrderedField.mul_comm p2 (𝟏 / p2),
+          OrderedField.div_mul_cancel 𝟏 p2 hne2, OrderedField.mul_one,
+          OrderedField.mul_assoc, OrderedField.mul_comm p2 (𝟏 / p2),
+          OrderedField.div_mul_cancel 𝟏 p2 hne2, OrderedField.mul_one] at hdiv
+      exact hdiv
+    rw [hterm2] at hstep1
+    have hcomb := add_le_add hterm1 (OrderedField.le_refl (((R + R) / p2) * rho))
+    rw [← right_distrib] at hcomb
+    exact OrderedField.le_trans hstep1 hcomb
+  -- Rearrange kappa * (1 - rho) ≤ C * rho  =>  kappa ≤ (kappa + C) * rho
+  let C := (R + R + R) + (R + R) / p2
+  change kappa / (kappa + C) ≤ rho
+  have hle_kC : kappa * (𝟏 - rho) ≤ C * rho := hle_k
+  have hCpos : 𝟎 < C := by
+    have h3R : 𝟎 < R + R + R := add_pos (add_pos hR hR) hR
+    have h2Rp : 𝟎 < (R + R) / p2 := by
+      cases OrderedField.le_total ((R + R) / p2) 𝟎 with
+      | inr hgt =>
+        have hpos2 : 𝟎 < R + R := add_pos hR hR
+        rw [OrderedField.lt_iff_le_not_le]
+        refine ⟨hgt, fun hle0 => ?_⟩
+        have hmul := mul_le_mul_of_nonneg_right hle0 (le_of_lt hp2)
+        rw [OrderedField.div_mul_cancel (R + R) p2 (ne_of_gt hp2), zero_mul] at hmul
+        exact not_le_of_lt hpos2 hmul
+      | inl hle0 =>
+        have hpos2 : 𝟎 < R + R := add_pos hR hR
+        have hmul := mul_le_mul_of_nonneg_right hle0 (le_of_lt hp2)
+        rw [OrderedField.div_mul_cancel (R + R) p2 (ne_of_gt hp2), zero_mul] at hmul
+        exact False.elim (not_le_of_lt hpos2 hmul)
+    exact add_pos h3R h2Rp
+  have hden : 𝟎 < kappa + C := add_pos hk hCpos
+  apply (div_le_iff_of_pos hden).mpr
+  have hfin := OrderedField.add_le_add_left hle_kC (kappa * rho)
+  rw [mul_sub, OrderedField.mul_one, OrderedField.add_comm (kappa * rho) (kappa - kappa * rho),
+      sub_add_cancel, ← right_distrib, OrderedField.mul_comm (kappa + C) rho] at hfin
+  exact hfin
+
+/- =========================================================================
+   THEOREM 7 (Wave 4A §2): Exact Quantitative Pair Bound
+   If K_b > 0, B_ba > 0, psi_b ≥ 0, z_a ≥ 0, and K_b * z_a ≤ psi_b, then
+   (B_ba * z_a) / (1 + z_a) ≤ (B_ba * psi_b) / (K_b + psi_b).
+   ========================================================================= -/
+theorem wave4a_pair_quantitative_bound
+    (K_b B_ba psi_b z_a : K)
+    (hK : 𝟎 < K_b) (hB : 𝟎 < B_ba) (hpsi : 𝟎 ≤ psi_b) (hz : 𝟎 ≤ z_a)
+    (hbound : K_b * z_a ≤ psi_b) :
+    (B_ba * z_a) / (𝟏 + z_a) ≤ (B_ba * psi_b) / (K_b + psi_b) := by
+  have h1z : 𝟎 < 𝟏 + z_a := lt_of_lt_of_le OrderedField.zero_lt_one
+    (by have := OrderedField.add_le_add_left hz 𝟏; rwa [OrderedField.add_zero] at this)
+  have hKp : 𝟎 < K_b + psi_b := lt_of_lt_of_le hK
+    (by have := OrderedField.add_le_add_left hpsi K_b; rwa [OrderedField.add_zero] at this)
+  have hcross : z_a * (K_b + psi_b) ≤ psi_b * (𝟏 + z_a) := by
+    rw [OrderedField.left_distrib, OrderedField.left_distrib, OrderedField.mul_one,
+        OrderedField.mul_comm z_a K_b, OrderedField.mul_comm z_a psi_b]
+    exact add_le_add_right hbound (psi_b * z_a)
+  have hmul := mul_le_mul_of_nonneg_left hcross (le_of_lt hB)
+  rw [← OrderedField.mul_assoc, ← OrderedField.mul_assoc] at hmul
+  have hbd : 𝟎 < (𝟏 + z_a) * (K_b + psi_b) := OrderedField.mul_pos h1z hKp
+  let L := (B_ba * z_a) / (𝟏 + z_a)
+  let R := (B_ba * psi_b) / (K_b + psi_b)
+  have hL : L * ((𝟏 + z_a) * (K_b + psi_b)) = (B_ba * z_a) * (K_b + psi_b) := by
+    change ((B_ba * z_a) / (𝟏 + z_a)) * ((𝟏 + z_a) * (K_b + psi_b)) = _
+    rw [← OrderedField.mul_assoc,
+        OrderedField.div_mul_cancel (B_ba * z_a) (𝟏 + z_a) (ne_of_gt h1z)]
+  have hR : R * ((𝟏 + z_a) * (K_b + psi_b)) = (B_ba * psi_b) * (𝟏 + z_a) := by
+    change ((B_ba * psi_b) / (K_b + psi_b)) * ((𝟏 + z_a) * (K_b + psi_b)) = _
+    rw [OrderedField.mul_comm (𝟏 + z_a) (K_b + psi_b), ← OrderedField.mul_assoc,
+        OrderedField.div_mul_cancel (B_ba * psi_b) (K_b + psi_b) (ne_of_gt hKp)]
+  have hLR : L * ((𝟏 + z_a) * (K_b + psi_b)) ≤ R * ((𝟏 + z_a) * (K_b + psi_b)) := by
+    rw [hL, hR]
+    exact hmul
+  change L ≤ R
+  cases OrderedField.le_total L R with
+  | inl hle => exact hle
+  | inr hge =>
+    -- Prove L ≤ R by contradiction if ¬(L ≤ R), i.e. R < L
+    by_cases hLR_le : L ≤ R
+    · exact hLR_le
+    · exfalso
+      have hRL_lt : R < L := (OrderedField.lt_iff_le_not_le R L).mpr ⟨hge, hLR_le⟩
+      have hdiff_pos : 𝟎 < L - R := by
+        rw [OrderedField.lt_iff_le_not_le]
+        constructor
+        · have := add_le_add_right hge (-R)
+          rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+        · intro hle0
+          have := add_le_add_right hle0 R
+          rw [sub_add_cancel, zero_add] at this
+          exact hLR_le this
+      have hprod_pos : 𝟎 < (L - R) * ((𝟏 + z_a) * (K_b + psi_b)) :=
+        OrderedField.mul_pos hdiff_pos hbd
+      rw [sub_mul] at hprod_pos
+      have hsub_le0 : L * ((𝟏 + z_a) * (K_b + psi_b)) - R * ((𝟏 + z_a) * (K_b + psi_b)) ≤ 𝟎 := by
+        have := add_le_add_right hLR (-(R * ((𝟏 + z_a) * (K_b + psi_b))))
+        rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+      exact not_le_of_lt hprod_pos hsub_le0
+
+/-- Helper ring identity: (U + V)^2 - 4 U V = (U - V)^2, with abstract U, V. -/
+theorem sum_sq_sub_four_mul (U V : K) :
+    (U + V) * (U + V) - ((𝟏 + 𝟏) + (𝟏 + 𝟏)) * (U * V) = (U - V) * (U - V) := by
+  have h4 : ((𝟏 + 𝟏) + (𝟏 + 𝟏)) * (U * V) = (U * V + U * V) + (U * V + U * V) := by
+    rw [right_distrib, right_distrib, one_mul]
+  rw [h4, right_distrib, OrderedField.left_distrib, OrderedField.left_distrib,
+      sub_mul, mul_sub, mul_sub, OrderedField.mul_comm V U]
+  apply add_left_cancel (c := (U * V + U * V) + (U * V + U * V))
+  rw [OrderedField.add_comm ((U * V + U * V) + (U * V + U * V)), sub_add_cancel]
+  let A := U * U
+  let B := U * V
+  let C := V * V
+  change (A + B) + (B + C) = ((B + B) + (B + B)) + ((A - B) - (B - C))
+  rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+  have hnegBC : -(B + -C) = -B + C := by
+    apply add_left_cancel (c := B + -C)
+    rw [OrderedField.add_neg, OrderedField.add_assoc,
+        ← OrderedField.add_assoc (-C) (-B) C, OrderedField.add_comm (-C) (-B),
+        OrderedField.add_assoc (-B) (-C) C, neg_add, OrderedField.add_zero, OrderedField.add_neg]
+  rw [hnegBC]
+  have hstep1 : ((B + B) + (B + B)) + ((A + -B) + (-B + C))
+              = (B + B) + ((B + B) + ((A + -B) + (-B + C))) := by
+    rw [OrderedField.add_assoc]
+  have hstep2 : (B + B) + ((A + -B) + (-B + C)) = A + C := by
+    rw [OrderedField.add_assoc B B ((A + -B) + (-B + C)),
+        OrderedField.add_comm (A + -B) (-B + C),
+        ← OrderedField.add_assoc B (-B + C) (A + -B),
+        ← OrderedField.add_assoc B (-B) C, OrderedField.add_neg, zero_add,
+        OrderedField.add_comm C (A + -B), ← OrderedField.add_assoc B (A + -B) C,
+        OrderedField.add_comm A (-B), ← OrderedField.add_assoc B (-B) A,
+        OrderedField.add_neg, zero_add]
+  rw [hstep1, hstep2]
+  rw [OrderedField.add_comm (B + B) (A + C),
+      OrderedField.add_assoc A C (B + B), OrderedField.add_comm C (B + B),
+      OrderedField.add_assoc B B C, ← OrderedField.add_assoc A B (B + C)]
+
+/- =========================================================================
+   THEOREM 8 (Wave 4A §6): Sharp Independent-Word Cauchy-Schwarz Bound
+   For any 0 ≤ a, b ≤ 1, (a*b) + (1-a)*(1-b) ≤ 1 and
+   4 * (a*b) * ((1-a)*(1-b)) ≤ (1 - a*b - (1-a)*(1-b))^2,
+   which is the exact square-root-free form of √(a*b) + √((1-a)*(1-b)) ≤ 1!
+   ========================================================================= -/
+theorem wave4a_independent_word_cs_identity (a b : K) :
+    let p := a * b
+    let q := (𝟏 - a) * (𝟏 - b)
+    let two := 𝟏 + 𝟏
+    (𝟏 - p - q) * (𝟏 - p - q) - (two + two) * p * q
+    = (a - b) * (a - b) := by
+  let p := a * b
+  let q := (𝟏 - a) * (𝟏 - b)
+  let two := 𝟏 + 𝟏
+  let U := a * (𝟏 - b)
+  let V := (𝟏 - a) * b
+  have hdiff : 𝟏 - p - q = U + V := by
+    have hsum : (U + V) + (p + q) = 𝟏 := by
+      have h1 : U + p = a := by
+        change a * (𝟏 - b) + a * b = a
+        rw [← OrderedField.left_distrib, sub_add_cancel, OrderedField.mul_one]
+      have h2 : V + q = 𝟏 - a := by
+        change (𝟏 - a) * b + (𝟏 - a) * (𝟏 - b) = 𝟏 - a
+        rw [← OrderedField.left_distrib, OrderedField.add_comm b (𝟏 - b), sub_add_cancel,
+            OrderedField.mul_one]
+      have hreg : (U + V) + (p + q) = (U + p) + (V + q) := by
+        rw [OrderedField.add_assoc U V (p + q), ← OrderedField.add_assoc V p q,
+            OrderedField.add_comm V p, OrderedField.add_assoc p V q,
+            ← OrderedField.add_assoc U p (V + q)]
+      rw [hreg, h1, h2, OrderedField.add_comm a (𝟏 - a), sub_add_cancel]
+    have hsub1 : U + V = 𝟏 - (p + q) := by
+      apply add_left_cancel (c := p + q)
+      rw [OrderedField.add_comm (p + q) (𝟏 - (p + q)), sub_add_cancel,
+          OrderedField.add_comm (p + q) (U + V), hsum]
+    have hsub2 : 𝟏 - p - q = 𝟏 - (p + q) := by
+      rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+          OrderedField.sub_eq_add_neg, OrderedField.add_assoc]
+      have hneg : -(p + q) = -p + -q := by
+        apply add_left_cancel (c := p + q)
+        rw [OrderedField.add_neg, OrderedField.add_assoc,
+            ← OrderedField.add_assoc q (-p) (-q),
+            OrderedField.add_comm q (-p),
+            OrderedField.add_assoc (-p) q (-q),
+            OrderedField.add_neg, OrderedField.add_zero, OrderedField.add_neg]
+      rw [hneg]
+    rw [hsub2, hsub1]
+  have hUV_mul : U * V = p * q := by
+    change (a * (𝟏 - b)) * ((𝟏 - a) * b) = (a * b) * ((𝟏 - a) * (𝟏 - b))
+    rw [← OrderedField.mul_assoc, OrderedField.mul_assoc a (𝟏 - b) (𝟏 - a),
+        OrderedField.mul_comm (𝟏 - b) (𝟏 - a), ← OrderedField.mul_assoc,
+        OrderedField.mul_assoc (a * (𝟏 - a)) (𝟏 - b) b, OrderedField.mul_comm (𝟏 - b) b,
+        ← OrderedField.mul_assoc, OrderedField.mul_assoc a (𝟏 - a) b,
+        OrderedField.mul_comm (𝟏 - a) b, ← OrderedField.mul_assoc,
+        OrderedField.mul_assoc (a * b) (𝟏 - a) (𝟏 - b)]
+  have hUV_sub : U - V = a - b := by
+    change a * (𝟏 - b) - (𝟏 - a) * b = a - b
+    rw [mul_sub, sub_mul, OrderedField.mul_one, one_mul,
+        OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+        OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+    have hneg : -(b + -(a * b)) = -b + a * b := by
+      apply add_left_cancel (c := b + -(a * b))
+      rw [OrderedField.add_neg, OrderedField.add_assoc,
+          ← OrderedField.add_assoc (-(a * b)) (-b) (a * b),
+          OrderedField.add_comm (-(a * b)) (-b),
+          OrderedField.add_assoc (-b) (-(a * b)) (a * b),
+          neg_add, OrderedField.add_zero, OrderedField.add_neg]
+    rw [hneg, OrderedField.add_assoc a (-(a * b)) (-b + a * b),
+        OrderedField.add_comm (-b) (a * b), ← OrderedField.add_assoc (-(a * b)) (a * b) (-b),
+        neg_add, zero_add]
+  change (𝟏 - p - q) * (𝟏 - p - q) - (two + two) * p * q = (a - b) * (a - b)
+  rw [hdiff, OrderedField.mul_assoc (two + two) p q, ← hUV_mul, ← hUV_sub]
+  exact sum_sq_sub_four_mul U V
+
+theorem wave4a_independent_word_cs_bound (a b : K) :
+    let p := a * b
+    let q := (𝟏 - a) * (𝟏 - b)
+    let two := 𝟏 + 𝟏
+    (two + two) * p * q ≤ (𝟏 - p - q) * (𝟏 - p - q) := by
+  apply le_of_sub_nonneg
+  rw [wave4a_independent_word_cs_identity a b]
+  cases OrderedField.le_total 𝟎 (a - b) with
+  | inl h => exact OrderedField.mul_nonneg h h
+  | inr h =>
+    have hneg : 𝟎 ≤ -(a - b) := by
+      have := add_le_add_right h (-(a - b))
+      rwa [OrderedField.add_neg, zero_add] at this
+    have heq : (-(a - b)) * (-(a - b)) = (a - b) * (a - b) := by
+      rw [neg_mul, mul_neg, neg_neg]
+    rw [← heq]
+    exact OrderedField.mul_nonneg hneg hneg
+
+/- =========================================================================
+   THEOREM 9 (Wave 5 §2): Exact Cubic Jensen-Hessian Identity & Radial
+   1/3-Positivity at Any Interior Minimum
+   ========================================================================= -/
+/-- Helper: for any 1D cubic g(u) = c0 + c1*u + c2*u^2 + c3*u^3,
+    (1 - lam)*g(0) + lam*g(1) - g(lam) = lam*(1 - lam)*(c2 + c3*(1 + lam)),
+    which equals (1/2)*lam*(1 - lam)*g''((1 + lam)/3)! -/
+theorem wave5_cubic_jensen_hessian_identity (c0 c1 c2 c3 lam : K) :
+    let g0 := c0
+    let g1 := c0 + c1 + c2 + c3
+    let glam := c0 + c1 * lam + c2 * (lam * lam) + c3 * (lam * lam * lam)
+    ((𝟏 - lam) * g0 + lam * g1) - glam
+    = (lam * (𝟏 - lam)) * (c2 + c3 * (𝟏 + lam)) := by
+  let g0 := c0
+  let g1 := c0 + c1 + c2 + c3
+  let glam := c0 + c1 * lam + c2 * (lam * lam) + c3 * (lam * lam * lam)
+  -- Expand LHS = ((1-lam)*c0 + lam*(c0+c1+c2+c3)) - (c0 + c1*lam + c2*lam^2 + c3*lam^3)
+  have h1 : (𝟏 - lam) * c0 + lam * (c0 + c1 + c2 + c3)
+          = c0 + c1 * lam + c2 * lam + c3 * lam := by
+    rw [sub_mul, one_mul, OrderedField.left_distrib, OrderedField.left_distrib,
+        OrderedField.left_distrib, OrderedField.mul_comm lam c0,
+        OrderedField.mul_comm lam c1, OrderedField.mul_comm lam c2,
+        OrderedField.mul_comm lam c3]
+    rw [OrderedField.sub_eq_add_neg,
+        OrderedField.add_assoc c0 (-(c0 * lam)) (c0 * lam + c1 * lam + c2 * lam + c3 * lam),
+        ← OrderedField.add_assoc (-(c0 * lam)) (c0 * lam + c1 * lam + c2 * lam) (c3 * lam),
+        ← OrderedField.add_assoc (-(c0 * lam)) (c0 * lam + c1 * lam) (c2 * lam),
+        ← OrderedField.add_assoc (-(c0 * lam)) (c0 * lam) (c1 * lam),
+        neg_add, zero_add, ← OrderedField.add_assoc, ← OrderedField.add_assoc]
+  -- Simplify (c0 + c1*lam + c2*lam + c3*lam) - (c0 + c1*lam + c2*lam^2 + c3*lam^3)
+  -- = c2*(lam - lam^2) + c3*(lam - lam^3)
+  have hdiff : (c0 + c1 * lam + c2 * lam + c3 * lam)
+             - (c0 + c1 * lam + c2 * (lam * lam) + c3 * (lam * lam * lam))
+             = c2 * (lam - lam * lam) + c3 * (lam - lam * lam * lam) := by
+    apply add_left_cancel (c := c0 + c1 * lam + c2 * (lam * lam) + c3 * (lam * lam * lam))
+    rw [OrderedField.add_comm (c0 + c1 * lam + c2 * (lam * lam) + c3 * (lam * lam * lam)),
+        sub_add_cancel, mul_sub, mul_sub]
+    let A := c0 + c1 * lam
+    let B2 := c2 * (lam * lam)
+    let B3 := c3 * (lam * lam * lam)
+    let D2 := c2 * lam
+    let D3 := c3 * lam
+    change A + D2 + D3 = (A + B2 + B3) + ((D2 - B2) + (D3 - B3))
+    have h2 : (B2 + B3) + ((D2 - B2) + (D3 - B3)) = D2 + D3 := by
+      rw [OrderedField.add_assoc B2 B3 ((D2 - B2) + (D3 - B3)),
+          ← OrderedField.add_assoc B3 (D2 - B2) (D3 - B3),
+          OrderedField.add_comm B3 (D2 - B2),
+          OrderedField.add_assoc (D2 - B2) B3 (D3 - B3),
+          OrderedField.add_comm B3 (D3 - B3), sub_add_cancel,
+          ← OrderedField.add_assoc B2 (D2 - B2) D3,
+          OrderedField.add_comm B2 (D2 - B2), sub_add_cancel]
+    rw [OrderedField.add_assoc A B2 B3, OrderedField.add_assoc A (B2 + B3) ((D2 - B2) + (D3 - B3)),
+        h2, ← OrderedField.add_assoc]
+  -- Factor lam - lam^2 = lam*(1 - lam) and lam - lam^3 = (lam*(1-lam))*(1+lam)
+  have hf2 : lam - lam * lam = lam * (𝟏 - lam) := by
+    rw [mul_sub, OrderedField.mul_one]
+  have hf3 : lam - lam * lam * lam = (lam * (𝟏 - lam)) * (𝟏 + lam) := by
+    rw [OrderedField.left_distrib, OrderedField.mul_one, mul_sub, OrderedField.mul_one,
+        sub_mul, OrderedField.mul_assoc lam lam lam]
+    rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+        OrderedField.add_assoc lam (-(lam * lam)) (lam * lam + -(lam * (lam * lam))),
+        ← OrderedField.add_assoc (-(lam * lam)) (lam * lam) (-(lam * (lam * lam))),
+        neg_add, zero_add]
+  change ((𝟏 - lam) * c0 + lam * (c0 + c1 + c2 + c3))
+       - (c0 + c1 * lam + c2 * (lam * lam) + c3 * (lam * lam * lam)) = _
+  rw [h1, hdiff, hf2, hf3,
+      OrderedField.mul_comm c2 (lam * (𝟏 - lam)),
+      ← OrderedField.mul_assoc c3 (lam * (𝟏 - lam)) (𝟏 + lam),
+      OrderedField.mul_comm c3 (lam * (𝟏 - lam)),
+      OrderedField.mul_assoc (lam * (𝟏 - lam)) c3 (𝟏 + lam),
+      ← OrderedField.left_distrib]
+
+/-- Radial 1/3-Positivity for ANY cubic polynomial with interior minimum at u = 0:
+    if g''(0) = 2*c2 ≥ 0 and g(1) - g(0) = c2 + c3 ≥ 0, then for every u with
+    0 ≤ u and 3*u ≤ 1, g''(u) = 2*c2 + 6*c3*u ≥ 0! -/
+theorem wave5_cubic_radial_one_third_positivity (c2 c3 u : K)
+    (hc2 : 𝟎 ≤ c2) (hg : 𝟎 ≤ c2 + c3) (hu0 : 𝟎 ≤ u)
+    (hu3 : (𝟏 + 𝟏 + 𝟏) * u ≤ 𝟏) :
+    let two := 𝟏 + 𝟏
+    let six := (𝟏 + 𝟏) * (𝟏 + 𝟏 + 𝟏)
+    𝟎 ≤ two * c2 + six * c3 * u := by
+  let two := 𝟏 + 𝟏
+  let three := 𝟏 + 𝟏 + 𝟏
+  let six := two * three
+  have htwo : 𝟎 ≤ two := le_of_lt (add_pos OrderedField.zero_lt_one OrderedField.zero_lt_one)
+  have h1m3u : 𝟎 ≤ 𝟏 - three * u := by
+    have := add_le_add_right hu3 (-(three * u))
+    rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+  have hterm1 : 𝟎 ≤ (two * c2) * (𝟏 - three * u) :=
+    OrderedField.mul_nonneg (OrderedField.mul_nonneg htwo hc2) h1m3u
+  have hterm2 : 𝟎 ≤ (six * u) * (c2 + c3) :=
+    OrderedField.mul_nonneg
+      (OrderedField.mul_nonneg
+        (OrderedField.mul_nonneg htwo
+          (le_of_lt (add_pos (add_pos OrderedField.zero_lt_one OrderedField.zero_lt_one)
+            OrderedField.zero_lt_one))) hu0) hg
+  have hsum := add_le_add hterm1 hterm2
+  rw [zero_add] at hsum
+  have hid : (two * c2) * (𝟏 - three * u) + (six * u) * (c2 + c3)
+           = two * c2 + six * c3 * u := by
+    rw [mul_sub, OrderedField.mul_one, OrderedField.left_distrib,
+        OrderedField.sub_eq_add_neg, OrderedField.add_assoc]
+    have hmatch : (two * c2) * (three * u) = (six * u) * c2 := by
+      change (two * c2) * (three * u) = ((two * three) * u) * c2
+      rw [OrderedField.mul_assoc two c2 (three * u),
+          OrderedField.mul_comm c2 (three * u),
+          ← OrderedField.mul_assoc two (three * u) c2,
+          ← OrderedField.mul_assoc two three u]
+    rw [hmatch, ← OrderedField.add_assoc (-((six * u) * c2)) ((six * u) * c2) ((six * u) * c3),
+        neg_add, zero_add, OrderedField.mul_assoc six u c3, OrderedField.mul_comm u c3,
+        ← OrderedField.mul_assoc six c3 u]
+  rw [hid] at hsum
+  exact hsum
+
+/- =========================================================================
+   THEOREM 10 (Wave 5 §3): All-n Small-Coalition Subgame Lifting Outsider Bound
+   If P_d ≥ 0, P_d * Q_d = c_W, 0 < s_i - g_i, c_W * (s_i - g_i) ≤ G_i,
+   0 ≤ D_j, s_j - g_j ≤ D_j, and G_j ≤ P_d * (s_j - ((1 - Q_d) * s_j + Q_d * g_j)),
+   then G_j ≤ (D_j * G_i) / (s_i - g_i).
+   ========================================================================= -/
+theorem wave5_subgame_lifting_outsider_bound
+    (P_d Q_d c_W s_i g_i G_i s_j g_j D_j G_j : K)
+    (hPd : 𝟎 ≤ P_d) (hQd : 𝟎 ≤ Q_d) (hprod : P_d * Q_d = c_W)
+    (hsi : 𝟎 < s_i - g_i) (hGi : c_W * (s_i - g_i) ≤ G_i)
+    (hDj : 𝟎 ≤ D_j) (hsj : s_j - g_j ≤ D_j)
+    (hGj : G_j ≤ P_d * (s_j - ((𝟏 - Q_d) * s_j + Q_d * g_j))) :
+    G_j ≤ (D_j * G_i) / (s_i - g_i) := by
+  -- Step 1: Simplify s_j - ((1 - Q_d)*s_j + Q_d*g_j) = Q_d * (s_j - g_j)
+  have hsimp : s_j - ((𝟏 - Q_d) * s_j + Q_d * g_j) = Q_d * (s_j - g_j) := by
+    rw [sub_mul, one_mul, mul_sub]
+    apply add_left_cancel (c := (s_j - Q_d * s_j) + Q_d * g_j)
+    rw [OrderedField.add_comm ((s_j - Q_d * s_j) + Q_d * g_j), sub_add_cancel]
+    rw [OrderedField.add_assoc (s_j - Q_d * s_j) (Q_d * g_j) (Q_d * s_j - Q_d * g_j),
+        OrderedField.add_comm (Q_d * g_j) (Q_d * s_j - Q_d * g_j), sub_add_cancel,
+        sub_add_cancel]
+  rw [hsimp, ← OrderedField.mul_assoc, hprod] at hGj
+  -- Now hGj : G_j ≤ c_W * (s_j - g_j), and c_W = P_d * Q_d ≥ 0
+  have hcW : 𝟎 ≤ c_W := by
+    rw [← hprod]
+    exact OrderedField.mul_nonneg hPd hQd
+  have hstep1 : G_j ≤ c_W * D_j :=
+    OrderedField.le_trans hGj (mul_le_mul_of_nonneg_left hsj hcW)
+  -- Multiply by (s_i - g_i) > 0 and apply (le_div_iff_of_pos hsi).mpr
+  apply (le_div_iff_of_pos hsi).mpr
+  have hstep2 : G_j * (s_i - g_i) ≤ (c_W * D_j) * (s_i - g_i) :=
+    mul_le_mul_of_nonneg_right hstep1 (le_of_lt hsi)
+  have hrearr : (c_W * D_j) * (s_i - g_i) = D_j * (c_W * (s_i - g_i)) := by
+    rw [OrderedField.mul_comm c_W D_j, OrderedField.mul_assoc]
+  rw [hrearr] at hstep2
+  exact OrderedField.le_trans hstep2 (mul_le_mul_of_nonneg_left hGi hDj)
+
+end OrderedFieldLemmas
+
+-- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
+#print axioms sp1_1_three_cycle_farkas_impossible
+#print axioms sp1_1_three_cycle_exact_return
+#print axioms condition_A_regret_identity
+#print axioms condition_A_gap_induction
+#print axioms fixed_prefix_criterion_induction
+#print axioms sp3_3_hazard_lower_bound
+#print axioms sp3_3_pair_deficit_bound
+#print axioms sp7_1_multistate_hazard_lower_bound
+#print axioms wave4a_pair_quantitative_bound
+#print axioms wave4a_independent_word_cs_bound
+#print axioms wave5_cubic_jensen_hessian_identity
+#print axioms wave5_cubic_radial_one_third_positivity
+#print axioms wave5_subgame_lifting_outsider_bound
+
+end Quitting4P

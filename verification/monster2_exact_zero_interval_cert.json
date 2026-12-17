@@ -1,0 +1,67 @@
+{
+  "game": "Monster_2 (Core4_SharedTwo3Cyc)",
+  "theorem": "d_*(Monster_2) = 0 via Certified Asymptotic Corner-Homoclinic Hybrid Cycle",
+  "method": "Rigorous outward-rounded mpmath.iv (20-digit) 160-strip Order-1 Taylor Model + Krawczyk + Hyperbolic Cone-Mapping + Poincare-Miranda",
+  "elapsed_s": 172.78,
+  "M_entry": 9,
+  "cone_params": {
+    "r0": 0.0007,
+    "alpha": 0.02,
+    "beta": 0.05
+  },
+  "cone_certified_bounds": {
+    "s1_ratio_interval": [
+      0.6037894136381624,
+      0.6059731050488403
+    ],
+    "s2_hat_new_max": 0.012470482488271258,
+    "u_hat_bnd_min": 0.060135546793941445,
+    "D2_max": -0.9955848797814377,
+    "L_x2_signed": [
+      -0.21118403199150992,
+      0.05700093952975561
+    ]
+  },
+  "rectangle_R_shear": {
+    "x2_star": "1.050767615726251",
+    "dx2_tot": "0.00075",
+    "a0": "0.364887003696179285038936752252",
+    "a1": "0.0402375804565277808836360391865",
+    "a2": "-0.0337371530246801907963879486204",
+    "ddq": "0.00000015",
+    "N_strips": 160
+  },
+  "certified_edge_enclosures": {
+    "s1_M_interval": [
+      0.000528881292934947,
+      0.0005462965456464567
+    ],
+    "s2_hat_M_interval": [
+      -0.013957569567456633,
+      0.014976659979747547
+    ],
+    "x2_M_interval": [
+      1.0506938666032963,
+      1.0509706071991207
+    ],
+    "c_cyc_interval": [
+      0.05794728064598777,
+      0.058028944699023394
+    ],
+    "tail_x2_drift_interval": [
+      -0.000292795006257004,
+      7.902865708587692e-05
+    ],
+    "u_hat_bottom_edge": [
+      0.03497271178821502,
+      0.06663200815726189
+    ],
+    "u_hat_top_edge": [
+      -0.06662659448857705,
+      -0.0349713257188322
+    ],
+    "dx2_left_edge_min_all_m": 0.00047102922869907203,
+    "dx2_right_edge_max_all_m": -0.0005553602171482036
+  },
+  "asymptotic_bound": "For all m >= 9, exact zero-regret (m+6)-step hybrid cycle has c_cyc <= 0.058029 and corner stitch <= 4.0928e-03 * (0.605973)^(m-9) -> 0"
+}

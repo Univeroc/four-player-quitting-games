@@ -1,0 +1,570 @@
+\section{The model and the singleton reduction}
+
+\subsection{Independent words and regret}
+
+Let $N=\{0,\ldots,n-1\}$, $2\le n<\infty$. In the unique
+nonabsorbing state of $\Gamma$, each player independently quits or
+continues. The first nonempty set $J$ of quitters fixes the vector
+$r(J)\in\R^N$ from that date onwards. Until then the stage payoff is
+$g=r(\varnothing)$, also the terminal reward if nobody ever quits.
+Otherwise the terminal reward is $r(J)$. Write
+\[
+ \begin{gathered}
+ s_i=r_i(\{i\}),\qquad M_{ij}=r_i(\{j\})-s_i,\qquad U_i=\max_J r_i(J),\\
+ R=\max_i(U_i-\min_J r_i(J)),\qquad \Delta=\max_{i,J}|r_i(J)-g_i|.
+ \end{gathered}
+\]
+An ordinary uniform equilibrium payoff is a vector $y$ such that for
+each $\varepsilon>0$ one independent profile gives expected average
+payoffs within $\varepsilon$ of $y$ in sup norm and unilateral gains
+at most $\varepsilon$ for every sufficiently large horizon.
+
+A word $W=(q^1,\ldots,q^H)$ prescribes independent quit probabilities
+$q^t\in[0,1]^N$ on survival, then perpetual continuation. Equivalently
+each player draws a private quit date in $\{1,\ldots,H,\infty\}$.
+Indeed one can sample all private coins in advance along the unique
+surviving history, or recover the conditional hazards from a date law
+(with arbitrary choices after zero survival). The same argument makes
+pure dates sufficient for optimizing over all behavioral deviations.
+
+For one round $q$ let $P_q$ denote the product law of its quitter set,
+$c=\prod_j(1-q_j)$, $c_{-i}=\prod_{j\ne i}(1-q_j)$ and $h_i=1-c_{-i}$.
+Define
+\[
+ A=\sum_{J\ne\varnothing}P_q(J)r(J),\quad
+ Q_i=\sum_{J\subseteq N\setminus\{i\}}P_{q_{-i}}(J)r_i(J\cup\{i\}),\quad
+ C_i=\sum_{\varnothing\ne J\subseteq N\setminus\{i\}}P_{q_{-i}}(J)r_i(J).
+\]
+Write $u$ for expected terminal compliance payoffs, $v_i$ for the
+optimal unilateral value against the others, and $e=v-u$ for regret.
+The empty word gives $u=g$, $v^0=\max(g,s)$ coordinatewise.
+Prepending $q$ gives, by conditioning on the first round,
+\[
+ \begin{aligned}
+ u'&=A+cu,& v'_i&=B_i(q,v)=\max\{Q_i,C_i+c_{-i}v_i\},\\
+ e'_i&=ce_i+\ell_i(q,v),&
+ \ell_i(q,v)&=B_i(q,v)-A_i-cv_i\ge0 .
+ \end{aligned}
+\]
+Indeed $A_i+cv_i$ mixes the two branches with weights $q_i,1-q_i$.
+For a word or its date law $\nu$ put $G(\nu)=\|e\|_\infty$ and let
+$G^T$ denote the analogous maximal gain for the $T$-stage average.
+Set
+\[
+ d_*(\Gamma)=\inf_W G(W),\qquad m_i=\inf_W v_i(W),\qquad
+ I=\{i:m_i\le s_i\},\qquad Z=N\setminus I .
+\]
+The active set $I$ concerns the game. The support of a particular
+round can be different.
+
+\begin{theorem}[Dense finite compression]\label{thm:dense-compression}
+For independent laws with $m$ equiprobable tickets per player
+(repetitions and infinity allowed), the minimum terminal gap $d_m$
+is the same with finite dates bounded by $nm$, by $2nm$, or unrestricted.
+Moreover
+\[
+ d_m-(2n-1)R/m\le d_*\le d_m,\qquad
+ G^T(\nu)\le G(\nu)+2\Delta(H-1)/T\quad(T\ge H\ge1)
+\]
+where the latter estimate holds for any word of length $H$.
+\end{theorem}
+\begin{proof}
+Replace the union of finite dates $t_1<\cdots<t_k$ by their ranks,
+fixing infinity. Each realization has the same earliest set. A deviation
+to rank $j$ pulls back to $t_j$, a later finite date to $t_k+1$
+(use $1$ if $k=0$), and infinity to infinity. All comparisons with
+opponent dates agree. Thus compliance is unchanged and no best value
+increases. Since $k\le nm$, inclusion gives equality of the minima.
+
+Round each marginal of any word to its $m$ midpoint quantiles.
+Every initial interval changes probability by at most $1/(2m)$.
+Conditional on all other dates, the terminal reward as a function of
+one date is constant before, at and after their minimum, with at most
+two jumps of magnitude at most $R$ (only one if the minimum is infinite).
+Expressing it by two interval indicators bounds the change by $R/m$.
+Replace marginals successively. Compliance changes by at most $nR/m$,
+each pure deviation by $(n-1)R/m$, uniformly in its date. Compress and
+take infima to obtain the first estimate.
+
+Absorption at $a\le H$ costs at most $\Delta(a-1)/T$ in comparing
+either average with its terminal counterpart. On survival past $H$
+compliance gives $g$. For a deviation later than $H$, the remaining
+case gives a full average between $g_i$ and $s_i$. The terminal
+deviator can choose in advance between infinity and $H+1$ to attain
+their maximum on this event, preserving all earlier opponent exits.
+Combining the two error bounds proves the assertion.
+\end{proof}
+
+Thus $d_*=0$ gives a uniform payoff by compactness of compliance
+payoffs along a vanishing-gap sequence. Choose one sufficiently accurate
+word before taking the horizon large. The same proof works for
+normalized discounted evaluations with $(H-1)/T$ replaced by the mass
+of the first $H-1$ dates. Conversely, for a fixed profile each fixed
+deviation's average converges in expectation to its terminal value by
+bounded convergence. Truncating the profile at $H$ by replacing all
+later finite dates by infinity changes compliance and every unilateral
+test by at most $R\sum_i\Prb(H<\tau_i<\infty)$, where $\tau_i$ are the
+private dates. This tends to zero, so uniform existence implies $d_*=0$.
+
+\subsection{Floors and complementarity}
+
+The individual floors admit a scalar formula
+\[
+ m_i=\min\left\{\max(g_i,s_i),\
+ \inf_{q_{-i}:h_i>0}\max(Q_i,C_i/h_i)\right\}.
+\]
+Against stationary opponents of positive hazard the scalar Bellman
+map contracts to the displayed maximum, attained by quitting immediately
+or waiting forever. Finite repetitions approach it. Conversely each
+update is at least $\min(v_i,\max(Q_i,C_i/h_i))$ by comparing $v_i$
+with $C_i/h_i$, and at least $v_i$ at zero hazard. Induction proves
+the formula and $B(q,m)\ge m$. In particular $k\in Z$ implies
+$g_k>s_k$ and $M_{kj}>0$ for every $j\ne k$, by letting the sole
+opponent $j$ quit with probability tending to zero in the formula.
+
+Suppose throughout this subsection that $d_*>0$. Then $I\ne\varnothing$
+since otherwise $g\ge s$. No $j\in I$ has a nonnegative column of $M$.
+Indeed choose a tail with $v_j\le s_j+\eta$ and prepend $H$ copies of
+$t$ times the $j$th unit vector. Player $j$ retains that upper bound.
+For $i\ne j$ quitting pays at most $s_i+tR$, and continuing averages
+the old value with $r_i(\{j\})\ge s_i$. Thus the new best value is at
+most $r_i(\{j\})+tR+R(1-t)^H$, while compliance is within $R(1-t)^H$
+of the singleton column of rewards. Let $H\to\infty$ and then
+$t,\eta\downarrow0$.
+
+Put $K=M_{II}$. For $b\in\R^I$ consider
+\[
+ x\ge0,\quad Kx-b\ge0,\quad x_i(Kx-b)_i=0\quad(i\in I).
+\]
+We show that only zero solves the homogeneous system ($R_0$), and
+that every $b$ admits a solution (the $Q$ property).
+For the first assertion normalize a nonzero solution to a probability
+vector $p$, extended by zeros. Singleton support is excluded by the
+column argument and outsider positivity. Otherwise repeat $\epsilon p$.
+All recursions contract for fixed small $\epsilon>0$. As
+$\epsilon\downarrow0$, the compliance fixed point $A/(1-c)$ tends to
+$y=s+Mp$ since collisions have probability $O(\epsilon^2)$. The
+best-response limits are
+$\max\{s_i,(y_i-p_i s_i)/(1-p_i)\}=y_i$ by complementarity and
+outsider positivity. Finite repetitions therefore contradict $d_*>0$.
+
+For the second assertion set $a_I=s_I-b$, $a_Z=g_Z$. For $0<\lambda<1$
+define functions of $q$ by
+\[
+ D_0=1-(1-\lambda)c,\quad y=(A+\lambda ca)/D_0,\quad
+ w=(1-\lambda)y+\lambda a,\quad D_i=Q_i-C_i-c_{-i}w_i .
+\]
+Brouwer's theorem applied to the cube projection $\Pi(q+\lambda D)$
+gives a fixed point. There $y=A+cw=B(q,w)$ by optimality of each
+prescribed mixture. Values are bounded by the convex hull of the data
+including $a$. On $Z$ the scalar contraction in $y_i$ preserves
+$[m_i,\infty)$ since $a_i\ge m_i$, hence $y_i\ge m_i>s_i$.
+
+Take convergent subsequences as $\lambda\downarrow0$. A nonzero limit
+$q$ gives $y=B(q,y)=A/(1-c)$. With two or more actors finite
+repetitions approximate both fixed points. With only $j$ acting,
+$y_j=s_j$ implies $j\in I$. Repeat from a tail with $v_j\le s_j+\eta$.
+This bound persists and all other rows and compliance contract.
+Both cases contradict positive gap. Thus $q\to0$.
+If $l=\sum_i q_i$ satisfies $l/\lambda\to\infty$ along a subsequence,
+normalize $q/l\to p$. The same first-order expansion gives
+$y\to s+Mp\ge s$ with equality on $\supp p$, since positive quit
+probability implies $y_i=Q_i$. The outsider bound excludes $Z$ from
+this support, contradicting $R_0$. Thus we may take $q/\lambda\to x$
+finite, giving
+\[
+ y\longrightarrow (a+\sum_j x_j r(\{j\}))/(1+\sum_j x_j).
+\]
+Again $x_Z=0$ and the limit dominates $s$ with equality on $\supp x$.
+Subtracting $s_I$ gives the required system.
+
+\subsection{Implementing an expanding return}
+
+In backward time let a step by $i$ add $hM_{\cdot i}$, $h>0$, to
+a vector $y\ge0$ with $y_i=0$, keeping the endpoint nonnegative.
+Suppose a finite sequence ends at $\rho y^0$ from $y^0$, $\rho>1$,
+using at least two actors. Start with mass $B=\sum h/(\rho-1)$.
+The reference payoff $s+y^0/B$ is a convex combination of singleton
+rewards by the return equation. Increase mass by $h$ at each step.
+Prepending sole actor $i$ with probability $h/(B+h)$ updates
+$s+y/B$ exactly to the new reference payoff, which returns after one
+period. Subdivision keeps the segment feasible and makes each
+probability at most $\delta$.
+
+At the reference input the actor is indifferent at $s_i$. Each other
+player's continue value is the new reference coordinate, at least
+$s_j$, and quitting pays at most $s_j+\delta R$. Hence the positive
+excess of a best value over its reference plus $\delta R$ contracts
+by a factor at most $c_{-j}$ per step, by the Bellman maximum.
+Every period has product strictly below one for each player, and
+compliance discrepancies contract by the product of the $c$'s.
+Repeating from the empty word and sending $\delta\downarrow0$ gives
+$d_*=0$.
+
+\begin{theorem}[SP1.1]\label{thm:sp1-dim}
+For every finite $n\ge2$, if $|I|\le3$ then $d_*(\Gamma)=0$.
+\end{theorem}
+\begin{proof}
+Under positive gap, $Q$ at $b=\ones$ forces a positive entry in
+every row of $K$ and the column argument forces a negative entry in
+every column. This excludes sizes one and two. At size three all six
+off-diagonal positions are used. Each row has one positive and each
+column one negative, so each also has one of the other sign.
+Relabel to write
+\[
+ K=\begin{pmatrix}0&a&-u\\-v&0&b\\c&-w&0\end{pmatrix},
+ \qquad a,b,c,u,v,w>0.
+\]
+If $abc\le uvw$, the positive multiplier
+$(bc,cu,uv)K=(0,abc-uvw,0)$ contradicts $Kx\ge\ones$, $x\ge0$.
+Otherwise the successive heights for actors $0,1,2$ are
+\[
+ (0,v,0)\ \longrightarrow\ (0,0,c)\
+ \longrightarrow\ (ac/w,0,0)\ \longrightarrow\ (0,abc/(wu),0)
+\]
+with increments $1,c/w,ac/(wu)$. The factor is $\rho=abc/(uvw)>1$.
+Initialize each outsider at its total increment divided by $\rho-1$.
+Its height only increases. Implementation contradicts positive gap.
+\end{proof}
+\subsection{The four-player classification}
+
+For $I=N$ draw $i\to j$ exactly when $M_{ij}>0$. Read the off-diagonal
+entries in row-major order as bits starting at the least significant
+bit and minimize the integer over simultaneous permutations. A
+derangement is a permutation supported on the edges.
+
+\begin{theorem}[SP1.2]\label{thm:sp1-218}
+Of the 218 codes, 178 are settled by sign tests, nine more by exclusion
+of degree one under $R_0$, and ten more by expanding returns under the
+necessary conditions above. In each case $d_*=0$ for arbitrary
+collision rewards. The remaining codes are exactly
+\[
+\begin{array}{ll}
+ \text{strongly connected, no derangement}&597,625,627,753\\
+ \text{strongly connected, derangement}&670,694,739,755,757\\
+ \text{not strongly connected}&593,594,595,596,626,660,661,666,\\
+ &667,737,741,756 .
+\end{array}
+\]
+Zero off-diagonal entries are allowed.
+\end{theorem}
+\begin{proof}
+\emph{Degree necessity (Tier 1).}
+Under positive gap the local Brouwer degree at zero of
+$F(x)=x-[x-Mx]_+$ is one, where brackets denote coordinatewise positive
+part. To see this use the preceding auxiliary fixed point with $b=0$.
+Zero is a fixed point. Any other fixed points along $\lambda\downarrow0$
+would satisfy $q\to0$, $l>0$ and
+\[
+ D_0(y-s)=Mq+O(l^2),\qquad D=-(1-\lambda)(y-s)+O(l).
+\]
+Since $D\le0$ with equality on the support for small $q$, multiplying by
+$D_0/l$ gives a nonzero homogeneous solution in the limit of $q/l$.
+Thus zero is the only fixed point for small $\lambda$. Extend the map
+to $\Pi(\Pi x+\lambda D(\Pi x))$. The residual (identity minus map)
+has degree one on $(-1,2)^4$ by straight-line homotopy of the map to a
+cube-valued constant. At zero,
+$\lambda D(q)=(-M+\lambda T)q+O_\lambda(l^2)$, where
+$T_{ij}=r_i(\{i,j\})-s_i$ off diagonal and $T_{ii}=0$, by differentiating
+the quotient for $y$. The leading residual is therefore
+$x-[(\mathrm{Id}-M+\lambda T)[x]_+]_+$. At $\lambda=0$ its only zero
+is zero by $R_0$. The positive minimum norm on the unit sphere permits
+first removing the remainder on a sufficiently small sphere for fixed
+small $\lambda$, then deforming $\lambda$ to zero. Interpolate the inner
+$[x]_+$ to $x$ since every zero remains nonnegative. This proves the
+degree assertion.
+
+\emph{Enumeration (Tier 2).}
+The following finite tests are implemented in
+\texttt{verify\_\allowbreak sp1\_\allowbreak full\_\allowbreak graph\_\allowbreak reduction.py}.
+Taking the minimum of the 24 readings of each of $2^{12}$ masks gives
+218 distinct minima. Discard successively the 92 with a row lacking a
+positive entry and the next 76 with a column positive off diagonal.
+Repeatedly delete a vertex whose row is positive on every other
+remaining vertex. Discard if a remaining row lacks a positive entry
+(test this before each deletion). This removes ten more. Indeed assign
+target $-1$ to deleted coordinates and $1$ to the others at failure.
+Complementarity forces deleted variables to zero in deletion order,
+making the failing row impossible.
+
+\emph{Degree calculation (Tiers 2 and 3).}
+First take strict generic signs. Positive row and column scalings
+preserve $R_0$ by substitution and degree by homotopy. They transport
+returns by scaling heights by the row factors and dividing increments
+by the column factors. Normalize magnitudes to one except at
+\[
+ (2,1),(2,3),(1,3),(3,1),(3,2),
+ \qquad\text{with magnitudes }a,b,c,d,e>0
+\]
+respectively. The other seven positions form a spanning tree on row
+and column vertices, so the scalings can be assigned from one root.
+
+For each support $S$ let $D_S$ have columns $M_{\cdot j}$ on $S$
+and negative unit columns elsewhere. A strictly complementary solution
+for target $b'$ corresponds to $D_S^{-1}b'>0$ and contributes
+$\operatorname{sign}\det M_{SS}=(-1)^{|S|}\operatorname{sign}\det D_S$
+by differentiating $x-[x-Mx+b']_+$. The total is the degree at zero
+by homogeneity and homotopy on a large sphere. Singletons require a
+zero target coordinate. All other principal determinants are generically
+nonzero by their distinct permutation monomials before scaling.
+
+For each coordinate ordering assign $1,\epsilon,\epsilon^2,\epsilon^3$
+in that order, with signs all positive, all negative or only the first
+positive. For small $\epsilon>0$ each inverse row takes the sign of
+its first nonzero coefficient with the assigned sign. This also excludes
+ties. Require all 72 sums of contributions to equal one. Use cofactors
+divided by the determinant, skipping identically zero cofactors and
+requiring each remaining sign polynomial to be nonzero. Z3 over the
+reals returns unsatisfiable for
+\[
+ 598,\ 630,\ 659,\ 669,\ 674,\ 678,\ 742,\ 758,\ 1782 .
+\]
+For the other 31 codes the verifier's rational table $W$ gives degree
+one by the same basis count at $\ones$, checking strictness of feasible
+bases, principal nonsingularity for sizes at least two and a negative
+entry in each column (hence $R_0$).
+
+\emph{Return tests.}
+For a triple $i,j,k$ in the order of the three-player proof, require
+positive forward entries, negative reverse entries and forward product
+greater than the absolute reverse product. The outsider $l$ also
+requires, at all three rotations,
+\[
+ M_{li}M_{kj}M_{ik}-M_{lj}M_{ki}M_{ik}+M_{lk}M_{ki}M_{ij}\ge0.
+\]
+Indeed the increments are $1,-M_{ki}/M_{kj},M_{ki}M_{ij}/(M_{kj}M_{ik})$,
+and rotating multiplies the moved increment by the expansion factor
+before renormalization. The tests thus check every outsider height.
+Adding failure of every such triangle to the degree constraints is
+unsatisfiable for $686,826,827,947,955$.
+
+For the next four codes impose the same failures. We give the extra
+conditions whose negations are unsatisfiable together with these
+constraints (Tier 3), and verify their sufficiency analytically.
+For $675,683$ respectively put $\sigma=-1,1$. The matrix is
+\[
+ \begin{pmatrix}0&1&1&-1\\ \sigma&0&-1&c\\-1&a&0&-b\\1&-d&-e&0\end{pmatrix}.
+\]
+Set $U=a-b-d$, $W=e(a-b)+bd$. The conditions are
+\[
+ U>0,\quad U>\sigma W,\quad d(U-\sigma W)>c(W+(d-e)U),
+ \quad (\sigma=1\ \text{or}\ a-b<c).
+\]
+For actors $0213$ take increments $1,t,p=(1-et)/d,q=t+p$ and
+$\rho=ap-bq$. The path from $(0,t-\sigma,1,0)$ visits
+\[
+ (0,t,0,1),\quad(t,0,0,1-et),\quad(q,0,ap,0),\quad(0,cq,\rho,0).
+\]
+Here $W>0$, $W-eU=d(b+e)>0$, and $\rho-1=(U-Wt)/d$.
+The function $\rho(t-\sigma)-cq$ is negative at $\max(0,\sigma)$
+and positive at $U/W<1/e$ by the stated conditions. An interior
+root gives the return.
+
+For $819,883$ respectively put $\sigma=-1,1$. The matrix is
+\[
+ \begin{pmatrix}0&1&1&-1\\-1&0&1&c\\\sigma&-a&0&b\\1&-d&-e&0\end{pmatrix}.
+\]
+Use $0123$ with increments $1,t,p=(1-dt)/e,q=t+p$ for $0<t<1/d$.
+From $(0,1,at-\sigma,0)$ the path visits
+\[
+ (0,0,at,1),\quad(t,0,0,1-dt),\quad(q,p,0,0),\quad(0,\rho,bq,0),
+ \qquad \rho=p+cq .
+\]
+Seek a root of $F=\rho(at-\sigma)-bq$ with $\rho>1$, which also
+ensures $at-\sigma>0$. Set
+\[
+ \begin{gathered}
+ L=1+c-e,\quad D=c-d,\quad f_l=-\sigma(1+c)-b,\quad
+ f_r=c(a-\sigma d)-bd,\\
+ J=D(-\sigma e-b)-L(a-\sigma d-b).
+ \end{gathered}
+\]
+The certified alternatives are
+\[
+ \begin{array}{ll}
+ L,D>0 & f_l<0<f_r,\\
+ L>0>D & f_l<0,\ J<0,\\
+ L<0<D & f_r>0,\ J<0 .
+ \end{array}
+\]
+Indeed $\rho-1$ has endpoint signs $L,D$ and $F$ has endpoint signs
+$f_l,f_r$. At an interior crossing of $\rho=1$ interpolation gives
+$F=J/(eD-dL)$. Each case brackets a root in the expanding interval.
+
+Code $1907$ uses the last matrix with $\sigma=1$ and $d$ replaced by
+$-d$. From $(0,X,Y,0)$ take increments
+$X,t=(X+Y)/a,p=(X+dt)/e,q=t+p$. The free heights become
+$(p+cq,bq)$, a strictly positive linear map. Normalize on the unit
+simplex and apply Brouwer to get a positive eigenvector. If its factor
+were at most one the increment vector $h>0$ would satisfy $Mh\le0$.
+Take $Mx\ge\ones$, $x\ge0$ from $Q$, and maximize $x_j/h_j$.
+The unique negative entries of the rows occupy distinct columns.
+In the row negative at $j$, $(Mx)_i\le(x_j/h_j)(Mh)_i\le0$, impossible.
+
+\emph{Limits.}
+Under positive gap, $R_0$ and degree one persist near $M$ by the
+sphere minimum argument. Perturb only the matrix, replacing zeros off
+diagonal by negative entries and avoiding the finitely many nontrivial
+polynomial zero sets used above. The five normalized magnitudes vary
+freely. Thus degree exclusions persist. For a return class undo the
+scalings, fix an actor order along a subsequence and normalize total
+increments to one. Write $(\rho-1)y^0=M'h$ for the perturbed matrix
+and take convergent increments. If $\rho\to1$, each acting coordinate
+of $y^0$ is bounded since it reaches zero with bounded changes.
+Thus the limit $Mh\ge0$ vanishes on $\supp h$, violating $R_0$.
+If $\rho\to\infty$, $y^0\to0$ and the first positive limiting step
+gives a nonnegative column. Otherwise pass to a finite factor above
+one and take limits of all endpoints. Drop zero steps and implement
+the return (a sole actor would give a nonnegative column). No collision
+reward or game-level infimum was perturbed.
+\end{proof}
+
+\subsection{Three obstructions in each non-strongly-connected class}
+
+Call a one-round Nash equilibrium with $c=0$ an extinction equilibrium,
+allowing arbitrary payoffs on universal continuation. A continuous
+expanding return is an absolutely continuous $y\ge0$ on $[0,T]$,
+$T>0$, with $\dot y=Mp$, $p\ge0$, $\sum_i p_i=1$, $p_i y_i=0$
+almost everywhere and $y(T)=\rho y(0)$ for $\rho>1$.
+
+\begin{theorem}[SP5.2A]\label{thm:sp52a-nonsc}
+Each of the twelve non-strongly-connected residual codes admits a
+rational game with $I=N$ having no continuous expanding return, no
+extinction equilibrium for any continuation, and no exact stationary
+terminal Nash equilibrium.
+\end{theorem}
+\begin{proof}
+Use the five magnitudes above and then divide each row by its largest
+absolute entry. The last two columns give the digits $f(0)\cdots f(3)$
+and the number of boxes in the stationary test below.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+Code&$a$&$b$&$c$&$d$&$e$&$f$&Boxes\\
+\midrule
+593&3/8&13&3/4&7/20&5/18&1200&411\\
+594&19/17&1/7&1/10&5/8&3/8&1230&1403\\
+595&19/5&7/10&1/9&2/9&5/6&1230&623\\
+596&13/12&11/14&1/10&19&5/9&1302&2535\\
+626&8&1/7&8/3&19/20&19/13&1230&783\\
+660&5&1&5/13&2/17&3/17&1302&275\\
+661&5/4&9/8&1&3/16&11/19&1302&2767\\
+666&9&1/2&13/4&1/9&4/7&2010&275\\
+667&18&5/2&19/15&4/3&3/13&2031&7197\\
+737&3/10&10/7&3&7/19&13/9&1230&317\\
+741&2&8/5&20&7/5&4/3&1302&165\\
+756&19/12&1&4/17&3/10&9/20&1302&435\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Continuous paths.}
+Principal blocks of size at least two are nonsingular by exact
+determinants. At almost every time all zero coordinates have derivative
+zero. On the positive rate support $S$ this gives $M_{SS}p_S=0$,
+so one actor moves and strict cross signs give exactly one zero almost
+everywhere. Extend across endpoints by scaled copies, scaling time and
+height alike. The origin is impossible since
+$y(0)=M\int_0^T p\,dt/(\rho-1)$ and subsequent increments add
+nonnegative coefficients to this representation.
+
+Near a point with at most two zeros only those coordinates can act.
+Each is monotone there since its derivative has fixed weak sign.
+Their zero sets are intervals, giving at most one switch. A switch
+$i\to j$ requires $M_{ji}<0<M_{ij}$.
+Near three zeros $U$ only $U$ can act. A switch triangle occurs only
+for $593,737$ and its positive product exceeds the reverse magnitude
+product by substitution. Hence some $w>0$ has $wM_{UU}>0$.
+Indeed each column imposes a lower bound on a cyclic weight ratio,
+and the three bounds have product below one, so increase them
+proportionally to product one. Strict increase of $wy_U$ excludes an
+interior zero. Otherwise the local switch graph is acyclic. On each
+component away from triple zeros compact subintervals have finitely
+many switches, hence at most two by acyclicity. Two triple-zero times
+are impossible since integrating between them contradicts invertibility
+of $M_{UU}$. Compactness now yields a finite cyclic word.
+
+Ten switch graphs are acyclic. In $593,737$ the only simple cycles
+are respectively $012,013$. Thus any cyclic word repeats that triangle.
+The outsider decreases over each circuit starting at actor zero in
+$593$ (increments $1,8/3,8/3$ before row scaling).
+For $737$ the corresponding increments are $1,19/7,19/7$ and
+the outsider change is $1+(3/10-10/7)19/7<0$ before scaling.
+For $593$ it is $1-(7/20+5/18)8/3<0$. These ratios follow by
+setting the next actor's height to zero at each switch. Row scaling
+preserves the signs. Repetition contradicts expansion, since the
+scaled extension also expands from any cyclic starting point.
+
+\emph{Collision rewards.}
+Set $g=-\ones$, $s=0$, so $I=N$. Spectators at multiple exits
+receive zero and quitters at three or more exits receive $-1$.
+At a pair $ij$ pay $i$ the amount $M_{ij}+L_{ij}$, where $L_{ij}=1$
+if $i=f(j)$ and $-1$ otherwise. For $596$ change negative slopes to
+$-10$. For $667$ use
+\[
+ L=\begin{pmatrix}0&10&-10&-1\\-1&0&-1&10\\
+ 1&-1&0&-1/10\\-1&-1/10&1&0\end{pmatrix}.
+\]
+If $j$ quits surely, all players except $j,f(j)$ strictly prefer to
+continue against every compatible pure profile. Then $f(j)$ strictly
+joins and $j$ strictly prefers to withdraw since $f$ has no two-cycle.
+This excludes extinction. Perpetual continuation fails since $g<s$.
+
+\emph{Stationary tests.}
+For a single actor $j$ with probability $x>0$ the spectator inequalities
+are $x r_i(\{i,j\})\le M_{ij}$ for all $i\ne j$, by the scalar formula.
+All 48 systems with $0<x\le1$ are unsatisfiable (Tier 3, Z3).
+With at least two actors and no sure quitter, $h_i>0$ for all $i$.
+Stationary compliance averages $Q_i$ and $C_i/h_i$ with weights
+$q_i/(1-c)$ and $(1-q_i)h_i/(1-c)$. Thus $F_i=Q_i h_i-C_i$
+must vanish on the support and be nonpositive elsewhere.
+
+Here are the exact subdivision instructions for this last exclusion
+(Tier 2, \texttt{verify\_\allowbreak sp33\_\allowbreak down\_\allowbreak player\_\allowbreak and\_\allowbreak nonsc.py}).
+On each support cube $[0,1]^S$ set other probabilities to zero.
+For each multi-index in $\{0,1,2\}^S$ average
+$Q_i(a)h_i(b)-C_i(a)$ over ordered binary vertices $a,b$ summing
+to that index. These are tensor Bernstein coefficients by multiplying
+the degree-one bases. Discard a box if all coefficients of some row
+are positive or all of an active row are negative. On boxes containing
+zero also discard if $\ones^\top M_{SS}^{-1}F_S$ has negative
+coefficients except at the origin, since every nonzero point puts
+positive weight off that vertex. Otherwise bisect cyclically in
+increasing support order, replacing each coefficient triple $(a,b,c)$
+by $(4a,2a+2b,a+2b+c)$ and $(a+2b+c,2b+2c,4c)$ up to common scale.
+All branches terminate by these tests in the indicated counts over
+132 cubes. The reductions to the finite tests are Tier 1.
+\end{proof}
+
+These examples exclude the three stated mechanisms. They leave open
+the possibility of words of increasing length with regret tending to zero.
+
+\begin{remark}[Extension to $20/21$ residual classes and code $694$]
+The identical collision construction with $L_{ij}=1$ for $i=f(j)$ and
+$-1$ otherwise extends directly to eight of the nine strongly connected
+residual classes of Theorem~\ref{thm:sp1-218}: codes $597,625,627,753$
+(all four without a derangement) and $670,739,755,757$, using
+respectively $f=1202$, $1200$, $1230$, $1200$, $2031$, $1310$, $1230$,
+$1302$. All eight games satisfy $\deg(-M)=1$, pass the drift
+obstruction tests (with $739$ checked via the single-return map on edge
+$30$), have no extinction equilibrium, fail all $32$ lone-actor
+stationary systems (Tier~3, Z3), and clear all $88$ multi-actor support
+cubes in $3397$, $87$, $161$, $279$, $449$, $851$, $375$, and $77$
+exact Bernstein boxes ($5676$ total; Tier~2,
+\texttt{verify\_\allowbreak wave5\_\allowbreak sc8\_\allowbreak
+and\_\allowbreak 694\_\allowbreak dichotomy.py}). Thus $20/21$ residual
+classes admit games defeating all three classical shortcuts.
+
+The unique exception among the $21$ codes is $694$, whose positive edge
+set is
+\[
+ \{(0,2),\,(0,3),\,(1,2),\,(1,3),\,(2,1),\,(3,0)\}.
+\]
+Here columns $2$ and $3$ each have a single negative entry, forming the
+mutual pair $\{2,3\}$. Consequently, under non-joining positive
+spectators ($r_i(\{i,j\})\le r_i(\{j\})$ whenever $M_{ij}>0$),
+excluding lone-actor stationary equilibria at $x=1$ for $j\in\{2,3\}$
+algebraically forces $r_3(\{2,3\})>r_3(\{2\})$ and
+$r_2(\{2,3\})>r_2(\{3\})$ (Tier~1 and Z3), turning $\{2,3\}$ into a
+mutual-join pair.
+\end{remark}

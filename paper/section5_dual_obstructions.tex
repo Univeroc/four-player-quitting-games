@@ -1,0 +1,398 @@
+\section{Dual obstructions and the cost of future information}
+\subsection{Completeness on an invariant box}
+
+Normalize rewards to $[0,1]$. Write $\theta=\ones/n$, $s_i=r_i(\{i\})$,
+$v^0=\max(g,s)$ and $e^0=v^0-g$. For independent quit probabilities
+$q$, let $c=\prod_i(1-q_i)$, $\rho=1-c$, $c_{-i}=\prod_{j\ne i}(1-q_j)$,
+and let $A$ be the unnormalized reward on absorption. Write $Q_i$ for
+the payoff from quitting and $C_i$ for the unnormalized reward from
+continuing when an opponent quits. The best value and one-step loss are
+\[
+ B_i(q,v)=\max\{Q_i,C_i+c_{-i}v_i\},\qquad
+ \ell(q;v)=B(q,v)-A-cv\ge0.
+\]
+For a word $W$, use $B_W$ for the composition in play order and
+$A_W+c_Wu$ for its compliance update. Put
+\[
+ L_W(v)=B_W(v)-A_W-c_Wv,\qquad
+ D=\inf_W\theta^\top(L_W(v^0)+c_We^0).
+\]
+The empty word is included. Nonnegativity gives $D\le d_*\le nD$.
+Concatenation gives $L_{UV}(v)=L_U(B_V(v))+c_U L_V(v)$.
+
+\begin{theorem}[Polynomial completeness]
+One has $D>0$ if and only if there are rational $l_i\in[0,1]$,
+a rational $\gamma>0$ and a rational polynomial $P$ such that
+$K=\prod_i[l_i,1]$ contains $v^0$, is invariant under every $B(q,\cdot)$,
+and $F(v)=\theta^\top v-P(v)$ satisfies
+\begin{equation}\label{eq:box-barrier}
+ \begin{aligned}
+ F(v)&\ge\gamma,\qquad F(v^0)\le\theta^\top e^0-\gamma,\\
+ F(B(q,v))&\le cF(v)+\theta^\top\ell(q;v)-\gamma\rho
+ \qquad(v\in K,\ q\in[0,1]^n).
+ \end{aligned}
+\end{equation}
+One may also require $\partial_iP>0$ on the unit cube and
+$\partial_iP<\theta_i$ on $v_i=1$.
+\end{theorem}
+\begin{proof}
+Iteration replaces $q,c,\ell$ by $W,c_W,L_W$ in the last inequality.
+At $v^0$ this gives $D\ge2\gamma$.
+
+Conversely choose $0<\tau\le D$, $\alpha=\tau/8$, $\kappa=\alpha^2$
+and $\delta=\tau/2$. For $m_i=\inf_W B_{W,i}(v^0)$ choose rational
+$l_i\in[\max(0,m_i-\alpha),m_i]$. Prepending to a minimizing sequence
+gives $B_i(q,m)\ge m_i$ by coordinatewise dependence and continuity.
+The scalar maps are increasing in the weak sense and 1-Lipschitz,
+so $B_i(q,l)\ge l_i$. This proves invariance.
+
+Let $p_i$ be opponent survival through $W$. The scalar Lipschitz
+constant is at most $p_i$. Independence gives $p_ip_j\le c_W$ for
+$i\ne j$, so except for a maximizer $i$ all $p_j\le\sqrt{c_W}$.
+Choose a reachable tail $(x,u)$ with $x_i\le m_i+\varepsilon$.
+Comparing $B_W(x)$ to $B_W(v)$ for $v\in K$ gives
+\[
+ D\le\theta^\top(B_W(x)-A_W-c_Wu)
+ \le\theta^\top L_W(v)+\alpha+\varepsilon+\sqrt{c_W}+c_W .
+\]
+Thus $c_W\le\kappa$ implies $\theta^\top L_W(v)\ge5\tau/8>\delta$.
+Only one floor had to be approached.
+
+Define on $K$
+\[
+ G(v)=\inf_{W:c_W>0}
+ \frac{\theta^\top(B_W(v)-A_W)-\delta}{c_W}.
+\]
+The empty word gives $G(v)\le\theta^\top v-\delta$. Terms with
+$c_W\le\kappa$ exceed $\theta^\top v$, so $G$ is bounded, nondecreasing
+and $L=1/\kappa$ Lipschitz in maximum norm. Also $G(v^0)\ge\theta^\top g$
+by definition of $D$. Appending $q$ to each candidate $W$ gives
+$G(B(q,v))\ge cG(v)+\theta^\top A$ by the infimum formula when
+$c>0$ and the small-survival estimate for $Wq$ when $c=0$.
+
+Let $\Pi$ clamp coordinates to $K$, and average $G(\Pi(v+z))$ over
+$[0,\alpha/L]^n$ to obtain $S(v)$. On $K$, $G\le S\le G+\alpha$.
+Since $B(q,\Pi(v+z))\le\Pi(B(q,v)+z)$ for $z\ge0$, monotonicity
+and integration preserve $S(B)\ge cS(v)+\theta^\top A$ exactly.
+Each partial derivative is an average of opposite face differences
+divided by the averaging width. Thus $S$ is $C^1$, with nonnegative
+partials vanishing in direction $i$ at $v_i=1$.
+
+Approximate $S+\alpha(1+\theta^\top v)$ on the cube by a rational
+polynomial $P$ with error $E$ satisfying
+$\|E\|_\infty\le\alpha/4$ and $\|\partial_i E\|_\infty\le\alpha/(4n)$.
+Indeed tensor Bernstein averages converge uniformly by concentration
+of normalized binomials. Their derivatives average the corresponding
+partial along a grid edge with one fewer trial in that coordinate,
+so uniform continuity gives derivative convergence as well. Round
+the finitely many coefficients afterwards. Both derivative conditions
+follow since $\alpha\le1/8$. At the seed $P(v^0)\ge\theta^\top g+3\alpha/4$
+and on $K$, $F\ge\delta-3\alpha-\alpha/4=3\alpha/4$.
+Finally $y=B-cv=A+\ell\ge0$ and $B-v=y-\rho v$ give
+\[
+ E(B)-cE(v)\ge-\tfrac\alpha4\theta^\top y-\tfrac\alpha2\rho .
+\]
+The affine addition contributes $\alpha(\rho+\theta^\top y)$ to
+$P(B)-cP(v)-\theta^\top A$. Any rational $0<\gamma\le\alpha/2$
+therefore works, even at zero hazard.
+\end{proof}
+
+\subsection{Minima and finite jumps}
+\begin{theorem}[4A.2]\label{thm:smooth-min}
+Suppose \eqref{eq:box-barrier} holds with $P$ of class $C^2$.
+At any minimizer $v^*$ of $F$ on $K$, with $\delta=F(v^*)$,
+\[
+ \theta_j(v_j^*-s_j)\ge\delta+\gamma\quad\text{for every }j .
+\]
+The inequality is strict if $v_j^*>l_j$ and $\partial_jP>0$ on $K$.
+For $v>s$ set $d_j^j(v)=0$, $d_i^j(v)=r_i(\{j\})-v_i$ for $i\ne j$.
+Then on this part of $K$
+\[
+ h_j(v):=\theta_j(v_j-s_j)-F(v)-\gamma-\nabla F(v)\cdot d^j(v)\ge0 .
+\]
+Along $w(u)=v^*+u d^j(v^*)$ up to the first boundary of this
+region or $u=1$,
+\[
+ F(w(u))\le(1-u)\delta+u[\theta_j(v_j^*-s_j)-\gamma].
+\]
+At an interior minimum $\nabla P=\theta$, $D^2P\preceq0$ and every
+jump $\Delta=B(q,v^*)-v^*$ satisfies
+\[
+ 0\le\int_0^1(1-u)\Delta^\top D^2F(v^*+u\Delta)\Delta\,du
+ \le\theta^\top\ell(q;v^*)-(\delta+\gamma)\rho .
+\]
+\end{theorem}
+\begin{proof}
+Minimality and invariance give $\theta^\top\ell\ge(\delta+\gamma)\rho$
+at $v^*$. If $v_i^*\le s_i$, impose $q_i\ge h>0$ in the one-shot
+game with continuation $v^*$. A Nash equilibrium exists by taking
+the endpoints of each allowed interval as pure actions. Only a binding
+player $i$ can lose. Continuing gives no advantage against empty
+opponents, hence loss is at most $h(1-c_{-i})\le h\rho$.
+Since $\rho\ge h$, small $h$ contradicts the bound.
+
+Thus $v^*>s$. At any $v>s$, for small $p>0$ and $q=p e_j$
+(where $e_j$ is a coordinate vector), everyone strictly prefers
+continuing. Then $B=v+p d^j(v)$ and only $j$ loses, by $p(v_j-s_j)$.
+At $v^*$ this proves the coordinate bound. Differentiating the
+barrier inequality from the right gives $h_j\ge0$, even on upper
+faces. Along the ray $d^j(w(u))=(1-u)d^j(v^*)$, hence
+$F(w)+(1-u)(d/du)F(w)\le\theta_j(v_j^*-s_j)-\gamma$.
+Divide by $(1-u)^2$ and integrate the derivative of $F(w)/(1-u)$.
+Continuity includes the endpoint.
+
+If equality holds for $j$, the small jump stays at the minimum
+with unchanged $j$ coordinate. Compactness of the minimum set and
+the coordinate bound give one common small $p$. Iteration converges
+to a minimum $w$ with $w_i=r_i(\{j\})$ for $i\ne j$ and
+$w_j=v_j^*$. Along the line varying $w_j$ alone, $d^j=0$.
+Thus $h_j(w)=0$ and its derivative there in direction $j$ is
+$\partial_jP>0$. Decreasing $w_j$ slightly contradicts $h_j\ge0$
+if $w_j>l_j$. Finally interior stationarity and the second derivative
+test give the asserted derivatives. Taylor's integral formula for
+$F(v^*+\Delta)-\delta$ and \eqref{eq:box-barrier} give the jump test.
+\end{proof}
+
+In particular no equilibrium at the minimum can have positive hazard.
+At a positive-survival equilibrium for $v^*-\xi$, $\xi\ge0$, the loss
+at $v^*$ is $q_jc_{-j}\xi_j$ on mixing rows by indifference and zero
+elsewhere. A lower Hessian bound $\lambda I$ on the jump segment
+charges at least $\lambda\|\Delta\|^2/2$ against the displayed budget.
+
+\subsection{Curvature forced by public signals}
+\begin{theorem}[4A.3]\label{thm:curvature-budget}
+Let $Y=\{r(J):J\ne\varnothing\}\cup\{v^0\}$. For any constant
+$M\succeq0$ with $D^2F\succeq-M$ on $K$ under \eqref{eq:box-barrier},
+\[
+ 4\gamma\le2(\min_K F+\gamma)
+ \le\inf_{y\in\R^n}\max_{x\in Y}(x-y)^\top M(x-y).
+\]
+\end{theorem}
+\begin{proof}
+The sunspot existence theorem of \cite{SolanSolan2020}
+(arXiv:1707.02598) gives public profiles of arbitrarily small terminal
+regret. They may be taken finite with a perpetual continuation tail.
+Indeed truncate a fixed profile after $H$ dates. Compliance changes
+only for a finite first exit later than $H$. Couple any deviation
+using the same stopping rule, including any tail quit, on the live
+path. Its payoff can change only for a finite first opponent exit
+later than $H$. The probability tends to zero independently of the
+stopping rule.
+
+Track the vector $X$ of public best values under compliance, before
+and after each signal and after each action. Stop at $r(J)$ on
+absorption or $v^0$ at the tail. Live values lie in $K$ by convexity
+and invariance. At signals the pre-signal value is the conditional
+mean of the post-signal value. At actions $X=B(q,v)$ with next live
+value $v$, so the conditional mean next value is $A+cv=X-\ell$.
+In particular the root regret vector is
+\[
+ E_0=\E\sum_{\rm actions}\ell+\Prb(\text{tail})e^0 .
+\]
+Put $J_F=F(X_{\rm pre})-\E[F(X_{\rm post})\mid{\rm pre}]$.
+Sum \eqref{eq:box-barrier} over live actions weighted by reach
+probabilities. Expected cumulative hazards plus tail probability
+equal one. Using the seed inequality at the tail gives
+\[
+ \min_K F+\gamma-\theta^\top E_0
+ \le\E\sum_{\rm signals}J_F
+ \le\tfrac12\E\sum_{\rm signals}\|X_{\rm post}-X_{\rm pre}\|_M^2 ,
+\]
+where $\|z\|_M^2=z^\top Mz$. The upper bound is conditional Jensen
+for $F(x)+\|x\|_M^2/2$. No evaluation of $F$ at absorbed rewards
+is required.
+
+Expand the squared distance to any $y$ across every transition.
+The two conditional drifts give
+\[
+ \E\sum_{\rm all}\|\Delta X\|_M^2
+ =\E\|X_{\rm end}-y\|_M^2-\|X_{\rm root}-y\|_M^2
+ +2\E\sum_{\rm actions}(X-y)^\top M\ell .
+\]
+The last term is at most $2\sup_{x\in K}\|M(x-y)\|_\infty\|E_0\|_1$.
+Drop the negative square, bound the end term by the maximum over
+$Y$, send $E_0$ to zero for fixed $y$, then take the infimum.
+\end{proof}
+
+\begin{corollary}\label{cor:no-quad-barrier}
+Every smooth certificate satisfies
+$\max_K[-\lambda_{\min}(D^2F)]_+\ge16\gamma/n$.
+For four players every polynomial certificate normalized by
+$\partial_iP<\theta_i$ at $v_i=1$ has total degree at least three.
+\end{corollary}
+\begin{proof}
+Take $M$ equal to the displayed maximum times the identity and
+$y=\ones/2$. The squared Euclidean radius is at most $n/4$.
+This excludes affine certificates. For four players $D>0$ forces
+$m_i\le s_i$ for every $i$ by Theorem~\ref{thm:sp1-dim}. Invariance
+gives $l_i\le m_i$. Theorem~\ref{thm:smooth-min} excludes lower
+faces and $\partial_iF>0$ excludes upper faces by moving inward.
+The Hessian at a minimum is therefore positive semidefinite. A
+quadratic has constant Hessian, contradicting the lower bound
+$4\gamma$ on negative curvature.
+\end{proof}
+The normalization preserves existence of a certificate, possibly
+increasing its degree. The argument leaves open unnormalized
+quadratics with an upper-face minimum.
+
+\begin{theorem}[Cubic Jensen--Hessian identity and radial
+$1/3$-positivity]\label{thm:cubic-jensen}
+Let $F:\R^n\to\R$ be any polynomial of total degree at most three.
+\begin{enumerate}
+\item For every random vector $X$ with finite third moment and mean
+$\bar x=\E X$,
+\[
+ F(\bar x)-\E F(X)=-\frac12\,\E\left[(X-\bar x)^\top
+ D^2F\!\left(\frac{2\bar x+X}3\right)(X-\bar x)\right].
+\]
+In particular, for a binary lottery $\bar x=(1-\lambda)x_0+\lambda x_1$
+($\lambda\in(0,1)$),
+\[
+ F(\bar x)-(1-\lambda)F(x_0)-\lambda F(x_1)
+ =-\frac12\lambda(1-\lambda)(x_1-x_0)^\top
+ D^2F\!\left(\frac{x_0+x_1+\bar x}3\right)(x_1-x_0).
+\]
+\item If $F$ attains its minimum on a convex set $K\subseteq\R^n$ at an
+interior point $v^*\in\intset(K)$, then for every $y\in K$ and every
+$u\in[0,1/3]$,
+\[
+ (y-v^*)^\top D^2F\bigl((1-u)v^*+uy\bigr)(y-v^*)\ge0,
+\]
+with equality to $2(F(y)-F(v^*))\ge0$ at $u=1/3$.
+\item Consequently, any smooth cubic barrier satisfying
+\eqref{eq:box-barrier} with an interior minimizer $v^*$ obeys the
+constant third-derivative tensor lower bound
+\[
+ \max_{z\in K,\,\|u\|_2=1}\bigl[-D^3F[z-v^*,u,u]\bigr]_+
+ \ge\frac{16\gamma}{n},\qquad
+ \|D^3F\|_{\rm op}\ge\frac{16\gamma}{n\,\operatorname{diam}_2(K)}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $D^3F$ is constant for a cubic, $D^2F(\bar x+\delta/3)=
+D^2F(\bar x)+\frac13D^3F[\delta,\cdot,\cdot]$. Contracting twice with
+$\delta$ gives $\frac12\delta^\top D^2F(\bar x)\delta
++\frac16D^3F[\delta,\delta,\delta]
+=F(\bar x+\delta)-F(\bar x)-\nabla F(\bar x)\cdot\delta$. Taking
+expectations at $\delta=X-\bar x$ yields the first identity. For a
+binary lottery, restrict to $g(u)=F(x_0+u(x_1-x_0))=c_0+c_1u+c_2u^2
++c_3u^3$; direct expansion gives
+$(1-\lambda)g(0)+\lambda g(1)-g(\lambda)
+=\lambda(1-\lambda)(c_2+c_3(1+\lambda))
+=\frac12\lambda(1-\lambda)g''((1+\lambda)/3)$.
+
+For the second part set $g(u)=F(v^*+u(y-v^*))=c_0+c_2u^2+c_3u^3$.
+Minimality gives $c_2\ge0$ and $c_2+c_3=g(1)-g(0)\ge0$, so for
+$0\le u\le1/3$,
+\[
+ g''(u)=2c_2+6c_3u=2c_2(1-3u)+6u(c_2+c_3)\ge0.
+\]
+Finally, $D^2F(z)=D^2F(v^*)+D^3F[z-v^*,\cdot,\cdot]$ with
+$D^2F(v^*)\succeq0$, so Corollary~\ref{cor:no-quad-barrier} yields the
+third-derivative bounds.
+\end{proof}
+Radial positivity does not force matrix positivity on the
+$1/3$-neighborhood: the cubic $f(s,t)=t^2(1-4s)+4s^2\ge0$ on
+$[-1,1]^2$ has an interior minimum at $(0,0)$ (Z3 UNSAT), yet
+$\partial_{tt}f(1/3,0)=-2/3<0$.
+
+\subsection{Independent words and public information}
+\begin{theorem}[4A.4]\label{thm:indep-word}
+Let $\pi_W$ be the first-exit law of an independent word, including
+a survival atom. For four distinct players,
+\[
+ \sqrt{\pi_W(01)}+\sqrt{\pi_W(23)}\le1,\qquad
+ \min_W\left\|\pi_W-\tfrac12(\delta_{01}+\delta_{23})\right\|_{\rm TV}
+ =\sqrt2-1 .
+\]
+\end{theorem}
+\begin{proof}
+Sample independent private first quit dates $T_i$ along the live
+path, allowing infinity. Exit $01$ requires $T_0<T_2$ and $T_1<T_3$,
+independent events of probabilities $a,b$. Exit $23$ requires both
+reverse inequalities. The masses are thus bounded by $ab$ and
+$(1-a)(1-b)$, giving the claim by Cauchy--Schwarz. Having 0 and 1
+quit independently with probability $t$ and then forcing 2 and 3
+on survival realizes $t^2,(1-t)^2$.
+
+With $t=\sqrt{\pi_W(01)}$ the overlap with the lottery is at most
+$\min(t^2,1/2)+\min((1-t)^2,1/2)$. This is convex between
+$1-1/\sqrt2$ and $1/\sqrt2$ and increases toward that interval
+from either side. Its maximum $2-\sqrt2$ is attained at both
+endpoints by the given words. Total variation equals one minus
+overlap, and continuity gives the same bound on the closure.
+\end{proof}
+
+\begin{example}
+Pay spectator 3 one on singleton 0, minus one on singleton 1 and
+zero otherwise, including the tail. Other rows are zero. Let 0
+try with probability $1/2$ and then force 1, or let 1 try with
+probability $1/2$ and then force 0. Both laws and compliance vectors
+agree. In the first word the spectator can stop for zero before the
+forced loss, obtaining best value $1/2$. In the second the future
+gain only offsets the initial risk, giving best value zero.
+\end{example}
+
+\paragraph{The exact information premium.}
+Freeze all future signals of a finite public profile to obtain a
+random independent word. At a pre-signal node write $b$ for public
+best values and $\widehat b$ for the conditional mean of best values
+with the future known. Let $d=\widehat b-b$. At a post-signal node
+let $V$ be the frozen tail value, $\bar V=\E V$ conditionally there,
+and $b_+$ the public tail value. Then $d_+=\bar V-b_+$ and
+\[
+ \E B_i(q,V)-B_i(q,b_+)=J_i+\lambda_i d_{+,i},
+ \qquad 0\le\lambda_i\le c_{-i}.
+\]
+Indeed add and subtract $B_i(q,\bar V)$. The second difference uses
+the secant slope $\lambda_i$ between $b_{+,i}$ and $\bar V_i$,
+taken zero for coinciding endpoints. The first is zero if $c_{-i}=0$.
+Otherwise writing the maximum as half the sum plus half the absolute
+difference gives
+\[
+ H_i=(Q_i-C_i)/c_{-i},\qquad
+ J_i=\frac{c_{-i}}2\big(\E|V_i-H_i|-|\bar V_i-H_i|\big)\ge0.
+\]
+Average over the current signal to obtain $d$. Since terminal $d=0$,
+backward induction gives $d\ge0$. Compliance agrees after averaging,
+so expansion along the live signal path gives the identity
+\begin{equation}\label{eq:frozen-regret}
+ D\le\E\,\theta^\top(L_W(v^0)+c_We^0)
+ =\theta^\top E_0+\sum_i\theta_i\E\sum_t
+ \left(\prod_{k<t}\lambda_{k,i}\right)J_{t,i}.
+\end{equation}
+No compliance survival factor enters the product. A sole forced
+quitter can still face certain opponent continuation. Deterministic
+words are public profiles with unused signals, so the infimum of
+the right side is exactly $D$.
+
+\begin{proposition}[Non-straddling derandomization]\label{prop:nonstraddling}
+Call a finite public profile \emph{non-straddling} if at every
+post-signal node $(h,q)$ and every player $i$ with $c_{-i}(q)>0$,
+either $V_i\ge H_i(q)$ almost surely or $V_i\le H_i(q)$ almost surely.
+Then $J_{t,i}=0$ everywhere and $D\le\theta^\top E_0$. In particular,
+any game admitting a sequence of non-straddling finite public profiles
+with $\theta^\top E_0\to0$ satisfies $d_*(\Gamma)=0$.
+\end{proposition}
+\begin{proof}
+If $V_i-H_i$ has constant sign almost surely, then
+$\E|V_i-H_i|=|\E(V_i-H_i)|=|\bar V_i-H_i|$, so $J_{t,i}=0$ in
+\eqref{eq:frozen-regret}.
+\end{proof}
+
+\begin{example}[Strict kink on all four players without obstruction]
+Set $g=s=0$ on $N=\{0,1,2,3\}$, $r(\{0,1\})=(2,2,0,0)$,
+$r(\{2,3\})=(0,0,2,2)$, $r(J)=\ones$ for the other four pairs,
+$r_i(J)=0$ ($i\in J$) and $1$ ($i\notin J$) on every triple, and
+$r(N)=0$. In round one play $q^1=(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$,
+then draw a fair public coin between pure exits $\{0,1\}$ and $\{2,3\}$
+in round two. Both round-two branches are exact zero-regret equilibria,
+giving $\bar V=\ones$. At $q^1$, $c_{-i}=1/8$ and $H_i=1=\bar V_i$ for
+every $i$, so the public profile has exact zero root regret $E_0=0$
+and $u_{\rm pub}=b_{\rm pub}=(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$.
+Yet freezing the round-two coin yields strictly positive kink premium
+$J_i=\frac{1/8}{2}(1-0)=1/16>0$ for all four players (matching the exact
+expected frozen regret $1/16$). Nevertheless, the one-round independent
+word $W^*=((1,1,0,0))$ attains exact zero regret $G(W^*)=0$.
+\end{example}

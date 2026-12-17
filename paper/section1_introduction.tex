@@ -1,0 +1,89 @@
+\section{Introduction}
+
+When a player quits, the identity of everyone quitting on the same date
+determines the payoff forever. A player who waits can avoid a costly
+collision, but may then miss the only opportunity to join a profitable
+one. Even a date on which nobody plans to quit matters, since a deviator
+can insert a solo exit there. These features make the timing of
+independent randomizations central to the existence problem.
+
+A quarter century after Solan and Vieille's study of quitting games
+\cite{SolanVieille2001}, the general question for $n\ge4$ remains open.
+For every tolerance, can the players choose independent strategies that
+form an $\varepsilon$-Nash equilibrium for all sufficiently long horizons,
+with payoffs approaching a common target as the tolerance decreases?
+The three-player case falls within Solan's theorem on absorbing games
+\cite{Solan1999}. Public signals can coordinate the selection of
+continuations in related equilibrium concepts
+\cite{SolanVieille2002,SolanSolan2020}. Here the players have only private
+randomization and the observed play. Before absorption the sole public
+observation is that everyone has continued.
+
+\paragraph{Reduction to four active players.}
+Section~2 measures the largest gain from unilateral deviation on a finite
+sequence of independent actions followed by perpetual continuation.
+Deleting unused dates preserves compliance and can only remove deviation
+opportunities. Theorem~\ref{thm:dense-compression} halves the search
+horizon for discretized strategies and controls the finite-horizon error.
+Theorem~\ref{thm:sp1-dim} proves existence whenever at most three players
+can have their best-response values driven down to their solo payoffs or
+lower. For four players the signs of singleton payoffs relative to these
+benchmarks suffice to settle 197 of 218 graph classes
+(Theorem~\ref{thm:sp1-218}). For each of the twelve remaining classes
+without strong connectivity, Theorem~\ref{thm:sp52a-nonsc} gives a game
+in which stationary equilibrium, immediate certain absorption in an
+auxiliary equilibrium, and expanding continuous returns all fail; the
+subsequent extension covers eight of the nine strongly connected residual
+classes as well ($20/21$ total) and isolates a mutual-join dichotomy on
+code~$694$.
+
+\paragraph{Constructing continuations.}
+Section~3 builds strategies backwards. A small change in continuation
+payoffs selects a one-stage equilibrium with appreciable probability of
+absorption. Only certain supports of positive local index need to be
+tested for profitable collisions (Theorem~\ref{thm:condA-critP}).
+Individual guarantees restrict those supports further
+(Theorem~\ref{thm:sp33-ext}). Guarantees valid along the construction
+can themselves improve as the set of possible actions shrinks
+(Theorem~\ref{thm:wave4a-dynfloor}). A separate lifting result,
+Theorem~\ref{thm:subgame-lift}, transfers any solvable subcoalition
+(including all coalitions of size at most three) to the full $n$-player
+game under outsider deterrence, while Theorem~\ref{thm:fixed-prefix}
+shows precisely when a bounded number of initial rounds before stationary
+play suffices.
+Section~4 extends the construction to deterministic cycles with retry
+(Theorem~\ref{thm:sp71-cycle}), analyzes local changes of mixing support
+(Lemma~\ref{thm:sp41-switch}), and treats a four-player family with
+unbounded bonuses (Theorem~\ref{thm:core4-unbounded}).
+
+\paragraph{Limits of obstruction arguments.}
+Section~5 studies smooth lower bounds on regret.
+Theorems~\ref{thm:smooth-min} and~\ref{thm:curvature-budget} constrain
+their minima and the curvature needed for a positive margin.
+Corollary~\ref{cor:no-quad-barrier} excludes the normalized quadratic
+certificates considered there for four players, and
+Theorem~\ref{thm:cubic-jensen} establishes an exact cubic Jensen--Hessian
+identity and radial $1/3$-positivity bound quantifying the cubic tensor
+budget. The minimum total variation distance from an independent word to
+a fair lottery between two disjoint pairs is $\sqrt{2}-1$
+(Theorem~\ref{thm:indep-word}). Proposition~\ref{prop:nonstraddling}
+derandomizes non-straddling public profiles, whereas a symmetric
+four-player example shows that strictly positive kink premiums on all
+players do not obstruct independent existence. Unconditional four-player
+existence remains unresolved. We isolate the remaining question as
+Reduced Open Lemma~5.1 (Problem~\ref{prob:reduced-lemma51}).
+
+\paragraph{Evidence.}
+We distinguish four levels of verification.
+\begin{enumerate}
+\item \textbf{Tier 1.} Analytic proofs, with selected statements also
+checked by the Lean~4.14.0 kernel \cite{deMouraUllrich2021}.
+Kernel verification covers only the formalized statements.
+\item \textbf{Tier 2.} Finite enumeration and exact symbolic or rational
+calculations, including polynomial identities and subdivision certificates.
+\item \textbf{Tier 3.} SMT decisions by Z3 \cite{deMouraBjorner2008} and
+outward-rounded interval enclosures. The translation of a mathematical
+claim into a finite test remains a separate proof obligation.
+\item \textbf{Tier 4.} Numerical exploration used to find candidates.
+No proof relies on this evidence.
+\end{enumerate}

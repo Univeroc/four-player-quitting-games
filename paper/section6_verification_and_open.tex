@@ -1,0 +1,193 @@
+\section{Verification and the remaining existence problem}
+\subsection{Scope of the formalization}
+
+Tier 1 consists of mathematical proofs. We identify separately the
+parts checked by the Lean kernel \cite{deMouraUllrich2021}. Tier 2
+uses exact arithmetic and symbolic identities. Tier 3 uses real
+polynomial decision procedures or outward-rounded interval inclusions.
+The latter checks certify the stated finite inequalities. The
+passage to infinite returns and the game-theoretic interpretation
+remain analytic.
+
+The file \texttt{Quitting4P/CoreTheorems.lean} in
+\texttt{lean4\_quitting\_4p} proves the following thirteen results over
+an abstract ordered field. Names are relative to \texttt{Quitting4P}.
+In the audit column, 0 means no axioms, P means \texttt{propext},
+and C means \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The thirteen \texttt{\#print axioms} outputs in
+Lean 4.14.0 show zero uses of \texttt{sorry} and zero custom axioms.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{.415\linewidth} c@{}}
+\toprule
+Declaration & Conclusion under the indicated hypotheses & Audit\\
+\midrule
+\verb|sp1_1_three_cycle_farkas_impossible| &
+The three row bounds below contradict $abc\le uvw$. & P\\
+\verb|sp1_1_three_cycle_exact_return| &
+$ v-v=c-wh_1=ah_1-uh_2=0$, $bh_2=(abc/(uvw))v$. & 0\\
+\verb|condition_A_regret_identity| &
+$h[c_o hR+(1-c_o)R]=hR[1-(1-h)c_o]$. & 0\\
+\verb|condition_A_gap_induction| &
+$E_H\le\tau+(1-h)^H(E_0-\tau)$. & 0\\
+\verb|fixed_prefix_criterion_induction| &
+$\delta_H\ge\lambda^H\min(\delta_0,\eta/2)$. & C\\
+\verb|sp3_3_hazard_lower_bound| &
+$\rho\ge\kappa/(2R+\kappa)$. & P\\
+\verb|sp3_3_pair_deficit_bound| &
+$Lz\ge-\eta\Rightarrow Bz/(1+z)\le B\eta/(-L)$ for $L<0$. & P\\
+\verb|sp7_1_multistate_hazard_lower_bound| &
+$\rho\ge\kappa/[\kappa+R(3+2/p_*^2)]$. & P\\
+\verb|wave4a_pair_quantitative_bound| &
+$Kz\le\psi\Rightarrow Bz/(1+z)\le B\psi/(K+\psi)$. & C\\
+\verb|wave4a_independent_word_cs_bound| &
+$4pq\le(1-p-q)^2$ for $p=ab$, $q=(1-a)(1-b)$. & 0\\
+\verb|wave5_cubic_jensen_hessian_identity| &
+$(1-\lambda)g(0)+\lambda g(1)-g(\lambda)=\lambda(1-\lambda)[c_2+c_3(1+\lambda)]$. & 0\\
+\verb|wave5_cubic_radial_one_third_positivity| &
+$c_2\ge0,\ c_2+c_3\ge0,\ 0\le 3u\le 1\Rightarrow 2c_2+6c_3u\ge0$. & P\\
+\verb|wave5_subgame_lifting_outsider_bound| &
+$P_d Q_d=c_W,\ c_W(s_i-g_i)\le G_i\Rightarrow G_j\le D_j G_i/(s_i-g_i)$. & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three bounds are $ax_1-ux_2,bx_2-vx_0,cx_0-wx_1\ge1$
+with $b,c,u,v>0$ and $x_1\ge0$. The return uses $h_1=c/w$,
+$h_2=ac/(wu)$ for $u,v,w>0$. The induction hypotheses are
+$E_{k+1}-\tau\le(1-h)(E_k-\tau)$ with $h\le1$ and
+$\delta_{k+1}\ge\min(\eta/2,\lambda\delta_k)$ with
+$0\le\lambda\le1$, $\eta\ge0$. The hazard lemmas assume the two
+one-step bounds and perturbation separation from their respective
+proofs. In the pair bounds $B>0$, with $z>0$ for the deficit bound
+and $K>0$, $\psi,z\ge0$ for the quantitative bound.
+
+\subsection{Reproduction and coverage}
+
+Run \texttt{python -B run\_all\_line3\_certifications.py} in
+\texttt{quitting\_4p}. The distributed runner fixes the project,
+temporary directory and Python interpreter paths. Adjust those paths
+and the Lean wrapper's Lake and Elan paths on relocation. Check 27
+cleans and rebuilds the Lean package. The runner counts missing
+scripts against the total and accepts a check only on exit code zero.
+The complete run returned 30 passes.
+
+In the tables, R denotes Python \texttt{Fraction}, S denotes SymPy,
+B denotes exact Bernstein subdivision, and Z denotes Z3
+\cite{deMouraBjorner2008}, including native 5.5.0.0
+\texttt{QF\_NRA} checks of unsatisfiable negated inequalities.
+I denotes outward-rounded \texttt{mpmath.iv}, D denotes outward
+dyadic integer arithmetic, and L denotes Lean 4.14.0.
+The tier column lists the computational components, with 1 for
+kernel checks. Each filename includes its extension.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlcll@{}}
+\toprule
+No. & Subject & Tier & Method & Script\\\midrule
+1 & Core4 minors and drift & 2 & R & \verb|verify_chatgpt_r2_theorems.py|\\
+2 & Cone separation and barriers & 2 & RS & \verb|verify_farkas_and_dual_barrier.py|\\
+3 & Regret identities & 2 & RS & \verb|verify_lemma51.py|\\
+4 & SM13 exact witness & 2 & R & \verb|certify_sm13_exact_zero.py|\\
+5 & Vanishing weight and six cores & 2 & S & \verb|verify_theorem31_prime_and_6cores.py|\\
+6 & Monster 2 & 3 & I & \verb|interval_certify_monster2_zero.py|\\
+7 & Monster 1 & 3 & I & \verb|interval_certify_monster1_zero.py|\\
+8 & Exterior invariance & 2 & RS & \verb|verify_theorems6_exterior_invariance.py|\\
+9 & Positive bonuses & 2,3 & RSZ & \verb|verify_positive_bonus_extension.py|\\
+10 & Acyclic bonuses & 2,3 & RSZ & \verb|verify_theorem8a_acyclic_bonus.py|\\
+11 & Period-three example & 2 & RS & \verb|verify_theorem8_period3_pincer.py|\\
+12 & Forced play and Jensen tests & 2,3 & RSZ & \verb|verify_theorems8_b_to_g_and_traps.py|\\
+13 & Subcoalitions and pure cases & 2,3 & RSZ & \verb|verify_frontier_theorems8.py|\\
+14 & Core4 PureH1 & 3 & I & \verb|interval_certify_core4_pureh1_zero.py|\\
+15 & Saddle loop and clique & 2 & RS & \verb|verify_theorem9b_9c.py|\\
+16 & Condition (A) & 2,3 & RSZ & \verb|verify_forced_quit_review.py|\\
+17 & Positive index & 2,3 & SZ & \verb|verify_positive_index.py|\\
+18 & Polynomial dual constants & 2,3 & RZ & \verb|verify_lemma51_polynomial.py|\\
+19 & Stationary witnesses & 2,3 & RZ & \verb|verify_deg0_stationary.py|\\
+20 & Core4 return bounds & 2,3 & RSZ & \verb|verify_core4_return.py|\\
+21 & Period-three bridge & 2,3 & SZ & \verb|verify_core4_period3_bridge.py|\\
+22 & HF5 faces & 2 & R & \verb|verify_hf5_faces.py|\\
+23 & SP1 graph enumeration & 2,3 & RZ & \verb|verify_sp1_full_graph_reduction.py|\\
+24 & HF5 \#7 and unbounded $a$ & 2,3 & RSDZ & \verb|verify_sp3_sp4_switching.py|\\
+25 & SP3.3 and twelve digraphs & 2,3 & SBZ & \verb|verify_sp33_down_player_and_nonsc.py|\\
+26 & Cycle and two-phase example & 2,3 & SZ & \verb|verify_sp7_multistate_cycle_sp33.py|\\
+27 & Thirteen declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
+28 & Graph 595, dual and words & 2,3 & RSBZ & \verb|verify_wave4a_dynamic_floor_and_dual.py|\\
+29 & SC 8/9 obstructions \& 694 & 2,3 & RBZ & \verb|verify_wave5_sc8_and_694_dichotomy.py|\\
+30 & 4D cubic dual, kink \& lift & 2,3 & RSZ & \verb|verify_wave5_cubic_kink_and_lift.py|\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following supplemental scripts are run individually with
+\texttt{python -B} in the same directory. The HF5 replay is an input
+to both the seven-case verification and check 24.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Subject & Tier & Method & Script\\\midrule
+Middle identities & 2 & S & \verb|verify_core4_middle_identities.py|\\
+Middle, 370 boxes & 3 & D & \verb|verify_core4_middle.py|\\
+Upper part, 304 boxes & 3 & D & \verb|verify_core4_upper.py|\\
+HF5 indices 0--6 & 2,3 & RD & \verb|verify_hf5_returns.py|\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For clarity, Theorem~\ref{thm:dense-compression} and
+Lemma~\ref{thm:sp41-switch} use Tier 1 arguments alone.
+Theorems~\ref{thm:sp1-dim} and~\ref{thm:sp1-218} use the cycle
+algebra and graph checks 27 and 23, respectively.
+Check 25 supplies the examples of Theorem~\ref{thm:sp52a-nonsc}
+and tests for Theorem~\ref{thm:sp33-ext}. Checks 16--17 support
+Theorem~\ref{thm:condA-critP}, and 28 supports
+Theorem~\ref{thm:wave4a-dynfloor}. Check 27 includes the induction of Theorem~\ref{thm:fixed-prefix}, the
+outsider bound of Theorem~\ref{thm:subgame-lift}, and the 1D cubic
+identities of Theorem~\ref{thm:cubic-jensen}. Check 29 certifies the
+eight strongly connected residual obstructions and code~$694$ dichotomy;
+Check 30 checks the 4D 35-monomial cubic identities, strict-kink example,
+and subgame-lifting separation. Check 26 reconstructs 22 support
+systems for the example following Theorem~\ref{thm:sp71-cycle}.
+The transfers are analytic. Checks 21 and 24 supply the polynomial
+tests in Theorem~\ref{thm:core4-unbounded}. For the dual results,
+18 and 28 test finite algebraic consequences. The smoothing argument,
+Theorems~\ref{thm:smooth-min} and~\ref{thm:curvature-budget},
+Corollary~\ref{cor:no-quad-barrier}, the probabilistic argument in
+Theorem~\ref{thm:indep-word}, the spectator example and the information
+recursion are Tier 1. The squared inequality in check 27 alone
+does not establish the probabilistic reduction.
+
+\subsection{The remaining four-player problem}
+\begin{problem}[Reduced Open Lemma 5.1]\label{prob:reduced-lemma51}
+For every four-player table in the 21 residual singleton-sign
+digraph classes of Theorem~\ref{thm:sp1-218}, prove $D=0$.
+Equivalently, establish either of the following assertions for
+every such table.
+\begin{enumerate}
+\item There is no invariant rational box and rational polynomial
+certificate satisfying \eqref{eq:box-barrier} with $\gamma>0$,
+$\partial_iP>0$ on the cube and $\partial_iP<\theta_i$ on the
+upper $i$-face, of total degree at least three with nonconvex $F$
+and $\max_K[-\lambda_{\min}(D^2F)]_+\ge4\gamma$.
+\item There exists a sequence of finite public profiles ending in
+perpetual continuation with $\theta^\top E_0\to0$ and
+\[
+ \sum_i\theta_i\E\sum_t
+ \left(\prod_{k<t}\lambda_{k,i}\right)J_{t,i}\longrightarrow0 .
+\]
+\end{enumerate}
+\end{problem}
+Polynomial completeness and Corollary~\ref{cor:no-quad-barrier}
+give the first equivalence. Equation~\eqref{eq:frozen-regret} gives
+sufficiency of the second assertion. Conversely if $D=0$, take
+deterministic words approaching the infimum as public profiles.
+All conditional premiums vanish. The quantifier is existential over
+sequences. Sunspot existence alone controls only the first summand
+in \eqref{eq:frozen-regret}. The graph reduction leaves 21 classes
+to cover uniformly over payoffs, including collisions. The individual
+returns above do not settle their classes.

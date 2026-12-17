@@ -1,0 +1,529 @@
+\section{State cycles, support changes and four-player returns}
+\subsection{A deterministic cycle with retry}
+
+There are $n\ge2$ players and $d$ public phases in cyclic order.
+The players independently choose whether to attempt exit. An empty
+attempt set pays $g^k$ and advances the phase. A nonempty set $J$
+succeeds with probability $p_J^k\ge p_*>0$, paying $r^k(J)$ forever
+starting immediately. Failure pays a stage reward and repeats phase $k$.
+Actions and outcomes are public. All rewards lie in an interval of
+length $R>0$. Write
+\[
+ s_i=\max_k r_i^k(\{i\}),\qquad \bar g=d^{-1}\sum_k g^k.
+\]
+A visit ends on success or advancement. A word prescribes finitely many
+visits, redrawing independently with unchanged probabilities on failure,
+then perpetual continuation. Terminal settlement is the successful reward
+or $\bar g$ on infinite survival. Write $m_i(k)$ for the infimum of
+player $i$'s optimal unilateral terminal value over words starting at $k$,
+including partial cycles. The empty word has best value
+$\max(\bar g_i,s_i)$ by waiting for a maximizing phase and retrying.
+Empty visits appended at the end leave these values unchanged.
+
+Suppress $k$ locally. For opponent-set probabilities $P_i(S)$ put
+$S+i=S\cup\{i\}$ and define
+\[
+ Q_i=\frac{\sum_S P_i(S)p_{S+i}r_i(S+i)}{\sum_S P_i(S)p_{S+i}},
+ \qquad
+ L_i(w)=\frac{P_i(\varnothing)w_i+\sum_{S\ne\varnothing}P_i(S)p_Sr_i(S)}
+ {P_i(\varnothing)+\sum_{S\ne\varnothing}P_i(S)p_S}.
+\]
+For attempt probabilities $q_j<1$ let $z_j=q_j/(1-q_j)$ and
+$z_S=\prod_{j\in S}z_j$. With sums over nonempty opponent sets put
+\[
+ D_i=1+\sum_S p_S z_S,\qquad H_i=D_iQ_i-\sum_S p_Sr_i(S)z_S.
+\]
+Thus $D_i(Q_i-L_i(w))=H_i-w_i$. Call a point with positive odds
+precisely on $T$, $|T|\ge2$, admissible at $k$ if
+\[
+ Q_j^k>s_j\quad(j\in T),\qquad
+ \det(-\partial H_T^k/\partial z_T)>0.
+\]
+
+\begin{theorem}[SP7.1]\label{thm:sp71-cycle}
+Choose $B_k$ with $m_b(k+1)\ge s_b$ for $b\in B_k$.
+Suppose that for every $\epsilon>0$ some $\eta>0$ works at every
+admissible point in every phase in the implication
+\[
+ H_b^k\ge s_b-\eta\quad(b\in B_k\cap T)
+ \quad\Longrightarrow\quad \min_{j\in T}(Q_j^k-s_j)\le\epsilon .
+\]
+At each initial phase the infimum of maximal terminal gain over words
+of whole cycles is zero. An ordinary uniform Nash equilibrium payoff
+exists and admits finite-memory approximations.
+\end{theorem}
+
+One may use a common set $B$ protected by $\min_k m_b(k)\ge s_b$.
+For instance, always attempting suffices if all rewards on sets
+containing $b$ are at least $s_b$.
+
+\begin{proof}
+\emph{Selection in one visit.}
+Against fixed redraws, each pure action gives an affine recursion in
+the failure continuation with slope at most $1-p_*$. The maximum is
+a contraction whose fixed point is the larger of the two individual
+fixed points $Q_i,L_i(w)$. Any mixture of maximizing actions realizes
+it. The chance of $h$ successive failures is at most $(1-p_*)^h$,
+so history-dependent deviations give no more. With full set law $P$,
+advancement has probability
+\[
+ C=\frac{P(\varnothing)}{P(\varnothing)+\sum_{J\ne\varnothing}p_J P(J)}
+   =\left(1+\sum_{J\ne\varnothing}p_Jz_J\right)^{-1}.
+\]
+Only the second expression needs finite odds. Replacing the first
+numerator by $P(\varnothing)w+\sum_{J\ne\varnothing}p_JP(J)r(J)$
+gives prescribed values. All probability denominators are at least
+$p_*$, hence both types of value are continuous.
+
+Take a fixed point of the projection of $q+Q-L(w)$ onto the cube,
+which exists by Brouwer and prescribes maximizing actions. Prefer
+$C=0$, then empty play. If neither is possible, compactness excludes
+both for nearby $w$. Approximate $w$ by regular inputs $w^\nu$.
+Indeed on each support avoid critical values of $H_T$ and the images
+of $(H_T,H_l)$ for inactive $l$, with unused coordinates free.
+These sets are null by Sard's theorem on the positive orthants,
+and singleton maps are constant. Thus inactive inequalities are
+strict and every active block is regular. For identity minus the
+projected map the inactive equations locally set those coordinates
+to zero. After elimination the Jacobian is
+\[
+ \diag(D_i^{-1})_{i\in T}(-DH_T)
+ \diag((1-q_j)^{-2})_{j\in T}.
+\]
+To compute degree, clamp inputs to the cube on a larger open box.
+Elimination preserves the sign since the inactive equations are
+identity rows (one may continuously set their inputs to zero in
+the other equations). The isolated zeros are finite by compactness.
+Homotopy to a constant interior map avoids boundary zeros, giving
+total degree one. Choose a positive sign and pass to a convergent
+subsequence of constant support.
+
+This selection has a closed conclusion. If $w_b\ge s_b-\eta/2$
+on $B_k$, eventually $H_b=w_b^\nu\ge s_b-\eta$ on its active rows.
+Either some active $Q_j\le s_j$ or the hypothesis applies. Thus some
+selected value is at most $s_j+\epsilon$ in the limit, by finiteness
+and continuity. This holds for every applicable modulus pair without
+requiring persistence of the support or index.
+
+\emph{Prepending a block.}
+Rotate phases so the given real tail starts just after $d$. Fix
+$0<t<R$, take $\eta$ for $t/3$ and choose
+$0<\kappa<\min(t/3,\eta/4)$. Given tail best values $v$ with
+$m=\min_j(v_j-s_j)\le t$, take a minimizer $i$. For sufficiently
+small $\alpha\in(0,1)$ put
+\[
+ \delta_i=\max(m,\kappa)+\alpha,\quad
+ \delta_j=\alpha^2\ (j\ne i),\qquad W^{d+1}=v-\delta,
+ \qquad t+2\alpha<R .
+\]
+Solve visits backwards using the selection with input $W^{k+1}$,
+writing $W^k$ for its values. Restore $v$ with the same strategies
+and denote the real suffix best values by $V^k$. Each fixed deviation
+gains $\delta_j$ times its probability of reaching the tail, hence
+\[
+ 0\le V_j^k-W_j^k\le\delta_j,\qquad V_j^k\ge m_j(k).
+\]
+This includes the empty suffix. For the visits retained let
+$c=\prod_k C_k$ and $\rho=1-c$. Auxiliary obedience is optimal by
+induction. Restoration raises obedience by $c\delta_j$ and optimal
+values by at most $\delta_j$, so the block loss with terminal $v$
+is at most $(t+2\alpha)\rho$. If $c=0$ no further surplus bound is
+needed.
+
+For $m\le\kappa$ retain all $d$ visits. When $c>0$, continuing is
+optimal everywhere because it is played with positive probability.
+Some $j\ne i$ attempts, since against empty opponents $i$ could
+obtain $s_i>v_i-\delta_i$ instead of always continuing.
+At the first active phase in chronological order all protected next
+values exceed or equal $s_b-\max(\kappa+\alpha,\alpha^2)\ge s_b-\eta/2$.
+The selected low value propagates unchanged through preceding empty
+visits. Restoration gives minimum surplus at most $t/3+\kappa+2\alpha$.
+
+For $m>\kappa$ take the last phase $h$ maximizing $i$'s solo reward.
+Override the selection by prescribing empty play after $h$. This is
+optimal for small $\alpha$, since $s_i-\alpha$ exceeds all later
+solo rewards of $i$ and the other perturbed values exceed their
+benchmarks. Solve $h$ and stop there, retaining only $h,\ldots,d$.
+Now
+\[
+ W_i^{h+1}=s_i-\alpha,\qquad W_j^{h+1}\ge s_j+m-\alpha^2\quad(j\ne i).
+\]
+Empty play is impossible at $h$, and with $c>0$ some opponent of $i$
+must attempt there. Every fixed positive tolerance eventually passes
+the protected test. The minimum auxiliary surplus thus has nonpositive
+limsup, and restoration gives minimum surplus at most $t+o(1)$.
+Cutting at $h$ avoids propagating the larger perturbation through
+other mixed visits.
+
+\emph{A uniform absorption bound.}
+For $c>0$, $C_k^{-1}-1\le\rho/c$. The sum of nonempty opponent odds
+products is at most $\rho/(cp_*)$ and the quit denominator in odds
+is at least $p_*$. Hence
+\[
+ |Q_l^k-r_l^k(\{l\})|\le E_0=R\rho/(cp_*^2).
+\]
+Always continuing deletes terms containing the deviator from each
+advancement denominator in odds. It is auxiliary optimal and reaches
+the cut from any suffix with probability at least $c$. At an attempt
+by $j\ne i$ the value equals $Q_j^k$ and is at least
+$v_j-\alpha^2-R\rho$ (the terminal perturbation is downward).
+At a maximizing phase for $i$ the value lies between $s_i-E_0$
+and $v_i-\delta_i+2R\rho$, since $\delta_i<R$. Therefore
+\[
+ m-\alpha^2\le R\rho+E_0,\qquad
+ \delta_i-m\le2R\rho+E_0,\qquad
+ \rho\ge\lambda:=\frac{\kappa}{\kappa+R(3+2/p_*^2)}.
+\]
+The last inequality follows by adding, using
+$\delta_i-\alpha^2\ge\kappa$ and multiplying by $c\le1$.
+Pass to a joint probability subsequence as $\alpha\downarrow0$.
+Continuity gives loss at most $t\rho$, hazard at least $\lambda$,
+and either zero survival or minimum real surplus at most $t$.
+
+\emph{Iteration and evaluation.}
+Start with perpetual continuation. Unless its gap is zero, some best
+coordinate equals its benchmark. Rotate again after each prepending.
+A tail gap $E$ becomes at most $cE+t(1-c)$ since only prescribed
+survival carries the tail error. After $H$ blocks or earlier zero
+survival the gap is at most $t+R(1-\lambda)^H$. Align the start by
+prepending at most $d-1$ visits solved exactly at the real next best
+values. These only multiply the gap by advancement probabilities.
+
+For $L\le Hd+d-1$ visits the expected prefix duration under any
+deviation is at most $L/p_*$. In the tail the expected number of
+failed attempts is at most $1/p_*$. Deleting failures leaves a cyclic
+continuation sum differing from its mean by at most $Rd$ before
+success, which pays at most $s_i$ thereafter. Thus $u$ remaining
+dates pay at most $u\max(\bar g_i,s_i)+R(d+1/p_*)$ in expectation.
+Compliance differs from $u\bar g_i$ by at most $Rd$. Replacing prefix
+dates by terminal settlement costs at most $R$ per date, extending
+play past the horizon for comparison. The average gain is at most
+\[
+ t+R(1-\lambda)^H+\frac{2R}{T}\big((L+1)/p_*+d\big).
+\]
+Half the last term bounds the compliance approximation. Send $t$ to
+zero and choose $H$ to make the geometric error vanish. Extract a
+joint convergent subsequence of terminal payoffs over initial phases
+and fix the words before choosing the horizon threshold. A visit
+counter held fixed on failure implements them.
+\end{proof}
+
+\paragraph{Finite continuation kernels.}
+Suppose nonempty sets absorb immediately and all-continue play follows
+a finite public Markov chain. Assume deterministic closed classes
+satisfy Theorem~\ref{thm:sp71-cycle} or otherwise admit finite-memory
+uniform payoffs. For branching irreducible classes the transfer is
+conditional on the stopping theorem of \cite[Theorem~2.11]{SimonSolanTomkowicz2026}
+for bounded rewards and conditionally atomless future signals.
+Indeed a branching row recurs almost surely from every state in its
+class. Each visit multiplies cylinder mass by a factor bounded away
+from one, so conditional path laws have no atoms. Subtract the class
+stationary mean of continuation rewards, giving zero settlement on
+infinite play. Apply the stopping theorem and truncate to perpetual
+continuation. The probability of a finite first opponent exit after
+the cutoff on the live path tends to zero, uniformly over unilateral
+stopping rules by coupling to that path. The same holds for compliant
+first exits. For average evaluation the centered continuation reward
+has form $f-Pf$ for the class kernel $P$ by finite irreducibility.
+Its expected stopped sum is bounded by $2\|f\|_\infty$ by telescoping,
+also for periodic classes. Thus the fixed finite prefix costs
+$O(1/T)$ in average evaluation. Use backward induction with class
+payoffs at entry and a bounded timeout value in the transient states.
+Timeout probability tends uniformly to zero under continuation and
+earlier absorption can only reduce it. For fixed timeout, entry errors
+are uniform over the finitely many dates and states. Taking convergent
+payoff subsequences gives the transfer.
+
+\paragraph{Factorized retry.}
+If $r^k(J)=r(J)$ and $p_J^k=\prod_{j\in J}a_j^k$ with
+$0<a_j^k\le1$, the ending set has independent odds $a_j^kz_j$
+because empty play has weight one. Cancellation in $Q_i,L_i$ gives
+the identical pure comparisons for the one-state table $(r,\bar g)$.
+The probability transformation extends bijectively to the closed cube.
+Induction therefore identifies prescribed and best values in both
+directions, including $m_i(k)=m_i$. Empty padding and the evaluation
+estimate transfer Theorems~\ref{thm:sp1-dim} and~\ref{thm:sp1-218}.
+
+\begin{example}
+Number players $0,1,2,3$. Take $K=10^6$, $a_1=1/2$, $a_2=1/3$,
+$p_J^k=a_k^{|J|}$, so $p_*=1/81$. Empty play and failure pay
+$-\ones$. Player 0 receives zero alone, $K$ on pairs containing 0,
+and $K+1$ otherwise on absorption. Leaf $i$ receives $1-k$ alone,
+$K$ on $0i$ and $-1$ otherwise. Thus $s=0$ and $m_0(k)=0$ by always
+attempting and by the empty word. Cancellation with $a=a_k$ gives
+\[
+ H_0=-a\sum_{i>0}z_i,\qquad H_i=1-k+a(K+1)z_0\quad(i>0).
+\]
+The rank is at most two. Only center--leaf pairs have positive
+determinant $a^2(K+1)$. At unit pair odds their quit values are
+$Ka/(1+a)$ and $(1-k+Ka)/(1+a)$, both positive in both phases.
+Thus exclusion of admissible points fails. Yet $x=az_i$ gives
+$H_0=-x$ and $Q_0=Kx/(1+x)\le Kx$, so $B=\{0\}$ and
+$\eta=\epsilon/K$ suffice.
+\end{example}
+
+\subsection{Changing the support of a return}
+
+For a switching player write $D_i$ for continuation minus quitting,
+possibly scaled by a smooth positive factor. Below probability one
+the conditions are $p_i\ge0$, $D_i\ge0$, $p_iD_i=0$. Collect the
+remaining equations, including return matching, in $F(z,p,t)=0$
+with unknowns $z$, switching probabilities $p$ and scalar parameter $t$.
+
+\begin{lemma}[SP4.1]\label{thm:sp41-switch}
+Suppose $F,D$ extend to $C^1$ maps near a solution at $t=0$ with
+$p=D=0$, $F_z$ invertible, all common mixers interior and all common
+inactive slacks strict. Evaluate at this solution
+\[
+ b=D_t-D_zF_z^{-1}F_t,\qquad S=D_p-D_zF_z^{-1}F_p .
+\]
+For one switching player and $S>0$, $b<0$ gives entry and $b>0$
+gives exit as $t$ increases. For an exchange $k\to j$ it suffices that
+$S_{kk}S_{jj}\ne0$ and
+\[
+ -b_k/S_{kk}<0,\quad b_j-S_{jk}b_k/S_{kk}<0,\qquad
+ -b_j/S_{jj}>0,\quad b_k-S_{kj}b_j/S_{jj}>0 .
+\]
+The branches are locally unique within the specified faces.
+\end{lemma}
+\begin{proof}
+Eliminate $z$ by the implicit function theorem. Differentiating the
+eliminated slack gives $b$ in $t$ and $S$ in $p$. In one dimension
+the inactive slack has slope $b$ and the solution of $D=0$ has
+probability slope $-b/S$. Their signs put the feasible branches on
+the stated sides. For $S<0$ and $b\ne0$ they lie on the same side.
+In a continuous exchange both probabilities vanish at the junction.
+On the left solve $D_k=0$ with $p_j=0$. Implicit differentiation
+gives the first two slopes for $p_k,D_j$, respectively, hence both
+are positive for small negative $t$. Solving $D_j=0$ with $p_k=0$
+gives the last two slopes for $p_j,D_k$, positive to the right.
+Continuity preserves the other strict conditions and each implicit
+solution is locally unique.
+\end{proof}
+
+\subsection{Certified returns on residual cores}
+Brackets list the players who mix. The first construction is in
+chronological order. The subsequent constructions list rounds in
+the order in which they are prepended.
+
+\begin{theorem}[Core4 bridge]\label{thm:core4-unbounded}
+Let the singleton columns be $(1,0,4,4)$, $(4,1,0,0)$, $(0,3,1,0)$,
+$(0,3,0,1)$ and let $r(14)=(a,u,v,D)$ with $1<a<\infty$,
+$0\le u,v\le1$ and $59/17<D<4$. On all other multiple exits each
+quitter receives at most one. If
+\[
+ r_4(24)\le14/17,\qquad r_4(34)\le\min\{-1/17,1-4(4-D)\},
+\]
+there is a periodic terminal Nash profile $[14],[3],[2]$ yielding
+an ordinary uniform equilibrium payoff.
+\end{theorem}
+\begin{proof}
+Put $e=4-D$. Let $x,y$ be the first-round probabilities for 1 and 4
+and define
+\[
+ \begin{aligned}
+ Y&=1-y,& h&=1+(a-1)y,& Z&=1+(3-e)x,\\
+ V&=(1+3x)Y+xyv,& N&=2-3x+xyu,& A&=\frac{N}{2(1-x)Y}.
+ \end{aligned}
+\]
+Use continuation probabilities $A,B=1/V$ for 3 and 2, respectively.
+Writing $U=4(1-B)+Bh$, the three successive values are
+\[
+ (h,1,V,Z),\qquad (AU,3-2A,1,ABZ),\qquad (U,1,1,BZ).
+\]
+Indeed the last two mixers require $BV=1$ and the first-phase
+value of 2 to equal one, giving $B,A$. The first mixers require
+$h=YAU$ and $Z=4x+(1-x)ABZ$. Clearing denominators gives
+\[
+ E=h[2(1-x)V-N]-4(V-1)N=0,\qquad J=8xYV-Z(2YV-N)=0.
+\]
+
+Use $0\le y\le3/5$, $x=(1-s)l+sg$, $0\le s\le1$,
+$l=2y/(1+(2-u)y)$ and $g=2/(3-uy)$. Then $l<g<1$.
+In the interior $0<A<1$ and $V>1$ by $x>l\ge2y/(1+2y)$
+and $y<3/5$. On the right $N=0$ gives $E>0$. On top the
+polynomial check \texttt{top\_edge} gives $2(1-x)V-N>4(V-1)N$
+at $y=3/5$, hence $E>0$. On the left away from zero, $A=1$ and
+$V,Z<1+3x$, whence $4x+(1-x)Z/V>Z$ and $J>0$. On the bottom
+\[
+ E=x(30x-17),\qquad J=x[(9e-3)x-1].
+\]
+Remove $s+y<\delta$ for small $\delta>0$. On the cut $E<0$ by
+its linear part $-28y-34s/3$ for each fixed finite $a$. The image
+of the boundary crosses the negative vertical ray exactly once,
+transversely at $x=17/30$ since $e<9/17$. Its winding number
+has magnitude one, so the map must vanish inside.
+
+At this root put $f=\min(e,9/34)$, $L=1-(1+17f/18)x$,
+$D'=2L+x$, $Z_f=1+(3-f)x$. Since $Z>4x$, $L>0$.
+If $(1-x)A\ge L$, substitution gives
+\[
+ y(2L+ux)\ge x(1-17f/9),\qquad
+ V\le1+3x-(1+2x)x(1-17f/9)/D'.
+\]
+But $L\le V(1-4x/Z)\le V(1-4x/Z_f)$ would require
+\[
+ [(1+3x)D'-(1+2x)x(1-17f/9)](Z_f-4x)-Z_fLD'\ge0.
+\]
+Check 24 below excludes this over $0<x<1$, $0<f\le9/34$,
+$L>0$, $Z_f>4x$. Thus $(1-x)(1-A)>17fx/18$.
+Since $(1-r_4(34))17f/18\ge e$, at $[3]$ player 4 receives
+$ABZ=1-ex/(1-x)>1-(1-r_4(34))(1-A)$.
+For $D_0=2YV-N>0$, $J=0$ yields
+$17[8xYV-(1-x)D_0]>59xD_0$. The polynomial check
+\texttt{player4\_at\_2} then gives
+\[
+ 17(8xYV-D_0)>14(V-1)D_0,
+\]
+or $BZ>B+(1-B)14/17$. Both named checks use
+$2-3x\le N\le2-3x+xy$, $0\le N\le2(1-x)Y$ and
+$(1+3x)Y\le V\le Y+(3-2y)x$, with strict interior constraints
+for the second. Other observers receive at least one and quitting
+pays at most one. Every player faces positive opponent absorption
+per lap. Geometric survival makes the residual error in finite
+backward induction vanish and bounds expected absorption time,
+giving the uniform conclusion.
+\end{proof}
+
+\paragraph{Implementing a limiting return.}
+For each coordinate a best-response step is the maximum of a constant
+and a continuation affine map of slope equal to opponent survival.
+It and the prescribed update are nonexpansive. Thus truncation errors
+add when a backward list has no first playable round. If each player
+faces opponent survival at most $\rho<1$ per retained lap, both lap
+operators contract by at most $\rho$. A target error $\eta$ for each
+operator gives error at most $\eta/(1-\rho)+C\rho^L$ after $L$ laps
+and a perpetual tail whose values are within $C$ of the target.
+Play each finite list in reverse. For prefix length $H$ and reward
+range $\Delta$, average evaluation adds at most $\Delta H/T$ per
+value for $T\ge H$. This argument permits arbitrary bounded
+nonabsorption rewards.
+
+\begin{construction}[Core4 middle]
+In coordinates centered at solo rewards, take the following singleton
+matrix and collision table. For $(r,s)=(3,4),(4,3)$ read rows
+involving $r$ in order $1,2,r,s$, all others in natural order.
+\[
+ \begin{pmatrix}
+ 0&3&-1&-1\\-1&0&2&2\\3&-1&0&-1\\3&-1&-1&0
+ \end{pmatrix}
+ \qquad
+ \begin{array}{cl}
+ \toprule J&r(J)\\\midrule
+ 12&(1,t,0,0)\\
+ 1r&(3-2t,5t/4,(68-45t)/23,0)\\
+ 2r&(t,t,-3(1-t)/4,0)\\
+ 12r&(4t-2,t,3t-2,-3t/2)\\
+ 34&(0,0,1-2t,-(1+t)/2)\\
+ 134&((1+3t)/4,0,-2-2t,-2-2t)\\
+ 234&(0,0,-2-2t,-2-2t)\\
+ 1234&(-2-2t)\ones\\\bottomrule
+ \end{array}
+\]
+For $1/5\le t\le691/1000$ the interval construction gives a uniform
+payoff $(0,P,0,0)$ with $P>0$. Prepend singleton 1 with aggregate
+probability $P/(1+P)$, then 2 with probability $z\in(0,1)$.
+The input becomes $(3z,0,W,W)$ with $W=3P(1-z)/(1+P)-z>0$.
+Subdivide each segment into equal small hazards $p$ preserving
+survival. Since all intermediate values are nonnegative, quitting
+as an observer earns at most $p\Delta$ and continuing propagates
+the previous error with factor $1-p$. The actor ties at zero.
+Consequently subdivision error tends to zero and the lap bound uses
+$\rho=\max(1-z,1/(1+P))$.
+
+Start the exact rounds with $[34]$. Write $A=[134]$, $B=[34]$,
+$C=[14]$, $D=[13]$, $S=[3]$. The remaining schedules are
+\[
+\begin{array}{ccc}
+\toprule t &\text{initial rounds}&\text{repeated block}\\\midrule
+{[.200,.515]}&\varnothing&A\\
+{[.515,.570]}&A^6&BAA\\
+{[.570,.585]}&ABAA&SAAAC\\
+{[.585,.634]}&ABAA&SAA\\
+{[.634,.637]}&A^8C&SAA\\
+{[.637,.647]}&ADAAC&SAA\\
+{[.647,.691]}&ADC&SAA\\\bottomrule
+\end{array}
+\]
+The supplemental checks below match successive outputs to inputs,
+impose mixer ties and observer inequalities, and match player 2's
+limiting value to $P$. For clarity, on each parameter box the finite
+equations $F(y,t)=b_*$ use a center $y_c+p(t-t_c)$ and radii $R$.
+With interval derivatives $J_y,J_t$ the verified componentwise test is
+\[
+ |C_0|(|F(y_c,t_c)|+\sup|b_*|)+|I-C_0J_y|R
+ +|C_0(J_yp+J_t)|\Delta t<R .
+\]
+It makes $y-C_0(F-b_*)$ a self-map with $C_0$ invertible by the
+weighted maximum norm test. The tail boxes give geometric bounds
+on odds and summable changes of player 2's value. Update finite
+and tail coordinates simultaneously, freezing all but finitely
+many, and apply Brouwer. Diagonal extraction preserves each equation
+by uniform convergence of the increment sum. This gives the limiting
+return without a continuous choice of finite roots.
+\end{construction}
+
+\paragraph{The eight retained HF5 tables.}
+Use indices $0,\ldots,3$ and the exact binary64 rationals of
+\texttt{hf5\_replay.json}, subtracting one from each row. Seven
+returns are checked separately. For index 7 (sample 132), let $R$
+be the singleton matrix, $B_{ij}$ the payoff to $i$ on $ij$, and
+$M=B-R$ with zero diagonal. Observers of multiple exits receive
+$-1$ and quitters on sets of size at least three receive $-11$.
+The return point $(0,0,P,Q)$ satisfies
+\[
+ |P-1.494656|<10^{-6},\qquad |Q-2.418485|<10^{-6}.
+\]
+A singleton $j$ of odds $t$ sends $h$ to $(h+tR^j)/(1+t)$
+provided $h_j=0$ and $h_i\ge M_{ij}t$ for observers.
+Use 1 with successive odds $h_3/(2M_{31})$ until coordinate 3
+tends to zero, giving aggregate odds $Q/(-R_{31})$. Then use 3
+with aggregate odds $h_2/(-R_{23})$, subdivided to reach
+$(H,S,0,0)$ with $H,S>0$. Continue with 3 at odds
+$t/(10+kt)$ for $k=0,\ldots,9$, where
+$t=H/(M_{03}R_{23}/M_{23}-R_{03})$. One further round of 3
+uses the common ratio $h_0/M_{03}=h_2/M_{23}$.
+
+Next come 23 rounds of $[023]$, 11 of $[02]$, and a shrinking
+$[01]$ tail. For triple odds $Y$ and the two opponents' odds $c,f$
+of active $i$, clearing denominators gives
+\[
+ h_i=\sum_j M_{ij}Y_j-10cf,\qquad
+ h'_i=\frac{\sum_j B_{ij}Y_j-11cf}{(1+c)(1+f)}.
+\]
+Pair rounds set the missing odds to zero in these formulas.
+The 71 unknowns are $P,Q$ and the 23 triples. The residual $F$
+uses the 69 input equations and the two observer discrepancies
+after 360 rounds of $[01]$. Both tail odds evolve by
+$t\mapsto(B_{ij}/M_{ij})t/(1+t)$ with ratios in $(0,.92)$.
+The last odds sum is below $10^{-13}$ and observer values lie in
+$[1,3]$. While in $[.9,3.1]$ their changes are bounded by eight
+times the odds sum, giving total change below $10^{-10}$ and closing
+the induction. Quitting pays at most ten times that sum. Thus the
+tail correction $g$ in the last two equations is continuous.
+
+Check 24 verifies observer comparisons and, with dyadic center $c$,
+$r=\lfloor2^{88}/10^8\rfloor2^{-88}$ and approximate inverse $A$,
+\[
+ |A|(|F(c)|+\sup|g|)+\sup|I-A DF|\,r\ones<(r/50)\ones .
+\]
+Outward rounding bounds the residual and derivative on the box.
+The derivative bound implies invertibility of $A$, and Brouwer
+applied to $X-A(F(X)+g(X))$ gives a zero. The retained triple
+block supplies uniform contraction for both truncations. This
+completes the eight retained cases, with no inference about the
+sampling population.
+
+\paragraph{Corner returns.}
+The outward interval proofs for \texttt{Monster\_1} and
+\texttt{Monster\_2} use Krawczyk enclosures for mixed rounds,
+Taylor bounds on entry and opposite face signs for the
+Poincar\'e--Miranda argument. The first controls the four-step
+block $[134],[34]^3$, the second the $[134]$ iteration. Cone
+bounds control the shrinking part of the return and the remaining
+observer drift. For \texttt{Core4\_PureH1} the return is instead
+a self-map on the face $(1,1,b_3,b_4)$ with
+$(b_3,b_4)\in[2.45,2.65]\times[2.40,2.60]$. The 144 subboxes
+cover singleton drifts by 2 and 4, two jumps by 3, a mixed $[134]$
+round, a geometrically bounded $[14]$ tail and a final drift by 1.
+These are individual zero-infimum certificates.
