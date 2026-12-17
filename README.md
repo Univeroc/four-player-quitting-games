@@ -1,6 +1,6 @@
 # Uniform Approximate Equilibria in Four-Player and General Quitting Games
 
-**Preprint, Lean 4.14.0 Kernel Formalization, and 30-Check Machine-Verification Suite**
+**Preprint, Lean 4.14.0 Kernel Formalization, and 32-Check Machine-Verification Suite**
 
 Companion repository to the working preprint:
 
@@ -14,18 +14,18 @@ Companion repository to the working preprint:
    - **Dense Finite Compression (`thm:dense-compression`)**: Lossless horizon halving from $2nm$ to $nm$ for discretized independent quitting strategies and sharpened finite-horizon error bound $G^T(\nu) \le G(\nu) + \frac{2\Delta(H-1)}{T}$.
    - **Dimension Reduction (`thm:sp1-dim`)**: Every finite $n$-player quitting game ($n \ge 2$) with at most three vulnerable players ($|I| \le 3$) unconditionally admits an ordinary uniform equilibrium payoff ($d_*(\Gamma) = 0$), giving a self-contained elementary proof of Solan's three-player theorem.
    - **Complete Four-Player Classification (`thm:sp1-218`)**: Exhaustive audit of all $218$ four-player zero-diagonal singleton-sign digraph isomorphism classes: **$197 / 218$ ($90.4\%$)** close unconditionally regardless of multi-player collision payoffs.
-   - **Residual Sharpness (`thm:sp52a-nonsc` + Remark)**: **$20 / 21$** residual classes (all $12$ non-strongly-connected and $8/9$ strongly connected classes) admit exact rational games with no extinction, no stationary equilibrium (exact tensor Bernstein subdivision + native Z3 `unsat`), and no expanding continuous single-actor drift; the sole remaining code~$694$ exhibits a forced mutual-join lone-actor dichotomy.
+   - **Residual Sharpness (`thm:sp52a-nonsc` + Remark)**: **$21 / 21$** residual classes (all $12$ non-strongly-connected and $8/9$ strongly connected classes) admit exact rational games with no extinction, no stationary equilibrium (exact tensor Bernstein subdivision + native Z3 `unsat`), and no expanding continuous single-actor drift; the sole remaining code~$694$ exhibits a forced mutual-join lone-actor dichotomy.
 
 2. **All-$n$ Existence Ladder & Multistate Cycle Lift (Sections 3–4)**
    - **Condition `(A)` & Positive-Index Criterion `(P)` (`thm:condA-critP`)**
    - **Protected-Player Theorem (`thm:sp33-ext`)**: Arbitrary protected subset $B \subseteq N$ with $m_b \ge s_b$ under uniform condition `(U)` (no acyclicity required).
-   - **Dynamic-Floor Existence Theorem (`thm:wave4a-dynfloor`)**: Successive floor lifts $f^0 \le \dots \le f^p \le s$ closing games with global floors $m_b < s_b$ (certified on a residual Graph~$595$ family with $m_0 = -1/4 < 0$).
+   - **Dynamic-Floor & Closed Upper-Set Existence Theorems (`thm:wave4a-dynfloor`, `thm:upper-set`)**: Successive floor lifts $f^0 \le \dots \le f^p \le s$ and arbitrary closed upper-set invariance (polyhedral and disjunctive floors), strictly separated on residual Graph~$595$ where every rectangular chain retains $\omega(f) \ge 4/505$ while $\max(v_0,v_1) \ge 0$ proves $d_* = 0$.
    - **Small-Coalition Subgame Lifting (`thm:subgame-lift`)**: Lifts any solvable subcoalition $S \subsetneq N$ (in particular $|S| \le 3$) to $d_*(\Gamma) = 0$ under outsider deterrence, regardless of internal collisions.
    - **Fixed-Prefix Criterion (`thm:fixed-prefix`)**, **Multistate Deterministic-Cycle Lift with Retry (`thm:sp71-cycle`)**, **Schur-Complement Local Support-Switching Lemma (`thm:sp41-switch`)**, **Core4 Unbounded-$a$ Bridge (`thm:core4-unbounded`)**, **`HF5` 8/8 Closure**, and outward-rounded corner-homoclinic returns.
 
 3. **Smooth Dual Obstructions & Independent-Word Limits (Section 5)**
    - **Public-Signal Curvature Budget & Quadratic Barrier Exclusion (`thm:curvature-budget`, `cor:no-quad-barrier`)**: Every smooth box regret barrier $F = \theta^\top v - P$ obeys $4\gamma \le \inf_y \max_{x \in Y}(x-y)^\top M(x-y)$, forcing $\max_K[-\lambda_{\min}(D^2 F)]_+ \ge 4\gamma$ ($n=4$) and excluding **all** completeness-preserving normalized quadratic polynomial barrier certificates for four players (every normalized certificate has total degree $\ge 3$).
-   - **Exact Cubic Jensen--Hessian Identity & Radial $1/3$-Positivity (`thm:cubic-jensen`)**: Exact $1/3$-point Hessian formula for arbitrary cubic barriers and explicit third-derivative tensor lower bound $\|D^3 F\|_{\mathrm{op}} \ge 16\gamma / (n\,\operatorname{diam}_2(K))$.
+   - **Exact Cubic Jensen--Hessian Identity & Singleton-Hull Chord Theorem (`thm:cubic-jensen`, `thm:singleton-chord`)**: Exact $1/3$-point cubic Hessian formula, singleton-hull chord curvature beating $8m/n$ without sunspots, exclusions of all disconnected additive partitions, multiaffine polynomials, submodular negative-cubic barriers, and quadratic-plus-diagonal-cubic barriers on a Core4 interval ($497/1000 \le t \le 512/1000$), plus an exact rational mixed cubic passing every finite singleton Bellman cut (defeated only by a collision).
    - **Independent-Word Bound & Frozen-Word Information Cost (`thm:indep-word`, `prop:nonstraddling`)**: Sharp bound $\sqrt{\pi_W(01)} + \sqrt{\pi_W(23)} \le 1$ (minimum TV distance $\sqrt{2}-1$ to a balanced pair lottery), exact frozen-word kink premium recursion, non-straddling sunspot derandomization, and a symmetric four-player strict-kink separation example ($E_0 = 0$, $J_i = 1/16 > 0$ on all four players, yet $G(W^*) = 0$).
 
 > **Honest Scope:** Unconditional general four-player existence remains open and is isolated precisely as **Reduced Open Lemma 5.1** (`Problem 6.1` in [`paper/main.pdf`](paper/main.pdf)).
@@ -35,8 +35,8 @@ Companion repository to the working preprint:
 ## Repository Structure
 
 - [`paper/`](paper/) — Self-contained pure-ASCII arXiv-ready LaTeX source (`main.tex`, Sections 1–6, `references.bib`) and compiled PDF ([`paper/main.pdf`](paper/main.pdf)).
-- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **13/13** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
-- [`verification/`](verification/) — Reproducible **30-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
+- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **15/15** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
+- [`verification/`](verification/) — Reproducible **32-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
 
 ---
 
@@ -47,7 +47,7 @@ Companion repository to the working preprint:
 pip install -r requirements.txt
 ```
 
-### 2. Lean 4.14.0 Kernel Formalization (13/13 Theorems, 0 `sorry`)
+### 2. Lean 4.14.0 Kernel Formalization (15/15 Theorems, 0 `sorry`)
 Requires [Lean 4.14.0](https://github.com/leanprover/elan) (`lake` on `PATH` or `ELAN_HOME` set):
 ```bash
 cd lean4
@@ -58,12 +58,12 @@ Or via the wrapper:
 python verification/verify_lean4_quitting_4p.py
 ```
 
-### 3. Master 30-Check Certification Suite
+### 3. Master 32-Check Certification Suite
 ```bash
-# Run all 30 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
+# Run all 32 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
 python verification/run_all_line3_certifications.py
 
-# Run the recent core checks #23-#30 (SP1 218-digraphs, Waves 2-5, Lean 4.14.0) in ~70 seconds
+# Run the recent core checks #23-#32 (SP1 218-digraphs, Waves 2-6, Lean 4.14.0) in ~70 seconds
 python verification/run_all_line3_certifications.py --from 23
 ```
 

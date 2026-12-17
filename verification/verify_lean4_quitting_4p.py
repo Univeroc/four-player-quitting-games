@@ -52,6 +52,8 @@ def main():
         "wave5_cubic_jensen_hessian_identity",
         "wave5_cubic_radial_one_third_positivity",
         "wave5_subgame_lifting_outsider_bound",
+        "wave6_affine_interior_min_flat",
+        "wave6_singleton_chord_curvature_beats_8gap",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

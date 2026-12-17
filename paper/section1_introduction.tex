@@ -33,9 +33,9 @@ benchmarks suffice to settle 197 of 218 graph classes
 without strong connectivity, Theorem~\ref{thm:sp52a-nonsc} gives a game
 in which stationary equilibrium, immediate certain absorption in an
 auxiliary equilibrium, and expanding continuous returns all fail; the
-subsequent extension covers eight of the nine strongly connected residual
-classes as well ($20/21$ total) and isolates a mutual-join dichotomy on
-code~$694$.
+subsequent remark extends this obstruction to all nine strongly
+connected residual classes as well, establishing complete $21/21$
+sharpness for these three shortcuts.
 
 \paragraph{Constructing continuations.}
 Section~3 builds strategies backwards. A small change in continuation
@@ -45,12 +45,14 @@ tested for profitable collisions (Theorem~\ref{thm:condA-critP}).
 Individual guarantees restrict those supports further
 (Theorem~\ref{thm:sp33-ext}). Guarantees valid along the construction
 can themselves improve as the set of possible actions shrinks
-(Theorem~\ref{thm:wave4a-dynfloor}). A separate lifting result,
-Theorem~\ref{thm:subgame-lift}, transfers any solvable subcoalition
-(including all coalitions of size at most three) to the full $n$-player
-game under outsider deterrence, while Theorem~\ref{thm:fixed-prefix}
-shows precisely when a bounded number of initial rounds before stationary
-play suffices.
+(Theorem~\ref{thm:wave4a-dynfloor}), and Theorem~\ref{thm:upper-set}
+extends this mechanism to arbitrary closed upper sets including
+polyhedral and disjunctive floors (strictly separated on graph~$595$).
+A separate lifting result, Theorem~\ref{thm:subgame-lift}, transfers any
+solvable subcoalition (including all coalitions of size at most three)
+to the full $n$-player game under outsider deterrence, while
+Theorem~\ref{thm:fixed-prefix} shows precisely when a bounded number of
+initial rounds before stationary play suffices.
 Section~4 extends the construction to deterministic cycles with retry
 (Theorem~\ref{thm:sp71-cycle}), analyzes local changes of mixing support
 (Lemma~\ref{thm:sp41-switch}), and treats a four-player family with
@@ -61,11 +63,16 @@ Section~5 studies smooth lower bounds on regret.
 Theorems~\ref{thm:smooth-min} and~\ref{thm:curvature-budget} constrain
 their minima and the curvature needed for a positive margin.
 Corollary~\ref{cor:no-quad-barrier} excludes the normalized quadratic
-certificates considered there for four players, and
-Theorem~\ref{thm:cubic-jensen} establishes an exact cubic Jensen--Hessian
-identity and radial $1/3$-positivity bound quantifying the cubic tensor
-budget. The minimum total variation distance from an independent word to
-a fair lottery between two disjoint pairs is $\sqrt{2}-1$
+certificates considered there for four players,
+Theorem~\ref{thm:cubic-jensen} establishes an exact cubic
+Jensen--Hessian identity and radial $1/3$-positivity bound, and
+Theorem~\ref{thm:singleton-chord} sharpens negative curvature along an
+explicit singleton-hull chord (excluding all disconnected additive
+partitions, multiaffine polynomials, submodular negative-cubic barriers,
+and diagonal cubics on a Core4 interval, while a rational mixed cubic
+passes every finite singleton Bellman cut and is defeated only by a
+collision). The minimum total variation distance from an independent
+word to a fair lottery between two disjoint pairs is $\sqrt{2}-1$
 (Theorem~\ref{thm:indep-word}). Proposition~\ref{prop:nonstraddling}
 derandomizes non-straddling public profiles, whereas a symmetric
 four-player example shows that strictly positive kink premiums on all

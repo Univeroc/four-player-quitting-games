@@ -1,6 +1,6 @@
 \section{Existence criteria from collision payoffs}
 
-\subsection{Selecting a round}
+\subsection{Selecting a round}\label{sec:existence-selection}
 
 The singleton reduction uses only rare isolated exits. To exploit
 collisions we instead choose a one-round equilibrium after lowering
@@ -331,6 +331,52 @@ In both cases $G_0\ge0$. Raise row zero to zero by (F). The pair
 bound now gives $d_*=0$ throughout the family. The polynomial and
 inequality checks are also recorded at Tiers 2 and 3 in
 \texttt{verify\_wave4a\_dynamic\_floor\_and\_dual.py}.
+
+\begin{theorem}[Closed upper-set invariance]\label{thm:upper-set}
+Let $K=[m,U]$, fix $\sigma>0$, and let
+$K=F_0\supseteq F_1\supseteq\cdots\supseteq F_p=F$ be a finite chain of
+closed upper sets in $K$ with $v^0\in F$. For a closed upper set $E$
+define a compatible witness $(v,w,q)$ in $\mathcal A_\sigma(E)$ by
+$v\in E$, $x=\min_j(v_j-s_j)=v_i-s_i$, $0<\kappa<\sigma/2$,
+$0<\alpha<\min(1,\sigma/4,\kappa/2)$, $d=\max(x,\kappa)$,
+$d+\alpha<\delta_i<d+\alpha+\alpha^2$, $0<\delta_j<\alpha^2$ ($j\ne i$),
+$w=v-\delta$, and a regular positive-index point $q$ with $H_j(q)=w_j$
+($j\in T$) and $H_k(q)<w_k$ ($k\notin T$). Assume that for every $k<p$
+(or directly for $E=F$) every compatible witness $(v,w,q)\in\mathcal
+A_\sigma(F_k)$ satisfies $B(q,v)\in F_{k+1}$. Define $\omega(F)$ and
+$\omega(s)$ as the limits as $\eta\downarrow0$ of
+$\sup(\{0\}\cup\{\min_{j\in T}(Q_j-s_j)\})$ over admissible compatible
+witnesses in $\mathcal A_\sigma(F)$ with $0<\kappa<\eta$ and
+respectively $x\le\kappa$ or $x>\kappa$. If $\omega(s)=0$, then
+$d_*\le\omega(F)$.
+\end{theorem}
+\begin{proof}
+The proof follows the selection and iteration of
+Section~\ref{sec:existence-selection} verbatim, replacing rectangular
+floor membership by membership in the closed upper set $F$. For any
+$t\in(\omega(F),R)$ choose $\eta$ so the small-branch supremum is below
+$(t+\omega(F))/2$ and fix $0<\kappa<\min(\eta,\sigma/2,(t-\omega(F))/3)$.
+For a real tail with $v\in F$ and $x\le t$, the regular positive-index
+selection gives a compatible witness $(v,w,q)\in\mathcal A_\sigma(F)$
+with $\ell_j\le\rho(t+2\alpha)$ and $\rho\ge\kappa/(2R+\kappa)$. By
+nesting of the chain, $B(q,v)\in F$ on the positive-survival branch.
+When $x>\kappa$ and $\alpha$ is small, replacing $\kappa$ by $3\alpha$
+leaves $(v,w,q)$ unchanged and places it in the $\omega(s)$ family,
+giving $\min_j(B_j(q,v)-s_j)\le t+o(1)$. Passing to a convergent
+subsequence as $\alpha\downarrow0$ preserves $F$ by closedness and
+yields $d_*\le t$; sending $t\downarrow\omega(F)$ completes the proof.
+\end{proof}
+
+Theorem~\ref{thm:upper-set} strictly extends
+Theorem~\ref{thm:wave4a-dynfloor} to polyhedral and disjunctive floors:
+on a certified zero-extinction, zero-stationary table of graph~$595$
+($677$ exact Bernstein boxes and eight Z3 UNSAT checks in
+\texttt{verify\_\allowbreak wave6b2\_\allowbreak upperset\_\allowbreak
+and\_\allowbreak 694.py}), every rectangular chain of
+Theorem~\ref{thm:wave4a-dynfloor} retains $\omega(f)\ge 4/505$, whereas
+the disjunctive upper set $F=K\cap\{\max(v_0,v_1)\ge0\}$ satisfies
+$B(q,v)\in F$ everywhere on $K$ and eliminates the unique admissible
+triple support, proving $d_*=0$ unconditionally.
 
 \subsection{How much can a fixed prefix achieve?}
 

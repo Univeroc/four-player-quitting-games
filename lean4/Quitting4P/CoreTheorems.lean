@@ -23,6 +23,10 @@
        1/3-ball Hessian positivity at any interior minimum (0 ≤ 3u ≤ 1).
     9. Wave 5 Theorem 5.3: all-n small-coalition subgame lifting outsider
        deviation bound G_j ≤ (D_j * G_i) / (s_i - g_i).
+   10. Wave 6 Theorem 6A.1: affine interior-minimum flatness (excludes all
+       normalized multilinear/square-free barriers of any degree).
+   11. Wave 6B-1 Theorem: singleton-chord curvature test beats 8*gap
+       (curv * diam > 8 * gap whenever dist < t^2 * diam and curv * dist ≥ 2*alpha*gap).
 -/
 
 namespace Quitting4P
@@ -1064,6 +1068,274 @@ theorem wave5_subgame_lifting_outsider_bound
   rw [hrearr] at hstep2
   exact OrderedField.le_trans hstep2 (mul_le_mul_of_nonneg_left hGi hDj)
 
+/- =========================================================================
+   THEOREM 11 (Wave 6A.1): Affine Interior-Minimum Flatness
+   If an affine slice g(u) = c0 + c1*u attains its minimum on [0, 1] at
+   an interior point u in (0, 1), then c1 = 0 (contradicting strict upper-face
+   slope and ruling out ALL normalized multilinear barriers of any degree).
+   ========================================================================= -/
+theorem wave6_affine_interior_min_flat (c0 c1 u : K)
+    (hu0 : 𝟎 < u) (hu1 : u < 𝟏)
+    (hmin0 : c0 + c1 * u ≤ c0)
+    (hmin1 : c0 + c1 * u ≤ c0 + c1) :
+    c1 ≤ 𝟎 ∧ 𝟎 ≤ c1 := by
+  -- From hmin0: c1 * u ≤ 0, with u > 0 => c1 ≤ 0
+  have hle0 : c1 ≤ 𝟎 := by
+    have hcu : c1 * u ≤ 𝟎 := by
+      have := OrderedField.add_le_add_left hmin0 (-c0)
+      rw [← OrderedField.add_assoc, neg_add, zero_add] at this
+      exact this
+    cases OrderedField.le_total c1 𝟎 with
+    | inl h => exact h
+    | inr hge =>
+      by_cases hc0 : c1 ≤ 𝟎
+      · exact hc0
+      · exfalso
+        have hpos : 𝟎 < c1 := (OrderedField.lt_iff_le_not_le 𝟎 c1).mpr ⟨hge, hc0⟩
+        exact not_le_of_lt (OrderedField.mul_pos hpos hu0) hcu
+  -- From hmin1: c1 * u ≤ c1 => 0 ≤ c1 * (1 - u), with 1 - u > 0 => 0 ≤ c1
+  have hge0 : 𝟎 ≤ c1 := by
+    have h1mu : 𝟎 < 𝟏 - u := by
+      rw [OrderedField.lt_iff_le_not_le]
+      constructor
+      · have := add_le_add_right (le_of_lt hu1) (-u)
+        rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+      · intro hle
+        have := add_le_add_right hle u
+        rw [sub_add_cancel, zero_add] at this
+        exact not_le_of_lt hu1 this
+    have hcu1 : 𝟎 ≤ c1 * (𝟏 - u) := by
+      have h1 := OrderedField.add_le_add_left hmin1 (-c0)
+      rw [← OrderedField.add_assoc, ← OrderedField.add_assoc, neg_add, zero_add, zero_add] at h1
+      have h2 := add_le_add_right h1 (-(c1 * u))
+      rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg, ← OrderedField.mul_one c1,
+          OrderedField.mul_assoc c1 𝟏 u, one_mul, ← mul_sub] at h2
+      exact h2
+    cases OrderedField.le_total 𝟎 c1 with
+    | inl h => exact h
+    | inr hle =>
+      by_cases hc0 : 𝟎 ≤ c1
+      · exact hc0
+      · exfalso
+        have hneg : 𝟎 < -c1 := by
+          rw [OrderedField.lt_iff_le_not_le]
+          constructor
+          · have := add_le_add_right hle (-c1)
+            rwa [OrderedField.add_neg, zero_add] at this
+          · intro h0
+            have := add_le_add_right h0 c1
+            rw [neg_add, zero_add] at this
+            exact hc0 this
+        have hprod : 𝟎 < (-c1) * (𝟏 - u) := OrderedField.mul_pos hneg h1mu
+        rw [neg_mul] at hprod
+        have hle_neg : -(c1 * (𝟏 - u)) ≤ 𝟎 := by
+          have := add_le_add_right hcu1 (-(c1 * (𝟏 - u)))
+          rwa [OrderedField.add_neg, zero_add] at this
+        exact not_le_of_lt hprod hle_neg
+  exact ⟨hle0, hge0⟩
+
+/- =========================================================================
+   THEOREM 12 (Wave 6B-1): Singleton-Chord Curvature Test Beats 8*gap
+   If 0 < t < 1, alpha * (1 - t) = t, 0 < dist < t^2 * diam, 0 < gap,
+   0 < diam, and curv * dist ≥ 2 * alpha * gap, then 8 * gap < curv * diam!
+   ========================================================================= -/
+theorem wave6_singleton_chord_curvature_beats_8gap
+    (t diam dist alpha gap curv : K)
+    (ht0 : 𝟎 < t) (ht1 : t < 𝟏)
+    (halpha : alpha * (𝟏 - t) = t)
+    (hdist0 : 𝟎 < dist) (hdiam0 : 𝟎 < diam)
+    (hdist : dist < (t * t) * diam)
+    (hgap : 𝟎 < gap)
+    (hcurv : (𝟏 + 𝟏) * alpha * gap ≤ curv * dist) :
+    let two := 𝟏 + 𝟏
+    let eight := two * (two * two)
+    eight * gap < curv * diam := by
+  let two := 𝟏 + 𝟏
+  let four := two * two
+  let eight := two * four
+  have h1mt : 𝟎 < 𝟏 - t := by
+    rw [OrderedField.lt_iff_le_not_le]
+    constructor
+    · have := add_le_add_right (le_of_lt ht1) (-t)
+      rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+    · intro hle
+      have := add_le_add_right hle t
+      rw [sub_add_cancel, zero_add] at this
+      exact not_le_of_lt ht1 this
+  have htwo : 𝟎 < two := add_pos OrderedField.zero_lt_one OrderedField.zero_lt_one
+  have hfour : 𝟎 < four := OrderedField.mul_pos htwo htwo
+  -- First prove curv > 0 (since 2*alpha*gap > 0 and dist > 0)
+  have halpha_pos : 𝟎 < alpha := by
+    cases OrderedField.le_total alpha 𝟎 with
+    | inl hle =>
+      have hmul := mul_le_mul_of_nonneg_right hle (le_of_lt h1mt)
+      rw [halpha, zero_mul] at hmul
+      exact False.elim (not_le_of_lt ht0 hmul)
+    | inr hge =>
+      rw [OrderedField.lt_iff_le_not_le]
+      refine ⟨hge, fun hle => ?_⟩
+      have hmul := mul_le_mul_of_nonneg_right hle (le_of_lt h1mt)
+      rw [halpha, zero_mul] at hmul
+      exact not_le_of_lt ht0 hmul
+  have h2ag : 𝟎 < two * alpha * gap :=
+    OrderedField.mul_pos (OrderedField.mul_pos htwo halpha_pos) hgap
+  have hcurv_pos : 𝟎 < curv := by
+    have hcd : 𝟎 < curv * dist := lt_of_lt_of_le h2ag hcurv
+    cases OrderedField.le_total curv 𝟎 with
+    | inl hle =>
+      have hmul := mul_le_mul_of_nonneg_right hle (le_of_lt hdist0)
+      rw [zero_mul] at hmul
+      exact False.elim (not_le_of_lt hcd hmul)
+    | inr hge =>
+      rw [OrderedField.lt_iff_le_not_le]
+      refine ⟨hge, fun hle => ?_⟩
+      have hmul := mul_le_mul_of_nonneg_right hle (le_of_lt hdist0)
+      rw [zero_mul] at hmul
+      exact not_le_of_lt hcd hmul
+  -- Step 1: 2*t*gap ≤ curv * dist * (1 - t) < curv * (t*t*diam) * (1 - t)
+  have hstep1 : two * t * gap ≤ curv * dist * (𝟏 - t) := by
+    have h := mul_le_mul_of_nonneg_right hcurv (le_of_lt h1mt)
+    have hlhs : (two * alpha * gap) * (𝟏 - t) = two * t * gap := by
+      rw [OrderedField.mul_assoc two alpha gap, OrderedField.mul_comm alpha gap,
+          ← OrderedField.mul_assoc two gap alpha, OrderedField.mul_assoc (two * gap) alpha (𝟏 - t),
+          halpha, OrderedField.mul_assoc two gap t, OrderedField.mul_comm gap t,
+          ← OrderedField.mul_assoc two t gap]
+    rw [hlhs] at h
+    exact h
+  have hstep2 : curv * dist * (𝟏 - t) < curv * ((t * t) * diam) * (𝟏 - t) := by
+    have hdiff : 𝟎 < (t * t) * diam - dist := by
+      rw [OrderedField.lt_iff_le_not_le]
+      constructor
+      · have := add_le_add_right (le_of_lt hdist) (-dist)
+        rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+      · intro hle
+        have := add_le_add_right hle dist
+        rw [sub_add_cancel, zero_add] at this
+        exact not_le_of_lt hdist this
+    have hpos := OrderedField.mul_pos (OrderedField.mul_pos hcurv_pos hdiff) h1mt
+    rw [mul_sub curv ((t * t) * diam) dist, sub_mul] at hpos
+    rw [OrderedField.lt_iff_le_not_le]
+    constructor
+    · have := add_le_add_right (le_of_lt hpos) (curv * dist * (𝟏 - t))
+      rwa [sub_add_cancel, zero_add] at this
+    · intro hle
+      have := add_le_add_right hle (-(curv * dist * (𝟏 - t)))
+      rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+      exact not_le_of_lt hpos this
+  have hstrict : two * t * gap < curv * ((t * t) * diam) * (𝟏 - t) :=
+    lt_of_le_of_lt hstep1 hstep2
+  -- Step 2: 4 * t * (1 - t) ≤ 1  (since (1 - 2*t)^2 ≥ 0)
+  have h4t : four * t * (𝟏 - t) ≤ 𝟏 := by
+    have hsq : 𝟎 ≤ (𝟏 - two * t) * (𝟏 - two * t) := by
+      cases OrderedField.le_total 𝟎 (𝟏 - two * t) with
+      | inl h => exact OrderedField.mul_nonneg h h
+      | inr h =>
+        have hneg : 𝟎 ≤ -(𝟏 - two * t) := by
+          have := add_le_add_right h (-(𝟏 - two * t))
+          rwa [OrderedField.add_neg, zero_add] at this
+        have heq : (-(𝟏 - two * t)) * (-(𝟏 - two * t)) = (𝟏 - two * t) * (𝟏 - two * t) := by
+          rw [neg_mul, mul_neg, neg_neg]
+        rw [← heq]
+        exact OrderedField.mul_nonneg hneg hneg
+    have hid : (𝟏 - two * t) * (𝟏 - two * t) = 𝟏 - four * t * (𝟏 - t) := by
+      have h22 : two + two = four := by
+        change (𝟏 + 𝟏) + (𝟏 + 𝟏) = (𝟏 + 𝟏) * (𝟏 + 𝟏)
+        rw [OrderedField.left_distrib, OrderedField.mul_one]
+      have h4t_eq : two * t + two * t = four * t := by
+        rw [← right_distrib, h22]
+      have hlhs_exp : (𝟏 - two * t) * (𝟏 - two * t)
+                    = (𝟏 - two * t) - (two * t - four * (t * t)) := by
+        rw [sub_mul, mul_sub, mul_sub, OrderedField.mul_one, OrderedField.mul_one, one_mul,
+            OrderedField.mul_assoc two t (two * t), OrderedField.mul_comm t (two * t),
+            OrderedField.mul_assoc two t t, ← OrderedField.mul_assoc two two (t * t)]
+      have hrhs_exp : 𝟏 - four * t * (𝟏 - t) = 𝟏 - (four * t - four * (t * t)) := by
+        rw [mul_sub (four * t) 𝟏 t, OrderedField.mul_one, OrderedField.mul_assoc four t t]
+      rw [hlhs_exp, hrhs_exp]
+      apply add_left_cancel (c := four * t - four * (t * t))
+      rw [OrderedField.add_comm (four * t - four * (t * t)) (𝟏 - (four * t - four * (t * t))),
+          sub_add_cancel]
+      rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg,
+          OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+      have hneg1 : -(two * t + -(four * (t * t))) = -(two * t) + four * (t * t) := by
+        apply add_left_cancel (c := two * t + -(four * (t * t)))
+        rw [OrderedField.add_neg, OrderedField.add_assoc,
+            ← OrderedField.add_assoc (-(four * (t * t))) (-(two * t)) (four * (t * t)),
+            OrderedField.add_comm (-(four * (t * t))) (-(two * t)),
+            OrderedField.add_assoc (-(two * t)) (-(four * (t * t))) (four * (t * t)),
+            neg_add, OrderedField.add_zero, OrderedField.add_neg]
+      rw [hneg1, ← h4t_eq]
+      let X := two * t
+      let Y := four * (t * t)
+      change (X + X + -Y) + ((𝟏 + -X) + (-X + Y)) = 𝟏
+      rw [OrderedField.add_assoc (X + X) (-Y) ((𝟏 + -X) + (-X + Y)),
+          OrderedField.add_comm (𝟏 + -X) (-X + Y),
+          ← OrderedField.add_assoc (-Y) (-X + Y) (𝟏 + -X),
+          OrderedField.add_comm (-X) Y, ← OrderedField.add_assoc (-Y) Y (-X),
+          neg_add, zero_add, OrderedField.add_comm (-X) (𝟏 + -X),
+          OrderedField.add_assoc 𝟏 (-X) (-X),
+          OrderedField.add_comm (X + X) (𝟏 + (-X + -X)),
+          OrderedField.add_assoc 𝟏 (-X + -X) (X + X),
+          OrderedField.add_assoc (-X) (-X) (X + X),
+          ← OrderedField.add_assoc (-X) X X, neg_add, zero_add, neg_add, OrderedField.add_zero]
+    rw [hid] at hsq
+    have := add_le_add_right hsq (four * t * (𝟏 - t))
+    rwa [sub_add_cancel, zero_add] at this
+  -- Step 3: Multiply hstrict by 4 and cancel t > 0:
+  --   8*t*gap = 4*(2*t*gap) < 4*curv*(t*t*diam)*(1-t) = t * (curv * diam) * (4*t*(1-t)) ≤ t * (curv * diam)
+  have hmul4 : eight * gap * t < (curv * diam) * t := by
+    have h4s : four * (two * t * gap) < four * (curv * ((t * t) * diam) * (𝟏 - t)) := by
+      have hdiff : 𝟎 < curv * ((t * t) * diam) * (𝟏 - t) - two * t * gap := by
+        rw [OrderedField.lt_iff_le_not_le]
+        constructor
+        · have := add_le_add_right (le_of_lt hstrict) (-(two * t * gap))
+          rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+        · intro hle
+          have := add_le_add_right hle (two * t * gap)
+          rw [sub_add_cancel, zero_add] at this
+          exact not_le_of_lt hstrict this
+      have hpos := OrderedField.mul_pos hfour hdiff
+      rw [mul_sub] at hpos
+      rw [OrderedField.lt_iff_le_not_le]
+      constructor
+      · have := add_le_add_right (le_of_lt hpos) (four * (two * t * gap))
+        rwa [sub_add_cancel, zero_add] at this
+      · intro hle
+        have := add_le_add_right hle (-(four * (two * t * gap)))
+        rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+        exact not_le_of_lt hpos this
+    have hlhs : four * (two * t * gap) = eight * gap * t := by
+      change four * (two * t * gap) = (two * four) * gap * t
+      rw [OrderedField.mul_comm two four, ← OrderedField.mul_assoc four (two * t) gap,
+          ← OrderedField.mul_assoc four two t, OrderedField.mul_assoc (four * two) t gap,
+          OrderedField.mul_comm t gap, ← OrderedField.mul_assoc (four * two) gap t]
+    have hrhs : four * (curv * ((t * t) * diam) * (𝟏 - t))
+              = (four * t * (𝟏 - t)) * ((curv * diam) * t) := by
+      have h1 : curv * ((t * t) * diam) = ((curv * diam) * t) * t := by
+        rw [OrderedField.mul_comm (t * t) diam, ← OrderedField.mul_assoc curv diam (t * t),
+            ← OrderedField.mul_assoc (curv * diam) t t]
+      rw [h1, OrderedField.mul_assoc ((curv * diam) * t) t (𝟏 - t),
+          ← OrderedField.mul_assoc four ((curv * diam) * t) (t * (𝟏 - t)),
+          OrderedField.mul_comm four ((curv * diam) * t),
+          OrderedField.mul_assoc ((curv * diam) * t) four (t * (𝟏 - t)),
+          ← OrderedField.mul_assoc four t (𝟏 - t),
+          OrderedField.mul_comm ((curv * diam) * t) (four * t * (𝟏 - t))]
+    rw [hlhs, hrhs] at h4s
+    have hcdt_pos : 𝟎 ≤ (curv * diam) * t :=
+      le_of_lt (OrderedField.mul_pos (OrderedField.mul_pos hcurv_pos hdiam0) ht0)
+    have hub := mul_le_mul_of_nonneg_right h4t hcdt_pos
+    rw [one_mul] at hub
+    exact lt_of_lt_of_le h4s hub
+  -- Cancel t > 0 from 8*gap*t < (curv*diam)*t
+  cases OrderedField.le_total (curv * diam) (eight * gap) with
+  | inl hle =>
+    have h := mul_le_mul_of_nonneg_right hle (le_of_lt ht0)
+    exact False.elim (not_le_of_lt hmul4 h)
+  | inr hge =>
+    rw [OrderedField.lt_iff_le_not_le]
+    refine ⟨hge, fun hle => ?_⟩
+    have h := mul_le_mul_of_nonneg_right hle (le_of_lt ht0)
+    exact not_le_of_lt hmul4 h
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1080,5 +1352,7 @@ end OrderedFieldLemmas
 #print axioms wave5_cubic_jensen_hessian_identity
 #print axioms wave5_cubic_radial_one_third_positivity
 #print axioms wave5_subgame_lifting_outsider_bound
+#print axioms wave6_affine_interior_min_flat
+#print axioms wave6_singleton_chord_curvature_beats_8gap
 
 end Quitting4P

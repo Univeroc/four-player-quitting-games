@@ -297,6 +297,72 @@ $1/3$-neighborhood: the cubic $f(s,t)=t^2(1-4s)+4s^2\ge0$ on
 $[-1,1]^2$ has an interior minimum at $(0,0)$ (Z3 UNSAT), yet
 $\partial_{tt}f(1/3,0)=-2/3<0$.
 
+\begin{theorem}[Singleton-hull chord curvature and cubic family
+exclusions]\label{thm:singleton-chord}
+Let $H=F+\gamma$ with $m=\min_K H\ge2\gamma>0$, $B_s=[s,\ones]$,
+$S=\operatorname{conv}\{r(\{j\})\}$, $C=S\cap B_s$, and
+$C_0=\{v\in C:\exists i,\ v_i=s_i\}$. Assume $M$ is a $Q$-matrix and
+the active singleton inequalities $\nabla H(v)\cdot(v-r(\{j\}))\ge H(v)$
+($v_j=s_j$) hold on $B_s$.
+\begin{enumerate}
+\item For any $y\in\arg\min_{C_0}H$, there exists a nonzero
+complementary vector $z\ge0$ solving $Mz\ge s-y$, $z^\top(Mz-s+y)=0$.
+Setting $\alpha=\ones^\top z$, $r=\sum_j(z_j/\alpha)r(\{j\})$,
+$t=\alpha/(1+\alpha)$, $w=(1-t)y+tr\in C_0$, and $h=y-w\ne0$,
+\[
+ -2\int_0^1(1-u)\,h^\top D^2F(w+uh)h\,du\ge2\alpha H(w),
+\]
+which for any cubic equals $-h^\top D^2F((2w+y)/3)h$. With
+$D_S=\max_{i,j}\|r(\{i\})-r(\{j\})\|_2$, negative unit curvature on
+$[w,y]\subseteq C$ strictly exceeds $8\min_{C_0}H/D_S^2\ge8m/n$
+(without using public-signal existence).
+\item Under upper normalization ($\partial_iP<\theta_i$ on $v_i=1$) and
+the $Q$-matrix hypothesis, no $C^1$ barrier of arbitrary degree can be
+additively separable or decompose into two disjoint interacting pairs,
+no multiaffine (square-free) polynomial of any degree can have an
+interior minimum, and no $C^3$ submodular barrier with
+$D^3F[u,u,u]\le0$ for all $u\ge0$ can have an interior minimum.
+\item On the one-parameter Core4 family $M_t$ for
+$497/1000\le t\le512/1000$, an explicit positive linear combination of
+fourteen evaluations (certified via $19$ symbolic polynomial identities
+and $140$ positive Bernstein controls in
+\textup{\texttt{verify\_\allowbreak wave6b1\_\allowbreak cubic\_\allowbreak
+exclusion.py}}) excludes every quadratic-plus-diagonal-cubic polynomial
+$F_2+\sum_i A_iv_i^3$. Conversely, at $t=1/2$ an explicit rational mixed
+cubic $G(x)/10^6$ satisfies all four singleton PDEs, both derivative
+normalizations, floor, seed, and every finite singleton Bellman cut
+(including clipping transitions; certified by exact Bernstein
+subdivision), yet fails at the simultaneous exit $q=(0,0,1,1)$ and has
+every global minimum on lower faces.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), the active inequality rules out nonzero solutions of $Mz\ge0$
+with $z^\top Mz=0$, so $C_0$ is nonempty and compact, and no probability
+vector $p$ supported in $A(y)=\{i:y_i=s_i\}$ can satisfy $(Mp)_{A(y)}\ge0$.
+Solving the $Q$-matrix LCP at $s-y+\varepsilon\ones$ and letting
+$\varepsilon\downarrow0$ yields a nonzero complementary $z$. Then
+$w\in C_0$, $h=\sum_j z_j(w-r(\{j\}))$, and averaging the active
+inequalities gives $\nabla H(w)\cdot h\ge\alpha H(w)>0$. Taylor's
+integral formula with $H(y)\le H(w)$ gives the displayed curvature
+bound, and $t(1-t)\le1/4$ with $\|r-y\|_2<D_S$ yields $>8\min_{C_0}H/D_S^2$.
+
+For (2), if $F$ has a separable coordinate $f_j(v_j)+G(v_{-j})$ and an
+interior minimum $v^*>s$, resetting $v_j=s_j$ kills all spectator
+derivatives in the active inequality; for a fully separable function
+minimizing each $f_i$ on $[s_i,1]$ gives $z_i=f_i'(u_i)\ge0$ with
+$(M^\top z)_j<0$ for all $j$, contradicting $(Q)$ at $\ones$; the same
+argument rules out two disjoint pairs. A multiaffine function attains
+its minimum on box vertices, contradicting interior stationarity. For a
+submodular $C^3$ function, minimizing $F$ on the lower faces of $B_s$
+gives a contact $b$ which by submodularity may be replaced by
+$b\wedge v^*$, so $D=v^*-b\ge0$ and $q=\nabla F(b)\cdot D>0$; cubic
+interpolation along $D$ gives $D^3F[D,D,D]=12(F(b)-F(v^*))+6q>0$.
+Part~(3) is certified directly by the exact Bernstein and symbolic
+polynomial identities of \texttt{verify\_\allowbreak wave6b1\_\allowbreak
+cubic\_\allowbreak exclusion.py}.
+\end{proof}
+
 \subsection{Independent words and public information}
 \begin{theorem}[4A.4]\label{thm:indep-word}
 Let $\pi_W$ be the first-exit law of an independent word, including

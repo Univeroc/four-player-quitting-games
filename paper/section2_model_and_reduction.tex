@@ -539,7 +539,7 @@ All branches terminate by these tests in the indicated counts over
 These examples exclude the three stated mechanisms. They leave open
 the possibility of words of increasing length with regret tending to zero.
 
-\begin{remark}[Extension to $20/21$ residual classes and code $694$]
+\begin{remark}[Complete $21/21$ residual obstruction sharpness]
 The identical collision construction with $L_{ij}=1$ for $i=f(j)$ and
 $-1$ otherwise extends directly to eight of the nine strongly connected
 residual classes of Theorem~\ref{thm:sp1-218}: codes $597,625,627,753$
@@ -550,21 +550,26 @@ obstruction tests (with $739$ checked via the single-return map on edge
 $30$), have no extinction equilibrium, fail all $32$ lone-actor
 stationary systems (Tier~3, Z3), and clear all $88$ multi-actor support
 cubes in $3397$, $87$, $161$, $279$, $449$, $851$, $375$, and $77$
-exact Bernstein boxes ($5676$ total; Tier~2,
-\texttt{verify\_\allowbreak wave5\_\allowbreak sc8\_\allowbreak
-and\_\allowbreak 694\_\allowbreak dichotomy.py}). Thus $20/21$ residual
-classes admit games defeating all three classical shortcuts.
+exact Bernstein boxes ($5676$ total).
 
-The unique exception among the $21$ codes is $694$, whose positive edge
-set is
-\[
- \{(0,2),\,(0,3),\,(1,2),\,(1,3),\,(2,1),\,(3,0)\}.
-\]
-Here columns $2$ and $3$ each have a single negative entry, forming the
-mutual pair $\{2,3\}$. Consequently, under non-joining positive
-spectators ($r_i(\{i,j\})\le r_i(\{j\})$ whenever $M_{ij}>0$),
-excluding lone-actor stationary equilibria at $x=1$ for $j\in\{2,3\}$
-algebraically forces $r_3(\{2,3\})>r_3(\{2\})$ and
-$r_2(\{2,3\})>r_2(\{3\})$ (Tier~1 and Z3), turning $\{2,3\}$ into a
-mutual-join pair.
+The final residual code $694$ has positive edge set
+$\{(0,2),(0,3),(1,2),(1,3),(2,1),(3,0)\}$, where columns $2$ and $3$
+each carry a single negative entry forming the mutual pair $\{2,3\}$.
+Under non-joining positive spectators, excluding lone-actor equilibria
+at $x=1$ for $j\in\{2,3\}$ forces $L_{32}>0$ and $L_{23}>0$; however,
+allowing positive spectators to join ($p=(1,2,0,1)$ with integer
+singleton matrix $M$ having rows $(0,-5,5,5)$, $(-13,0,13,3)$,
+$(-260,195,0,-40)$, $(65,-35,-13,0)$ and full integer table certified
+in \texttt{verify\_\allowbreak wave6b2\_\allowbreak upperset\_\allowbreak
+and\_\allowbreak 694.py}) completes the remaining witness: $\deg(-M)=+1$,
+no expanding periodic single-actor drift (only switches $0\to2$ and
+$1\to3$ exist), no extinction over all free real continuations $w\in\R^4$
+and no lone-actor stationary equilibria (eight Z3 \texttt{QF\_NRA} UNSAT
+checks), and all eleven multi-actor support cubes cleared in $3883$ exact
+integer Bernstein boxes. Thus \textbf{all $21/21$ residual classes} of
+Theorem~\ref{thm:sp1-218} admit exact rational tables defeating
+extinction, stationary equilibria, and expanding periodic single-actor
+drift ($26\,745$ Bernstein boxes and $168$ Z3 UNSAT checks across all
+$21$ classes; $27\,422$ boxes and $178$ Z3 UNSAT checks including the
+separation table of Section~3).
 \end{remark}
