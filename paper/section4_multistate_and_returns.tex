@@ -361,6 +361,48 @@ rectangular floor below $(-0.09,-0.24,-0.108,0)$, above which the
 admissible triple $(1/4,1/100,1/10,0)$ preserves bonus $>79/10000$.
 \end{proof}
 
+\begin{theorem}[Multistate polyhedral half-space invariance on retry
+cycles]\label{thm:multistate-polyhedral}
+Consider a $d$-phase cyclic quitting game as in
+Theorem~\ref{thm:multistate-upper-set} with shifted solo benchmarks
+$s_i=0$ and multiplicative absorption probabilities
+$p_J^k=\prod_{j\in J}a_j^k$ ($a_j^k\in(0,1]$). Let
+$F=K\cap\bigcap_{r=1}^R\{v\in\R^n:\sum_{i\in N}w_i^{(r)}v_i\ge-\theta^{(r)}\}$
+be a common closed upper set across all phases with
+$w^{(r)}\in\R_{\ge0}^n$ and $\theta^{(r)}\ge0$. Suppose that for every
+phase $k\in\mathbb{Z}/d\mathbb{Z}$ and every face $r\in\{1,\ldots,R\}$,
+\[
+ c_A^k(w^{(r)}):=\sum_{i\in N}w_i^{(r)}r_i^k(A\cup\{i\})\ge-\theta^{(r)}
+ \qquad(\forall A\subseteq N),
+\]
+and either (i)~$p_J^k\equiv p^k\in(0,1]$ is constant across nonempty
+$J\subseteq N$, or (ii)~$a_i^k=1$ for every $i\in\supp(w^{(r)})$ while
+$a_j^k\in(0,1]$ is arbitrary for $j\notin\supp(w^{(r)})$. Then
+$B^k(q,y)\in F$ for every $k$, $q\in[0,1]^n$, and $y\in F$. Moreover,
+for any common closed upper set $F\subseteq K$ and arbitrary
+$p_J^k\in[p_*,1]$, every empty-visit update
+$B_i^k(0,y)=\max(s_i,y_i)\ge y_i$ automatically preserves $F$.
+\end{theorem}
+\begin{proof}
+Set $\alpha_i^k(q):=a_i^k\prod_{j\ne i}(1-q_j+a_j^kq_j)\in(0,1]$ and
+$\tilde q_j^k:=a_j^kq_j/(1-q_j+a_j^kq_j)\in[0,1]$. Expanding
+$\prod_{j\ne i}[(1-q_j)+a_j^kq_j]$ gives the exact convex decomposition
+$Q_i^k(q,y_i)=\alpha_i^k(q)R_i^{k,\mathrm{abs}}(\tilde q^k)
++(1-\alpha_i^k(q))y_i$, where
+$\sum_i w_i^{(r)}R_i^{k,\mathrm{abs}}(\tilde q^k)
+=\sum_{A\subseteq N}P_{\tilde q^k}(A)c_A^k(w^{(r)})$ (verified
+symbolically in \texttt{verify\_\allowbreak wave9a\_\allowbreak
+graph694\_\allowbreak and\_\allowbreak multistate\_\allowbreak
+polyhedral.py}). Under (i), $\alpha_i^k\equiv p^k$; under (ii),
+$1-q_j+a_j^kq_j=1$ for every $j\in\supp(w^{(r)})$, so $\alpha_i^k(q)
+=\prod_{j\notin\supp(w^{(r)})}(1-q_j+a_j^kq_j)=:\alpha$ is independent
+of $i\in\supp(w^{(r)})$. In both cases, weighted summation yields
+$\sum_i w_i^{(r)}B_i^k(q,y)\ge\sum_i w_i^{(r)}Q_i^k(q,y_i)
+\ge-\alpha\theta^{(r)}-(1-\alpha)\theta^{(r)}=-\theta^{(r)}$
+(machine-verified in Lean~4.14.0). For empty visits,
+$B_i^k(0,y)=\max(s_i,y_i)\ge y_i$ preserves every upper set $F$.
+\end{proof}
+
 \subsection{Changing the support of a return}
 
 For a switching player write $D_i$ for continuation minus quitting,

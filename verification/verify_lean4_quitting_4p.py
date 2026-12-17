@@ -57,6 +57,8 @@ def main():
         "wave7a_leaf_diff_convex_combination_lower",
         "wave7b_multistate_block_induction",
         "wave8b_polyhedral_halfspace_invariance",
+        "wave9a_multistate_retry_polyhedral_invariance",
+        "wave9b_farkas_fourth_derivative_lower_bound",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

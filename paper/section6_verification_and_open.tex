@@ -9,12 +9,12 @@ The latter checks certify the stated finite inequalities. The
 passage to infinite returns and the game-theoretic interpretation
 remain analytic.
 
-The file \texttt{Quitting4P/CoreTheorems.lean} in
-\texttt{lean4\_quitting\_4p} proves the following eighteen results over
-an abstract ordered field. Names are relative to \texttt{Quitting4P}.
+The file \texttt{Quitting4P/\allowbreak CoreTheorems.lean} inside
+\texttt{lean4\_\allowbreak quitting\_\allowbreak 4p} proves twenty results
+over an abstract ordered field. Names are relative to \texttt{Quitting4P}.
 In the audit column, 0 means no axioms, P means \texttt{propext},
 and C means \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. The eighteen \texttt{\#print axioms} outputs in
+\texttt{Quot.sound}. All twenty \texttt{\#print axioms} outputs in
 Lean 4.14.0 show zero uses of \texttt{sorry} and zero custom axioms.
 
 \begin{center}
@@ -60,6 +60,10 @@ $0\le k\le K,\ P_2,P_3\ge m\Rightarrow 2Km\le K(P_2+P_3)\pm k(P_2-P_3)$. & 0\\
 $e_0\le t+R,\ e_{n+1}\le c_ne_n+t(1-c_n),\ c_n\le1-\lambda\Rightarrow e_H\le t+R(1-\lambda)^H$. & 0\\
 \verb|wave8b_polyhedral_halfspace_invariance| &
 $p\ge0,\ \sum p=1,\ c\ge-\theta,\ w\ge0,\ B\ge Q\Rightarrow\sum w_i(B_i-s_i)\ge-\theta$. & 0\\
+\verb|wave9a_multistate_retry_polyhedral_invariance| &
+$\alpha\in[0,1],\ \sum pc\ge-\theta,\ \sum wy\ge-\theta\Rightarrow\sum w_iB_i\ge-\theta$. & 0\\
+\verb|wave9b_farkas_fourth_derivative_lower_bound| &
+$w\ge0,\ \sum wT=0,\ A\ge m,\ A-T\le JE\Rightarrow\sum wm\le J\sum wE$. & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -82,7 +86,7 @@ temporary directory and Python interpreter paths. Adjust those paths
 and the Lean wrapper's Lake and Elan paths on relocation. Check 27
 cleans and rebuilds the Lean package. The runner counts missing
 scripts against the total and accepts a check only on exit code zero.
-The complete run returned 35 passes.
+The complete run returned 37 passes.
 
 In the tables, R denotes Python \texttt{Fraction}, S denotes SymPy,
 B denotes exact Bernstein subdivision, and Z denotes Z3
@@ -125,7 +129,7 @@ No. & Subject & Tier & Method & Script\\\midrule
 24 & HF5 \#7 and unbounded $a$ & 2,3 & RSDZ & \verb|verify_sp3_sp4_switching.py|\\
 25 & SP3.3 and twelve digraphs & 2,3 & SBZ & \verb|verify_sp33_down_player_and_nonsc.py|\\
 26 & Cycle and two-phase example & 2,3 & SZ & \verb|verify_sp7_multistate_cycle_sp33.py|\\
-27 & Eighteen declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
+27 & Twenty declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
 28 & Graph 595, dual and words & 2,3 & RSBZ & \verb|verify_wave4a_dynamic_floor_and_dual.py|\\
 29 & SC 8/9 obstructions \& 694 & 2,3 & RBZ & \verb|verify_wave5_sc8_and_694_dichotomy.py|\\
 30 & 4D cubic dual, kink \& lift & 2,3 & RSZ & \verb|verify_wave5_cubic_kink_and_lift.py|\\
@@ -134,6 +138,8 @@ No. & Subject & Tier & Method & Script\\\midrule
 33 & All-35 cubic \& collision dual & 2 & RSB & \verb|verify_wave7a_interior_cubic.py|\\
 34 & Retry upper-set \& 60D 595 & 2,3 & RSZ & \verb|verify_wave7b_multistate_upperset.py|\\
 35 & Polyhedral 60D Core4 ball & 2,3 & RSBZ & \verb|verify_wave8b_polyhedral_and_core4.py|\\
+36 & Retry lift \& 60D 694 ball & 2,3 & RSBZ & \verb|verify_wave9a_graph694_and_multistate_polyhedral.py|\\
+37 & Bare deg-4 670 \& 755 jump & 2,3 & RSBZ & \verb|verify_wave9b_sc670_sc755_deg4.py|\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -167,8 +173,12 @@ identities of Theorem~\ref{thm:cubic-jensen}, the affine-flatness
 and chord-curvature bounds of Theorem~\ref{thm:singleton-chord}, the
 leaf-difference convex combination of Theorem~\ref{thm:core4-degree4},
 the multistate block induction of
-Theorem~\ref{thm:multistate-upper-set}, and the all-$n$ polyhedral
-half-space invariance bound of Theorem~\ref{thm:polyhedral-halfspace}.
+Theorem~\ref{thm:multistate-upper-set}, the all-$n$ polyhedral
+half-space invariance bound of Theorem~\ref{thm:polyhedral-halfspace},
+the multistate retry convex-combination bound of
+Theorem~\ref{thm:multistate-polyhedral}, and the quantitative
+Farkas--Taylor fourth-derivative engine of
+Theorems~\ref{thm:sc670-bare-deg4} and~\ref{thm:sc755-jump-deg4}.
 Checks 29 and 32 certify all $21/21$ residual obstructions (including code
 $694$) and the Graph~$595$ separation for Theorem~\ref{thm:upper-set};
 Check 30 checks the 4D 35-monomial cubic identities, strict-kink example,
@@ -183,7 +193,14 @@ $60$-parameter open Graph~$595$ family of
 Theorem~\ref{thm:open-595-family}; Check 35 certifies the
 full-dimensional $60$-parameter zero-extinction, zero-stationary,
 zero-continuous-drift open Core4 (graph~$625$) ball and four-way
-separation of Theorem~\ref{thm:core4-open-ball}. Check 26 reconstructs 22 support
+separation of Theorem~\ref{thm:core4-open-ball}; Check 36 certifies the
+symbolic multiplicative-retry identity of
+Theorem~\ref{thm:multistate-polyhedral} and the $60$-parameter open
+Graph~$694$ ball of Theorem~\ref{thm:graph694-open-ball}; Check 37
+certifies the $36$-row bare degree-$\ge4$ Farkas dual and $12$-parameter
+open ball on class~$670$ (Theorem~\ref{thm:sc670-bare-deg4}) together
+with the single-jump Farkas dual and explicit completion on class~$755$
+(Theorem~\ref{thm:sc755-jump-deg4}). Check 26 reconstructs 22 support
 systems for the example following Theorem~\ref{thm:sp71-cycle}.
 The transfers are analytic. Checks 21 and 24 supply the polynomial
 tests in Theorem~\ref{thm:core4-unbounded}. For the dual results,
@@ -215,9 +232,12 @@ perpetual continuation with $\theta^\top E_0\to0$ and
 \end{enumerate}
 \end{problem}
 Polynomial completeness and Corollary~\ref{cor:no-quad-barrier}
-give the first equivalence (and Theorem~\ref{thm:core4-degree4} already
-pushes the required total degree to at least four on central Core4
-regardless of collision completion). Equation~\eqref{eq:frozen-regret} gives
+give the first equivalence (and Theorems~\ref{thm:core4-degree4},
+\ref{thm:sc670-bare-deg4}, and~\ref{thm:sc755-jump-deg4} already push
+the required total degree to at least four across three distinct
+strongly connected residual classes, including bare exclusions on a full
+$12$-parameter open ball around class~$670$ regardless of collision
+completion). Equation~\eqref{eq:frozen-regret} gives
 sufficiency of the second assertion. Conversely if $D=0$, take
 deterministic words approaching the infimum as public profiles.
 All conditional premiums vanish. The quantifier is existential over

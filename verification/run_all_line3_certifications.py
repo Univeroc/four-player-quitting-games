@@ -1,5 +1,5 @@
 """Master Reproducible Verification Runner for Four-Player and General Quitting Games.
-Runs all 35 Tier 1 (Lean 4.14.0), Tier 2 (Exact Rational / SymPy / Bernstein), and
+Runs all 37 Tier 1 (Lean 4.14.0), Tier 2 (Exact Rational / SymPy / Bernstein), and
 Tier 3 (Z3 SMT / Outward-Rounded Interval Arithmetic) certification scripts in sequence.
 """
 import os
@@ -38,7 +38,7 @@ CHECKS = [
     ("24. Wave 2: HF5 #7 71D Interval Return (8/8) & Unbounded-a Bridge",   "verify_sp3_sp4_switching.py"),
     ("25. Wave 3: SP3.3 Multi-Down-Player (U) & 12 Non-SC Exact Audit",     "verify_sp33_down_player_and_nonsc.py"),
     ("26. Wave 4B: SP7.1 Multistate Cycle SP3.3 Lift (22 supports + Z3)",   "verify_sp7_multistate_cycle_sp33.py"),
-    ("27. Lean 4.14.0 Kernel Formalization (18/18 Core Theorems, 0 sorry)", "verify_lean4_quitting_4p.py"),
+    ("27. Lean 4.14.0 Kernel Formalization (20/20 Core Theorems, 0 sorry)", "verify_lean4_quitting_4p.py"),
     ("28. Wave 4A: Dynamic-Floor SP3.3, Quadratic Dual & Word Bound (Z3)",  "verify_wave4a_dynamic_floor_and_dual.py"),
     ("29. Wave 5: SC Residual Obstructions (20/21) & Graph 694 Dichotomy",  "verify_wave5_sc8_and_694_dichotomy.py"),
     ("30. Wave 5: 4D Cubic Dual, Strict-Kink Sunspot & Subgame Lifting",    "verify_wave5_cubic_kink_and_lift.py"),
@@ -47,6 +47,8 @@ CHECKS = [
     ("33. Wave 7A: All-35 Interior-Min Mixed Cubic Exclusion & Collision Dual","verify_wave7a_interior_cubic.py"),
     ("34. Wave 7B: Multistate Upper-Set Lift & 60D Open Graph 595 Family",  "verify_wave7b_multistate_upperset.py"),
     ("35. Wave 8B: Polyhedral Half-Space Criterion & 60D Open Core4 Ball",  "verify_wave8b_polyhedral_and_core4.py"),
+    ("36. Wave 9A: Multistate Polyhedral Lift & 60D Open Graph 694 Ball",   "verify_wave9a_graph694_and_multistate_polyhedral.py"),
+    ("37. Wave 9B: Bare Degree-4 on SC 670 (12D/60D Ball) & SC 755 Jump",   "verify_wave9b_sc670_sc755_deg4.py"),
 ]
 
 def main():
@@ -58,7 +60,7 @@ def main():
     t_all = time.time()
     passed = 0
     print("=" * 88)
-    print("FOUR-PLAYER & GENERAL QUITTING GAMES — MASTER CERTIFICATION SUITE (35 CHECKS)")
+    print("FOUR-PLAYER & GENERAL QUITTING GAMES — MASTER CERTIFICATION SUITE (37 CHECKS)")
     print("=" * 88)
     for label, script in selected:
         path = DIR / script

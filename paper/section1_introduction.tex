@@ -50,22 +50,27 @@ extends this mechanism to arbitrary closed upper sets including
 polyhedral and disjunctive floors (strictly separated on graph~$595$).
 Theorem~\ref{thm:polyhedral-halfspace} turns this into an explicit
 all-$n$ polyhedral half-space criterion via an exact independent-expectation
-identity, closing a full-dimensional $60$-parameter open existence ball
-on strongly connected Core4 (graph~$625$) that simultaneously has no
-extinction, no stationary equilibrium, no expanding continuous drift,
-and defeats all rectangular chains and all six pairwise disjunctive
-upper sets (Theorem~\ref{thm:core4-open-ball}).
+identity, closing full-dimensional $60$-parameter open existence balls
+on strongly connected Core4 (graph~$625$, defeating all rectangular chains
+and all six pairwise disjunctive upper sets;
+Theorem~\ref{thm:core4-open-ball}) and on the unique mutual-pair lone-actor
+bottleneck graph~$694$ (SC with derangement;
+Theorem~\ref{thm:graph694-open-ball}), thereby covering all three residual
+structural archetypes ($595$, $625$, $694$) with zero-extinction,
+zero-stationary, zero-drift open families.
 A separate lifting result, Theorem~\ref{thm:subgame-lift}, transfers any
 solvable subcoalition (including all coalitions of size at most three)
 to the full $n$-player game under outsider deterrence, while
 Theorem~\ref{thm:fixed-prefix} shows precisely when a bounded number of
 initial rounds before stationary play suffices.
 Section~4 extends the construction to deterministic cycles with retry
-(Theorem~\ref{thm:sp71-cycle}) and lifts closed upper-set chains to
-phase-indexed retry cycles and finite transient-to-cycle Markov kernels
-(Theorem~\ref{thm:multistate-upper-set}), yielding a three-way two-phase
-separation and a full-dimensional $60$-parameter open existence family on
-residual graph~$595$ (Theorem~\ref{thm:open-595-family}), before analyzing
+(Theorem~\ref{thm:sp71-cycle}) and lifts both closed upper-set chains
+(Theorem~\ref{thm:multistate-upper-set}) and multiplicative-retry
+polyhedral half-space criteria (Theorem~\ref{thm:multistate-polyhedral})
+to phase-indexed retry cycles and finite transient-to-cycle Markov kernels,
+yielding a three-way two-phase separation and a full-dimensional
+$60$-parameter open existence family on residual graph~$595$
+(Theorem~\ref{thm:open-595-family}), before analyzing
 local changes of mixing support (Lemma~\ref{thm:sp41-switch}) and a
 four-player family with unbounded bonuses
 (Theorem~\ref{thm:core4-unbounded}).
@@ -92,6 +97,16 @@ polynomial certificate regardless of collision completion, while
 Theorem~\ref{thm:core4-collision-deg4} shows that a single collision jump
 yields degree-$\ge4$ and quantitative fourth-derivative bounds without
 stationarity on a zero-extinction, zero-stationary Core4 completion.
+Extending these obstructions across three distinct strongly connected
+residual digraph classes, Theorem~\ref{thm:sc670-bare-deg4} proves that
+on strongly connected class~$670$ even the \emph{bare} lower-face PDEs,
+upper-face normalization, and positivity floor on $[0,1]^4$---with neither
+an interior minimum nor any collision jump---exclude all cubics and force
+$\sup\|D_x^4H\|_{\mathrm{op}}>19m$ across a full-dimensional
+$12$-parameter normalized singleton open ball, while
+Theorem~\ref{thm:sc755-jump-deg4} establishes a single-collision-jump
+exclusion ($\sup\|D_x^4H\|_{\mathrm{op}}>83m$, without stationarity) on
+strongly connected class~$755$.
 The minimum total variation distance from an independent
 word to a fair lottery between two disjoint pairs is $\sqrt{2}-1$
 (Theorem~\ref{thm:indep-word}). Proposition~\ref{prop:nonstraddling}

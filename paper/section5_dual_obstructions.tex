@@ -455,6 +455,89 @@ lone actors fail against designated spectators, and exact tensor
 Bernstein checks close all $11$ multi-player stationary supports.
 \end{proof}
 
+\begin{theorem}[Bare degree-$\ge4$ exclusion on strongly connected
+class~670 and 12D/60D open ball]\label{thm:sc670-bare-deg4}
+Let $M_{670}$ be the row-normalized singleton matrix of strongly
+connected residual class~$670$ ($\deg(-M_{670})=+1$, no expanding
+continuous single-actor drift), with rows $(0,-1,1,1)$, $(1,0,1,-6/5)$,
+$(-1/8,1,0,-1/72)$, and $(1,-7/6,-12/13,0)$, box $B=[0,1]^4$, and
+$U(M)=\prod_{i=1}^4[\min_j M_{ij},1]$. Consider the \emph{bare}
+normalized system consisting solely of the positivity floor $H\ge m>0$
+on $B$, the four lower-face singleton inequalities
+$\nabla H(x)\cdot(x-M^j)-H(x)\ge0$ ($x\in B$, $x_j=0$), and upper-face
+normalization $\partial_jH(x)\ge0$ ($x\in U(M)$, $x_j=1$)---with
+\emph{neither} an interior/stationary minimum \emph{nor} any collision
+jump. Then:
+\begin{enumerate}
+\item No polynomial $H$ of total degree at most three ($35$ monomials)
+satisfies this bare system at $M=M_{670}$, and every $C^4$ solution
+obeys $\sup_{U(M_{670})}\|D_x^4H\|_{\mathrm{op}}>19m$.
+\item The bare degree-$\ge4$ exclusion extends across the
+full-dimensional $12$-parameter normalized singleton open ball
+$\|M'-M_{670}\|_\infty\le10^{-9}$, for completely arbitrary
+$48$-parameter multi-player collision completions (including the
+certified zero-extinction, zero-stationary, zero-drift game on class~$670$
+from Section~2).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In \texttt{verify\_\allowbreak wave9b\_\allowbreak sc670\_\allowbreak
+sc755\_\allowbreak deg4.py}, an explicit $36$-row exact rational matrix
+($5$ floor rows in $B$, $19$ lower-face active rows, and $12$ upper-face
+rows with negative spectator coordinates strictly inside $U(M_{670})$ at
+$(-9/10,-11/10,-1/10,-11/10)$, leaving margin $\ge1/40$ on every
+negative axis) has invertible lower $35\times35$ block $A_+$ and
+strictly positive rational Farkas weights $w_0=1$,
+$w_+^\top=-a_0^\top A_+^{-1}>0$ satisfying $w^\top A=0$ identically over
+$\Q$, contradicting $H\ge m>0$ for every cubic. Subtracting the third
+Taylor polynomial at $0\in U(M_{670})$ and applying the weighted
+Farkas--Taylor inequality (machine-verified in Lean~4.14.0) with exact
+upward-rounded integer square-root bounds yields
+$\sup\|D_x^4H\|_{\mathrm{op}}/m\ge19.277>19$. For every
+$\|M'-M_{670}\|_\infty\le10^{-9}$, the $1/40$ upper margin keeps all
+$36$ test points fixed, leaving row~$0$ and all upper rows unperturbed;
+exact rational Neumann bounds verify
+$q_{\mathrm{Neumann}}\le5.91\cdot10^{-5}<1/2$ and
+$\|w_+(M')-w_+\|_\infty\le9.99\cdot10^{-6}<\min_{i\ge1}w_i=4.85\cdot10^{-5}$,
+so $w(M')>0$ throughout the entire $12$-parameter open ball. (Local LP
+scouting indicates degree-$4$ bare solutions exist on $M_{670}$, so total
+degree~$\ge4$ is sharp for the bare system.)
+\end{proof}
+
+\begin{theorem}[Single-jump exclusion on
+class~755]\label{thm:sc755-jump-deg4}
+Let $M_{755}$ be the row-normalized singleton matrix of strongly
+connected residual class~$755$ ($\deg(-M_{755})=+1$, zero continuous
+drift), whose rows are $(0,1,1,-1)$, $(-1,0,1,1/5)$, $(1,1/9,0,-3/8)$,
+and $(1,-3/20,-1/2,0)$. Suppose $H\in C^4(U(M_{755}))$ satisfies the
+lower-face singleton inequalities, upper-face normalization, and
+$H\ge m>0$ on $B$ together with three extra floor points on $x_2=-1/8$
+(in particular whenever a Bellman box extends to $l_2\le-1/8$, without
+stationarity). Then no polynomial of total degree at most three
+satisfies these inequalities, and every $C^4$ solution obeys
+\[
+ \sup_{U(M_{755})}\|D_x^4H\|_{\mathrm{op}}>83m.
+\]
+Moreover, modifying two entries of the certified class~$755$ game from
+Section~2 by setting $r_2(\{1,3,4\})=-1$ and $r_2(\{1,2,3,4\})=-2$
+produces an explicit zero-extinction, zero-stationary ($4\times$ native
+Z3 \textup{\texttt{QF\_NRA}} UNSAT and $375$ exact Bernstein boxes),
+zero-drift game whose all-quit jump (independent of continuation) attains
+$B_2/5=-1/5\le-1/8$.
+\end{theorem}
+\begin{proof}
+Direct exact rational computation in \texttt{verify\_\allowbreak
+wave9b\_\allowbreak sc670\_\allowbreak sc755\_\allowbreak deg4.py}
+certifies a $36$-row strictly positive Farkas dual annihilating all $35$
+cubic monomials with exact Taylor ratio $\ge83.177>83$, together with
+the strict-sign extinction check, four native Z3 lone-actor UNSAT proofs,
+and $375$ exact Bernstein boxes on the modified completion. Together with
+Theorems~\ref{thm:core4-degree4} and~\ref{thm:sc670-bare-deg4}, exact
+degree-$\ge4$ / fourth-derivative barrier obstructions now span three
+distinct strongly connected residual digraph classes ($625$, $670$, and
+$755$).
+\end{proof}
+
 \subsection{Independent words and public information}
 \begin{theorem}[4A.4]\label{thm:indep-word}
 Let $\pi_W$ be the first-exit law of an independent word, including

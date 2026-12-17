@@ -370,20 +370,47 @@ def verify_separations(R):
     assert all(H[i].lo > cons_caps[i] for i in range(3))
     assert all(G[i].lo > F(9, 1000) * D[i] for i in range(3))
 
-    # 3. Strict separation from ALL 6 pairwise disjunctive upper sets max(v_i, v_j) >= -theta!
-    #    For EVERY pair {i, j}, an explicit pure exit mask m forces BOTH B_i(q,0) and B_j(q,0)
-    #    strictly below max(H_i(y*), H_j(y*)) across the ENTIRE 60D open ball!
+    # 3. Strict separation from ALL 6 pairwise disjunctive upper sets F_{ij,theta} = K cap {max(v_i, v_j) >= -theta}!
+    #    For any Bellman-invariant closed upper set F containing 0:
+    #    - For any q with p0_i = prod_{k != i}(1 - q_k) < 1, iterating y -> B(q, y) from y = 0 drives
+    #      coordinate i to b*_i(q) = max(Q_i(q), C_i(q, 0) / (1 - p0_i)), so any invariant F_{ij,theta}
+    #      with -theta > max(b*_i(q), b*_j(q)) fails invariance.
+    #    - For pair (0, 1), any F_{01,theta} (theta >= 0) contains y = (-theta, -1, 0, 0) (since -theta >= -theta
+    #      and -1 = g_1 in K_1), and at q = (0, 0, 0, 9/20) both b*_0(q) and B_1(q, -1) are strictly below
+    #      max(H_0(y*), H_1(y*)) across the ENTIRE 60D open ball, contradicting invariance for all theta < -wmax!
+    def bstar_hi(q, i):
+        p0 = prod(1 - q[k] for k in N if k != i)
+        assert p0 < 1
+        qi, ci = Box(F(0)), Box(F(0))
+        for m in range(1, 16):
+            if m & (1 << i):
+                continue
+            p = prod(q[k] if (m & (1 << k)) else (1 - q[k]) for k in N if k != i)
+            qi = qi + R[m | (1 << i)][i] * p
+            ci = ci + R[m][i] * p
+        return max(qi.hi, ci.hi / (1 - p0))
+
+    def by_hi(q, i, yi_val):
+        qi, ci = Box(F(0)), Box(F(0))
+        for m in range(16):
+            if m & (1 << i):
+                continue
+            p = prod(q[k] if (m & (1 << k)) else (1 - q[k]) for k in N if k != i)
+            qi = qi + R[m | (1 << i)][i] * p
+            ci = ci + (R[m][i] if m > 0 else Box(yi_val)) * p
+        return max(qi.hi, ci.hi)
+
     pair_killers = [
-        ((0, 1), 14),
-        ((0, 2), 13),
-        ((0, 3), 11),
-        ((1, 2), 3),
-        ((1, 3), 10),
-        ((2, 3), 13),
+        ((0, 2), [F(1), F(0), F(1), F(1)], None),
+        ((1, 2), [F(1), F(1), F(0), F(0)], None),
+        ((0, 3), [F(0), F(1, 4), F(0), F(1)], None),
+        ((1, 3), [F(3, 10), F(1, 2), F(0), F(0)], None),
+        ((2, 3), [F(3, 10), F(0), F(1), F(1, 2)], None),
+        ((0, 1), [F(0), F(0), F(0), F(9, 20)], (1, F(-1))),
     ]
-    for (i, j), m in pair_killers:
-        bi_hi = max(R[m | (1 << i)][i].hi, R[m][i].hi) if not (m & (1 << i)) else R[m][i].hi
-        bj_hi = max(R[m | (1 << j)][j].hi, R[m][j].hi) if not (m & (1 << j)) else R[m][j].hi
+    for (i, j), q, yfix in pair_killers:
+        bi_hi = bstar_hi(q, i)
+        bj_hi = bstar_hi(q, j) if yfix is None else by_hi(q, j, yfix[1])
         ceil_ij = max(bi_hi, bj_hi)
         witness_max_ij = max(H[i].lo, H[j].lo)
         assert ceil_ij < witness_max_ij, f"Pair ({i},{j}) disjunction separation failed!"

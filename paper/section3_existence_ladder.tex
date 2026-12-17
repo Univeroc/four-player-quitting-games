@@ -454,9 +454,57 @@ by negative Jacobian determinant, and $\{0,1,2,3\}$ and $\{0,1,2\}$ by
 box coefficient bounds and native Z3 \texttt{QF\_NRA} UNSAT). Four
 regular pairs force every rectangular floor below
 $(-0.099,-0.124,-0.062,-0.714)$, strictly below $H(y^*)$, and for every
-pair $\{i,j\}$ an explicit pure exit mask forces
-$\max(B_i,B_j)<\max(H_i(y^*),H_j(y^*))$, defeating every invariant
-pairwise disjunction.
+pair $\{i,j\}$ an explicit rational profile $q$ forces the iterated
+fixed-point bound $\max(b^*_i(q),b^*_j(q))$ (or $\max(b^*_0(q),B_1(q,-1))$
+at $y=(-\theta,-1,0,0)\in F_{01,\theta}$ for pair~$01$) strictly below
+$\max(H_i(y^*),H_j(y^*))$, defeating every invariant pairwise disjunction.
+\end{proof}
+
+\begin{theorem}[60D open existence ball on strongly connected residual
+graph~694]\label{thm:graph694-open-ball}
+Let $M_{694}$ be the explicit rational center table certified in
+\textup{\texttt{verify\_\allowbreak wave9a\_\allowbreak graph694\_\allowbreak
+and\_\allowbreak multistate\_\allowbreak polyhedral.py}} (solo benchmark
+$s=0$, continuation $g=-\ones$). For every solo translation $s\in\R^4$
+and every independent perturbation of all $60$ remaining normalized
+entries within strict radius $10^{-6}$ of $M_{694}$, the resulting
+four-player game $\Gamma$ satisfies all of the following simultaneously:
+\begin{enumerate}
+\item $\Gamma$ lies in strongly connected residual graph~$694$ (the
+unique mutual-pair lone-actor bottleneck, strongly connected with a
+derangement), has a mutual positive pair bonus on $\{0,3\}$, and has
+\emph{no extinction equilibrium}, \emph{no stationary equilibrium}, and
+\emph{no expanding continuous single-actor drift}.
+\item Every player satisfies $m_i<s_i$, and every rectangular chain of
+Theorem~\ref{thm:wave4a-dynfloor} is bounded below by
+continuation-independent pure ceilings strictly below the admissible
+$(0,2,3)$ witness $y^*=(1/4,0,1/20,1/2)$ ($\det(-D_zH_{023})>33.8$,
+uniform bonus $>1/16$).
+\item Nevertheless, Theorem~\ref{thm:polyhedral-halfspace} with
+$w=(8,0,1,8)$, $\theta=51/100$, and $\sigma=1/2000$ proves $d_*(\Gamma)=0$
+and unconditional existence of an ordinary uniform equilibrium payoff.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Across the closed $60$-dimensional rational box $M_{694}\pm10^{-6}$,
+exact interval arithmetic certifies canonical code~$694$, nonvanishing of
+all $11$ principal minors, strict-sign elimination of all four forced
+players (no extinction), elimination of all four lone actors (with lone
+actor~$2$ defeated by overlapping spectators~$3$ on $q_2\le3/4$ and~$1$
+on $q_2\ge2/3$), and $1{,}873$ exact interval tensor Bernstein boxes
+closing all $11$ multi-player stationary supports. For $w=(8,0,1,8)$,
+$c_\varnothing=0$, $c_{\{2\}}\ge-313/625-17\cdot10^{-6}>-51/100$, and
+$c_A>0$ on all other $14$ subsets, proving global invariance of
+$F_{w,51/100}$. All $11$ multi-player supports fail inside $F_{w,51/100}$
+(five pairs by negative quit payoffs, $\{0,3\}$ by negative determinant,
+two triples by single-player negative quit payoffs, and $\{1,2,3\}$,
+$\{0,1,2,3\}$, $\{0,2,3\}\cap F_{w,51/100}$ by box bounds and three
+native Z3 \texttt{QF\_NRA} UNSAT proofs). Four continuation-independent
+pure profiles (masks $14,12,3,2$) force every rectangular ceiling below
+$(-1,-20,-3,-1/2)<H(y^*)$ while $y^*$ keeps bonus $>1/16$. Together with
+Theorems~\ref{thm:open-595-family} and~\ref{thm:core4-open-ball}, full
+$60$-dimensional open existence balls now span all three residual
+structural archetypes ($595$, $625$, and $694$).
 \end{proof}
 
 \subsection{How much can a fixed prefix achieve?}

@@ -1510,6 +1510,95 @@ theorem wave8b_polyhedral_halfspace_invariance
         exact mul_le_mul_of_nonneg_left hsub (hw i hi))
   exact OrderedField.le_trans h1 h2
 
+theorem ksum_add (f g : Nat → K) :
+    ∀ n : Nat, ksum (fun m => f m + g m) n = ksum f n + ksum g n
+  | 0 => by unfold ksum; rw [OrderedField.add_zero]
+  | n + 1 => by
+    unfold ksum
+    rw [ksum_add f g n]
+    have h := OrderedField.add_assoc (ksum f n) (ksum g n) (f n + g n)
+    rw [h, ← OrderedField.add_assoc (ksum g n) (f n) (g n),
+        OrderedField.add_comm (ksum g n) (f n),
+        OrderedField.add_assoc (f n) (ksum g n) (g n),
+        ← OrderedField.add_assoc (ksum f n) (f n) (ksum g n + g n)]
+
+theorem ksum_mul_left (c : K) (f : Nat → K) :
+    ∀ n : Nat, ksum (fun m => c * f m) n = c * ksum f n
+  | 0 => by unfold ksum; rw [mul_zero]
+  | n + 1 => by
+    unfold ksum
+    rw [ksum_mul_left c f n, OrderedField.left_distrib]
+
+/- =========================================================================
+   THEOREM 19 (Wave 9A Theorem 9A.1): Multistate Retry Polyhedral Invariance
+   Convex-combination closure on retry phases (common absorption factor alpha
+   in [0, 1]) plus empty-visit upper-set monotonicity for arbitrary n players.
+   ========================================================================= -/
+theorem wave9a_multistate_retry_polyhedral_invariance
+    (alpha theta : K) (p c : Nat → K) (M : Nat)
+    (ha0 : 𝟎 ≤ alpha) (ha1 : alpha ≤ 𝟏)
+    (hp : ∀ m : Nat, m < M → 𝟎 ≤ p m)
+    (hsum : ksum p M = 𝟏)
+    (hc : ∀ m : Nat, m < M → -theta ≤ c m)
+    (w B Q y : Nat → K) (n : Nat)
+    (hw : ∀ i : Nat, i < n → 𝟎 ≤ w i)
+    (hBQ : ∀ i : Nat, i < n → Q i ≤ B i)
+    (hyF : -theta ≤ ksum (fun i => w i * y i) n)
+    (hident : ksum (fun i => w i * Q i) n =
+      alpha * ksum (fun m => p m * c m) M + (𝟏 - alpha) * ksum (fun i => w i * y i) n) :
+    -theta ≤ ksum (fun i => w i * B i) n := by
+  have h1ma : 𝟎 ≤ 𝟏 - alpha := sub_nonneg_of_le ha1
+  have havg : -theta ≤ ksum (fun m => p m * c m) M := by
+    have h := ksum_le_ksum (fun m => p m * (-theta)) (fun m => p m * c m) M
+      (fun m hm => mul_le_mul_of_nonneg_left (hc m hm) (hp m hm))
+    rwa [ksum_const_mul (-theta) p M, hsum, one_mul] at h
+  have ht1 : alpha * (-theta) ≤ alpha * ksum (fun m => p m * c m) M :=
+    mul_le_mul_of_nonneg_left havg ha0
+  have ht2 : (𝟏 - alpha) * (-theta) ≤ (𝟏 - alpha) * ksum (fun i => w i * y i) n :=
+    mul_le_mul_of_nonneg_left hyF h1ma
+  have hcomb : alpha * (-theta) + (𝟏 - alpha) * (-theta) ≤ ksum (fun i => w i * Q i) n := by
+    rw [hident]
+    exact add_le_add ht1 ht2
+  have hsum_alpha : alpha * (-theta) + (𝟏 - alpha) * (-theta) = -theta := by
+    rw [← right_distrib, OrderedField.sub_eq_add_neg, OrderedField.add_comm 𝟏 (-alpha),
+        ← OrderedField.add_assoc alpha (-alpha) 𝟏, OrderedField.add_neg, zero_add, one_mul]
+  rw [hsum_alpha] at hcomb
+  have hmon : ksum (fun i => w i * Q i) n ≤ ksum (fun i => w i * B i) n :=
+    ksum_le_ksum (fun i => w i * Q i) (fun i => w i * B i) n
+      (fun i hi => mul_le_mul_of_nonneg_left (hBQ i hi) (hw i hi))
+  exact OrderedField.le_trans hcomb hmon
+
+/- =========================================================================
+   THEOREM 20 (Wave 7A & Wave 9B Quantitative Farkas-Taylor Engine):
+   If nonnegative Farkas weights w_j annihilate the degree-3 Taylor rows T_j
+   (∑ w_j T_j = 0), every barrier row satisfies A_j ≥ m_j, and every Taylor
+   remainder satisfies A_j - T_j ≤ J * E_j, then
+     ∑ w_j m_j ≤ J * ∑ w_j E_j.
+   ========================================================================= -/
+theorem wave9b_farkas_fourth_derivative_lower_bound
+    (w A T m E : Nat → K) (J : K) (M : Nat)
+    (hw : ∀ j : Nat, j < M → 𝟎 ≤ w j)
+    (hfarkas : ksum (fun j => w j * T j) M = 𝟎)
+    (hfloor : ∀ j : Nat, j < M → m j ≤ A j)
+    (htaylor : ∀ j : Nat, j < M → A j - T j ≤ J * E j) :
+    ksum (fun j => w j * m j) M ≤ J * ksum (fun j => w j * E j) M := by
+  have hstep : ∀ j : Nat, j < M → w j * m j ≤ w j * T j + J * (w j * E j) := by
+    intro j hj
+    have hAT : A j ≤ T j + J * E j := by
+      have h := add_le_add_right (htaylor j hj) (T j)
+      rw [OrderedField.sub_eq_add_neg, OrderedField.add_assoc, neg_add, OrderedField.add_zero,
+          OrderedField.add_comm (J * E j) (T j)] at h
+      exact h
+    have hm_le : m j ≤ T j + J * E j := OrderedField.le_trans (hfloor j hj) hAT
+    have hmul := mul_le_mul_of_nonneg_left hm_le (hw j hj)
+    rw [OrderedField.left_distrib, ← OrderedField.mul_assoc,
+        OrderedField.mul_comm (w j) J, OrderedField.mul_assoc] at hmul
+    exact hmul
+  have hsum := ksum_le_ksum (fun j => w j * m j) (fun j => w j * T j + J * (w j * E j)) M hstep
+  rw [ksum_add (fun j => w j * T j) (fun j => J * (w j * E j)) M, hfarkas, zero_add,
+      ksum_mul_left J (fun j => w j * E j) M] at hsum
+  exact hsum
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1531,5 +1620,7 @@ end OrderedFieldLemmas
 #print axioms wave7a_leaf_diff_convex_combination_lower
 #print axioms wave7b_multistate_block_induction
 #print axioms wave8b_polyhedral_halfspace_invariance
+#print axioms wave9a_multistate_retry_polyhedral_invariance
+#print axioms wave9b_farkas_fourth_derivative_lower_bound
 
 end Quitting4P
