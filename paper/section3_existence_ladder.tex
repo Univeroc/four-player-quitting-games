@@ -710,3 +710,182 @@ half-space domination lemma (machine-verified in Lean~4.14.0), every
 globally invariant weighted bound of Theorem~\ref{thm:polyhedral-halfspace}
 admits this positive-bonus witness ($2/21>0$).
 \end{proof}
+
+\subsection{Hybrid jump-drift returns and negative-cut necessity (Kal'tsit Theorems III--V)}
+
+In solo-centered coordinates ($s=0$), write $M_i=r(\{i\})$,
+$F(q,y)=A(q)+c(q)y$, and $B_i(q,y)=\max\{Q_i(q),C_i(q)+d_i(q)y_i\}$.
+A \emph{Nash jump} from $y$ to $x$ satisfies $x=F(q,y)=B(q,y)$; a
+\emph{continuous drift arc} of log-survival length $T\ge0$ is an
+absolutely continuous path obeying $u'=Mp-u$, $p(t)\in\Delta(N)$,
+$u\ge0$, and $p_i u_i=0$ almost everywhere (for a pure actor~$a$,
+$u\mapsto e^{-T}u+(1-e^{-T})M_a$ with $u_a=0$). A \emph{hybrid cycle} is a
+finite cyclic concatenation of Nash jumps and drift arcs with matching
+endpoints, where an empty arc imposes no nonnegativity requirement between
+adjacent jumps. Set
+\[
+ c_*=\prod_{\rm jumps}c\,\exp\Bigl(-\sum T\Bigr),\qquad
+ \rho_i=\prod_{\rm jumps}d_i\,\exp\Bigl(-\sum_{\rm arcs}\int(1-p_i)\,dt\Bigr),
+ \qquad \rho=\max_i\rho_i.
+\]
+
+\begin{theorem}[Kal'tsit Theorem III: All-$n$ hybrid jump-drift closure
+and full-dimensional existence]\label{thm:kaltsit-3}
+\leavevmode
+\begin{enumerate}
+\item \emph{Hybrid cycle contraction.} If a finite $n$-player quitting game
+admits a hybrid cycle with $\rho<1$ (in particular, any single jump with
+at least two active players suffices), then $d_*(\Gamma)=0$ and the cycle
+value at the cut is an ordinary uniform Nash equilibrium payoff. For pure
+drift legs split into solo attempts of probability at most $\varepsilon$,
+repeating $m$ cycles before perpetual continuation yields
+\[
+ G\le R\varepsilon+Rc_*^m+R\rho^m\le R\varepsilon+2R\rho^m,
+\]
+and measurable drift arcs satisfy the same vanishing bound
+$O(\varepsilon)+2R\rho^m$ at fine log-time mesh.
+\item \emph{Exact drift and collision projection.} For prescribed
+$x,y\ge0$ and pure actor itinerary $a_1,\ldots,a_k$, exact drift from $x$
+to $y$ is the linear feasibility problem $X_0=x$, $l_j>0$,
+$X_j=X_{j-1}+l_jM_{a_j}\ge0$, $(X_{j-1})_{a_j}=0$,
+$X_k=(1+\sum_j l_j)y$. At fixed jump support $S$ ($|S|\ge3$) and
+interior probabilities, the Nash equations solve explicitly for $r_i(S)$
+and $r_i(S\setminus\{i\})$ on active rows and $r_i(S)$ plus one upper
+bound on $r_i(S\cup\{i\})$ on inactive rows, leaving all other collision
+entries unrestricted. On strict class~$660$ (no switches), positive drift
+reduces to choosing an actor $a$ and scalar $l>0$ with
+$y=(A(q)+lM_a)/(1+l-c(q))$ and $A_a(q)=0$.
+\item \emph{Full-dimensional existence across all $218$ strict singleton
+classes.} For \emph{every} strict off-diagonal singleton matrix $M$,
+\emph{every} jump support $S$ of size $k\ge3$, and \emph{every} actor
+$a\in S$, there exists a nonempty open region in collision space admitting
+an interior Nash jump on~$S$ followed by one positive drift leg by~$a$
+with local equation degree $\pm1$, persisting for all nearby singleton
+matrices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), reading the cycle in reverse calendar order yields exact
+compliance against the ideal terminal seed, while positive best-response
+excess above $R\varepsilon$ contracts by $d_i$ across jumps and by
+$1-q_a$ across opponent solo attempts (at own solo attempts both ideal
+branches equal zero); replacing the ideal terminal seeds by the real tail
+costs at most $R$ each, giving $G\le R\varepsilon+Rc_*^m+R\rho^m\le
+R\varepsilon+2R\rho^m$ (machine-verified in Lean~4.14.0). Measurable arcs
+follow by cellwise log-time discretization of width $h\le\varepsilon$ with
+cumulative error $O(\varepsilon)$ and contraction $\widehat\rho=\rho+O(\varepsilon)$.
+Part~(2) is direct inversion in unnormalized coordinates $D=e^t$, $X=Du$
+and in the Nash system $Q_i=x_i=C_i+d_iy_i$ ($i\in S$), $Q_i\le x_i=C_i+d_iy_i$
+($i\notin S$). In part~(3), setting $q_S=\tfrac12\ones_S$, $l=1$, $x_a=0$,
+and large $x_i$ ($i\ne a$) allows prescribing values and arbitrary
+opponent odds-derivatives of $Q_i$ ($i\in S$) and one nonzero derivative of
+$C_a$; matching the $k+1$ active equations $(Q_a,C_a,(E_i)_{i\in S\setminus\{a\}})$
+to $(q_S,l)$ produces an invertible Jacobian and simple zero of local
+degree $\pm1$, whence persistence follows from the implicit function
+theorem.
+\end{proof}
+
+\begin{theorem}[Kal'tsit Theorem IV: 60-dimensional Core4 hybrid witness
+defeating all prior floor and pair criteria]\label{thm:kaltsit-4}
+On strongly connected residual class~$625$ (Core4), the explicit centered
+rational table \textup{\texttt{GOOD}} certified in
+\textup{\texttt{verify\_\allowbreak wave12\_\allowbreak hybrid\_\allowbreak
+jump\_\allowbreak drift.py}}---with singleton rows $(0,1,-1,-1)$,
+$(-1,0,1,2/3)$, $(1,-1/4,0,-2/7)$, $(1,-1/9,-4/7,0)$ and $g=-\ones$---admits
+an exact hybrid cycle consisting of the simultaneous Nash jump
+$q=(1/5,2/3,2/9,0)$ ($c=28/135$) from
+$y=(0,29/257,60/257,8215/32382)$ to $x=(31/50,0,29/100,5/4)$ followed by
+three pure drift legs $(1,29/25)$, $(2,89/50)$, $(0,6/5)$. Varying all
+$60$ non-solo entries independently within a closed ball of radius
+$10^{-12}$ preserves $d_*(\Gamma)=0$ via this hybrid cycle while
+simultaneously ensuring throughout the entire $60$-dimensional box that:
+\begin{enumerate}
+\item there is no forced-quit extinction ($4\times$ native Z3
+\textup{\texttt{QF\_NRA}} UNSAT), no stationary equilibrium ($381$ exact
+Bernstein nodes across all $11$ supports), and no expanding continuous
+drift (uniformly bounded unnormalized length $K_M\|X\|_\infty$);
+\item subgame lifting (Theorem~\ref{thm:subgame-lift}), Condition~(A),
+acyclic bonuses, static SP3.3 (Theorem~\ref{thm:sp33-ext}), every
+rectangular dynamic-floor chain (Theorem~\ref{thm:wave4a-dynfloor}),
+\emph{every} polyhedral half-space criterion
+(Theorem~\ref{thm:polyhedral-halfspace}), \emph{even the general
+compatible closed upper-set criterion} (Theorem~\ref{thm:upper-set}), and
+all three complementary alternating-pair schedules (with arbitrary
+time-varying probabilities, cf.\ Theorem~\ref{thm:return-schedule}) all
+fail.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In \texttt{verify\_\allowbreak wave12\_\allowbreak hybrid\_\allowbreak
+jump\_\allowbreak drift.py}, symbolic differentiation and exact rational
+interval preconditioning $L=(D_vf)^{-1}$ on the four-variable return map
+$v=(q_0,q_1,q_2,t)$ verify $\|Lf(v_*,P)\|_\infty<\Delta/4$ and
+$\sup_{\|v-v_*\|_\infty\le\Delta}\|I-LD_vf(v,P)\|_\infty<1/4$ at
+$\Delta=10^{-7}$ uniformly over the $60$-parameter box of radius
+$10^{-12}$, certifying a unique local hybrid cycle with strict positive
+slacks, hence $d_*=0$ by Theorem~\ref{thm:kaltsit-3}. Uniform drift
+finiteness holds on the box via the geometric switch-return bound
+$(b/h-a)s\le t_{\rm initial}$ and principal nonsingularity. Extinction
+and stationarity are closed by four Z3 \texttt{QF\_NRA} proofs and $381$
+exact Bernstein nodes. All proper subcoalitions have negative outsider
+singletons; pairs $01$ and $13$ carry positive bonuses defeating~(A);
+caps $f_3\le-1/25$, $f_0\le-1/100$ are enforced by pairs $23$ and $03$;
+pair $01$ at odds $(1/100,1/100)$ defeats SP3.3, rectangular chains, and
+every Wave~8B half-space (dominating $r(N)$). To defeat general compatible
+closed upper sets (Theorem~\ref{thm:upper-set}), a compatible nonadmissible
+triple $123$ witness at odds $(0,4/25,z_*,6/5)$ forces $Q^*\in F$ by
+closedness, after which pair $01$ at odds $(1/2,1/100)$ yields a
+compatible admissible point above $Q^*$ with minimum below zero and both
+active bonuses exceeding $7/1000$. Finally, all three complementary pair
+alternations ($03\mid12$, $02\mid13$, $01\mid23$) are excluded directly by
+exact waiting-value inequalities (forcing geometric growth $b'>0.7v$ on
+$01\mid23$).
+\end{proof}
+
+\begin{theorem}[Kal'tsit Theorem V: Negative-continuation
+adjacent-macroscopic-jump necessity on classes~625 and~660]\label{thm:kaltsit-5}
+On strongly connected residual class~$625$ and non-strongly-connected
+residual class~$660$, there exist explicit centered rational tables
+\textup{\texttt{B625}} and \textup{\texttt{B660}} (certified in
+\textup{\texttt{verify\_\allowbreak wave12\_\allowbreak hybrid\_\allowbreak
+jump\_\allowbreak drift.py}}) each satisfying $R_0$, $\deg(-M)=+1$, no
+forced-quit extinction ($4\times$ native Z3 \textup{\texttt{QF\_NRA}}
+UNSAT each), no stationary equilibrium ($195$ and $381$ exact Bernstein
+nodes across all $11$ supports), uniformly bounded continuous drift, and
+$d_*(\Gamma)=0$ via an exact alternating two-jump equilibrium ($01$ and
+$23$ at $q=\tfrac12$), such that:
+\begin{enumerate}
+\item \emph{Empty nonnegative simultaneous-jump correspondence.} Every
+Nash jump connecting nonnegative continuations $x,y\ge0$ has support size
+at most one (so even allowing arbitrarily many jumps separated by positive
+lengths of legal nonnegative drift cannot close a contracting cycle).
+\item \emph{Uniform necessity of negative cuts between adjacent macroscopic
+actions.} For each table there exist constants $\delta,\xi>0$ such that
+\emph{every} finite independent word with maximal root regret $G<\xi$
+possesses an interior cut at compliance survival at least $\delta$ where
+some centered compliance coordinate satisfies $u_i\le-\delta<0$, and both
+dates immediately adjacent to that cut have total exit hazard bounded below
+by a positive table-dependent constant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+On \texttt{B625} (resp.\ \texttt{B660}), every collision member receives
+strictly negative payoff except on pair $12$ (resp.\ $03$), where one
+member earns strictly less by joining than at the partner's singleton
+exit; hence no support of size $\ge2$ admits a Nash jump with $x,y\ge0$,
+while lone actors reduce to legal drift segments whose total length is
+uniformly bounded by $K_M\|X\|_\infty$. For part~(2), if words with
+$G\to0$ avoided interior cuts with $s\ge1/m$ and $\min u\le-1/m$,
+compactness and extinction exclusion bound survival away from zero after
+step~$1$ and up to the first crossing below a small $\tau>0$. By part~(1),
+the second-largest exit probability vanishes uniformly on this stretch, so
+linearly interpolating $Y=su$ in normalized survival $s\in[\tau,1]$ yields
+a limiting absolutely continuous nonnegative drift $Y'=Mp$ with
+$p_iY_i=0$ a.e.\ (via telescoping one-step best-response losses
+$e_i^-=\ell_i+ce_i^+$), contradicting $1-\tau\le K_MR\tau$ for small
+$\tau$. At any cut with $u_i\le-\delta$ and small gap, immediate quitting
+bounds both adjacent hazards away from zero since compliance moves by at
+most $Rh$ per step. Meanwhile, alternating pairs $01$ and $23$ at
+$q=\tfrac12$ visits strictly negative mixing continuations $B/2<0$ with
+strict waiting slack, certifying $d_*=0$ by Theorem~\ref{thm:kaltsit-3}.
+\end{proof}

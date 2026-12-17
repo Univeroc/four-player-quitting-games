@@ -1690,6 +1690,114 @@ theorem wave10b_unnormalized_taylor_ratio_bound
       ← OrderedField.mul_assoc, OrderedField.div_mul_cancel 𝟏 (a_num * p) hne, one_mul] at h6
   exact h6
 
+/- =========================================================================
+   THEOREM 23 (Kal'tsit Theorem I — Wave 11 Pathwise Secant Prefix Bound):
+   For any pathwise secant recursion e_t = a_t + lam_t * e_{t+1} with
+   0 <= lam_t <= 1, terminal equality e_H = 0, and prefix sums
+   S_0 = 0, S_{t+1} = S_t + a_t bounded in [-M, M] for all t <= H:
+     -M <= e_0 <= M.
+   Proved via the exact convex-combination shift w_t = e_t + S_t.
+   ========================================================================= -/
+theorem kaltsit_theorem_I_secant_prefix_bound
+    (a lam e S : Nat → K) (M : K) (H : Nat)
+    (hS0 : S 0 = 𝟎)
+    (hSstep : ∀ t : Nat, S (t + 1) = S t + a t)
+    (hlam0 : ∀ t : Nat, 𝟎 ≤ lam t)
+    (hlam1 : ∀ t : Nat, lam t ≤ 𝟏)
+    (hrec : ∀ t : Nat, e t = a t + lam t * e (t + 1))
+    (heH : e H = 𝟎)
+    (hSlo : ∀ t : Nat, t ≤ H → -M ≤ S t)
+    (hShi : ∀ t : Nat, t ≤ H → S t ≤ M) :
+    (-M ≤ e 0) ∧ (e 0 ≤ M) := by
+  have hshift : ∀ t : Nat, e t + S t = (𝟏 - lam t) * S (t + 1) + lam t * (e (t + 1) + S (t + 1)) := by
+    intro t
+    rw [hrec t, sub_mul, one_mul, OrderedField.left_distrib (lam t) (e (t + 1)) (S (t + 1)),
+        hSstep t]
+    let A := a t
+    let B := lam t * e (t + 1)
+    let C := S t
+    let D := lam t * (C + A)
+    change (A + B) + C = (C + A - D) + (B + D)
+    rw [OrderedField.sub_eq_add_neg, OrderedField.add_comm B D,
+        OrderedField.add_assoc (C + A) (-D) (D + B),
+        ← OrderedField.add_assoc (-D) D B, neg_add, zero_add,
+        OrderedField.add_comm (C + A) B,
+        OrderedField.add_comm C A,
+        OrderedField.add_comm A B,
+        OrderedField.add_assoc B A C]
+  have hind : ∀ k : Nat, k ≤ H → (-M ≤ e (H - k) + S (H - k)) ∧ (e (H - k) + S (H - k) ≤ M) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      simp only [Nat.sub_zero, heH, zero_add]
+      exact ⟨hSlo H (Nat.le_refl H), hShi H (Nat.le_refl H)⟩
+    | succ m ih =>
+      intro hm1
+      have hm : m ≤ H := Nat.le_of_succ_le hm1
+      have ih_m := ih hm
+      have hsub : H - (m + 1) + 1 = H - m := by
+        rw [Nat.sub_succ]
+        exact Nat.succ_pred_eq_of_pos (Nat.sub_pos_of_lt hm1)
+      have hle_m : H - m ≤ H := Nat.sub_le H m
+      let t := H - (m + 1)
+      have hconv : e t + S t = (𝟏 - lam t) * S (H - m) + lam t * (e (H - m) + S (H - m)) := by
+        have h := hshift t
+        rwa [hsub] at h
+      have h1ml : 𝟎 ≤ 𝟏 - lam t := sub_nonneg_of_le (hlam1 t)
+      have hsum1 : (𝟏 - lam t) * (-M) + lam t * (-M) = -M := by
+        rw [← right_distrib, OrderedField.sub_eq_add_neg, OrderedField.add_assoc,
+            neg_add, OrderedField.add_zero, one_mul]
+      have hsum2 : (𝟏 - lam t) * M + lam t * M = M := by
+        rw [← right_distrib, OrderedField.sub_eq_add_neg, OrderedField.add_assoc,
+            neg_add, OrderedField.add_zero, one_mul]
+      constructor
+      · rw [hconv, ← hsum1]
+        exact add_le_add (mul_le_mul_of_nonneg_left (hSlo (H - m) hle_m) h1ml)
+                         (mul_le_mul_of_nonneg_left ih_m.1 (hlam0 t))
+      · rw [hconv, ← hsum2]
+        exact add_le_add (mul_le_mul_of_nonneg_left (hShi (H - m) hle_m) h1ml)
+                         (mul_le_mul_of_nonneg_left ih_m.2 (hlam0 t))
+  have hfin := hind H (Nat.le_refl H)
+  simp only [Nat.sub_self, hS0, OrderedField.add_zero] at hfin
+  exact hfin
+
+/- =========================================================================
+   THEOREM 24 (Kal'tsit Theorem III — Wave 12 Hybrid Jump-Drift Contraction):
+   If 0 <= c_star <= rho, 0 <= R, and a finite hybrid jump-drift cycle
+   obeys G <= R * eps + R * kpow c_star m + R * kpow rho m, then
+     G <= R * eps + (R + R) * kpow rho m.
+   ========================================================================= -/
+theorem kaltsit_theorem_III_hybrid_cycle_contraction
+    (c_star rho R eps G : K) (m : Nat)
+    (hc0 : 𝟎 ≤ c_star) (hcr : c_star ≤ rho) (hR0 : 𝟎 ≤ R)
+    (hG : G ≤ R * eps + R * kpow c_star m + R * kpow rho m) :
+    G ≤ R * eps + (R + R) * kpow rho m := by
+  have hkpow_mono : ∀ n : Nat, kpow c_star n ≤ kpow rho n := by
+    intro n
+    induction n with
+    | zero =>
+      unfold kpow
+      exact OrderedField.le_refl 𝟏
+    | succ k ih =>
+      unfold kpow
+      have hr0 : 𝟎 ≤ rho := OrderedField.le_trans hc0 hcr
+      have h1 : c_star * kpow c_star k ≤ rho * kpow c_star k :=
+        mul_le_mul_of_nonneg_right hcr (kpow_nonneg hc0 k)
+      have h2 : rho * kpow c_star k ≤ rho * kpow rho k :=
+        mul_le_mul_of_nonneg_left ih hr0
+      exact OrderedField.le_trans h1 h2
+  have hterm : R * kpow c_star m ≤ R * kpow rho m :=
+    mul_le_mul_of_nonneg_left (hkpow_mono m) hR0
+  have hstep1 : R * eps + R * kpow c_star m + R * kpow rho m
+              ≤ R * eps + R * kpow rho m + R * kpow rho m :=
+    add_le_add_right (OrderedField.add_le_add_left hterm (R * eps)) (R * kpow rho m)
+  have hre : R * eps + R * kpow rho m + R * kpow rho m
+           = R * eps + (R + R) * kpow rho m := by
+    rw [OrderedField.add_assoc, right_distrib]
+  rw [hre] at hstep1
+  exact OrderedField.le_trans hG hstep1
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1715,5 +1823,7 @@ end OrderedFieldLemmas
 #print axioms wave9b_farkas_fourth_derivative_lower_bound
 #print axioms wave10a_halfspace_domination_and_cycle_contraction
 #print axioms wave10b_unnormalized_taylor_ratio_bound
+#print axioms kaltsit_theorem_I_secant_prefix_bound
+#print axioms kaltsit_theorem_III_hybrid_cycle_contraction
 
 end Quitting4P

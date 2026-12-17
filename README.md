@@ -1,6 +1,6 @@
 # Uniform Approximate Equilibria in Four-Player and General Quitting Games
 
-**Preprint, Lean 4.14.0 Kernel Formalization, and 39-Check Machine-Verification Suite**
+**Preprint, Lean 4.14.0 Kernel Formalization, and 41-Check Machine-Verification Suite**
 
 Companion repository to the working preprint:
 
@@ -21,6 +21,9 @@ Companion repository to the working preprint:
    - **Protected-Player Theorem (`thm:sp33-ext`)**: Arbitrary protected subset $B \subseteq N$ with $m_b \ge s_b$ under uniform condition `(U)` (no acyclicity required).
    - **Dynamic-Floor, Closed Upper-Set & Polyhedral Half-Space Existence Theorems (`thm:wave4a-dynfloor`, `thm:upper-set`, `thm:polyhedral-halfspace`, `thm:core4-open-ball`, `thm:graph694-open-ball`, `thm:open-595-family`)**: Successive floor lifts $f^0 \le \dots \le f^p \le s$, arbitrary closed upper-set invariance, and an explicit all-$n$ **polyhedral half-space criterion** via $\sum_i w_i(Q_i-s_i)=\sum_A P_q(A)c_A(w)$ closing **full-dimensional $60$-parameter open existence balls across all three residual structural archetypes**: non-SC Graph~$595$, strongly connected flagship `Core4` (Graph~$625$, `65` interval Bernstein boxes, defeating all rectangular Wave 4A chains and all six pairwise disjunctive upper sets), and the unique mutual-pair lone-actor bottleneck Graph~$694$ (SC with derangement, `1,873` interval Bernstein boxes, pure ceilings $< H(y^*)$ on all 4 players, uniform bonus $> 1/16$) — every game having **no extinction, no stationary equilibrium, no expanding continuous drift**, all $m_i < s_i$, and mutual pair bonus, yet satisfying $d_* = 0$ unconditionally.
    - **Periodic Return Equations, Vertex-Only Miranda Corner Theorem & Code~$660$ Separation (`thm:return-schedule`)**: Eliminates continuation variables for arbitrary periodic mixing schedules ($G_k \le 2R(\max_i \prod_t d_{it})^k \to 0 \implies d_* = 0$), gives a multi-affine **vertex-only Miranda corner certificate** for arbitrary pair schedules, leaves **$40$ of $48$ collision entries arbitrary across every one of the $218$ sign classes** with full-dimensional open balls in every generic singleton fiber, and certifies an exact period-$2$ witness on residual **Code~$660$** (zero extinction, zero stationary in `335` exact Bernstein nodes) **strictly defeating Subgame Lifting (all 14 subcoalitions), SP3.3, all Wave 4A rectangular chains, AND every Wave 8B polyhedral half-space** (paired with an honest Z3 obstruction to two-pair cycles on `593`/`594`/`660`).
+   - **Kal'tsit Theorem III (`thm:kaltsit-3`, All-$n$ Hybrid Jump-Drift Closure & Full-Dimensional Existence)**: Establishes horizon-independent contraction $G \le R\varepsilon + Rc_*^m + R\rho^m \le R\varepsilon + 2R\rho^m \to 0 \implies d_* = 0$ for arbitrary hybrid cycles of Nash jumps and continuous drift arcs, exact drift & collision-payoff projection (1-scalar reduction on `660`), and full-dimensional nonzero-degree ($\pm 1$) existence across **every strict singleton class (all 218 classes)** for every jump support of size $k \ge 3$.
+   - **Kal'tsit Theorem IV (`thm:kaltsit-4`, 60D Core4 Hybrid Witness Defeating All Prior Criteria)**: Flagship rational `Core4` (Graph~$625$) hybrid witness `GOOD` (jump $q=(1/5,2/3,2/9,0)$ + 3 pure drift legs `1, 2, 0`) and centered $60$-dimensional open ball of radius $10^{-12}$ simultaneously defeating extinction (`4x` Z3 `UNSAT`), stationary equilibrium (`381` Bernstein nodes), expanding drift, Subgame Lifting, Condition `(A)`, static SP3.3, all rectangular chains, **even the general compatible closed upper-set criterion (`thm:upper-set`)**, every polyhedral half-space (`thm:polyhedral-halfspace`), and all complementary alternating-pair schedules.
+   - **Kal'tsit Theorem V (`thm:kaltsit-5`, Negative-Continuation Adjacent-Macroscopic-Jump Necessity on `625` & `660`)**: Certified zero-extinction (`4x` Z3 `UNSAT` each), zero-stationary (`195` & `381` Bernstein nodes), zero-drift tables `B625` and `B660` where NO simultaneous Nash jump connects two nonnegative continuations, proving every sufficiently good finite independent word must traverse a uniformly negative continuation ($u_i \le -\delta < 0$) between two adjacent macroscopic actions within bounded survival time (yet both tables admit exact adjacent two-jump equilibria, $d_* = 0$).
    - **Small-Coalition Subgame Lifting (`thm:subgame-lift`)**: Lifts any solvable subcoalition $S \subsetneq N$ (in particular $|S| \le 3$) to $d_*(\Gamma) = 0$ under outsider deterrence, regardless of internal collisions.
    - **Multistate Retry-Cycle Upper-Set & Polyhedral Lifts (`thm:sp71-cycle`, `thm:multistate-upper-set`, `thm:multistate-polyhedral`)**: Lifts closed upper-set chains and multiplicative-retry polyhedral half-space criteria (via exact convex decomposition $Q_i^k(q,y_i)=\alpha_i^k(q)R_i^{k,\mathrm{abs}}(\tilde q^k)+(1-\alpha_i^k(q))y_i$ and automatic empty-visit upper-set invariance) to $d$-phase deterministic retry cycles and finite transient-to-cycle Markov kernels without external stopping theorems, strictly separated from static and rectangular phase chains on a two-phase retry game (`thm:open-595-family`).
    - **Fixed-Prefix Criterion (`thm:fixed-prefix`)**, **Schur-Complement Local Support-Switching Lemma (`thm:sp41-switch`)**, **Core4 Unbounded-$a$ Bridge (`thm:core4-unbounded`)**, **`HF5` 8/8 Closure**, and outward-rounded corner-homoclinic returns.
@@ -34,6 +37,8 @@ Companion repository to the working preprint:
      - *Strongly Connected Class~$670$*: even the **bare** system `(A) + (U) + floor on B=[0,1]^4` — with **no interior minimum** and **no collision jump** — admits a `36`-row exact rational Farkas dual excluding all $35$-monomial cubics, forcing $\sup\|D_x^4 H\|_{\mathrm{op}} > 19m$, and extending via exact Neumann bounds across a full-dimensional $12$-parameter normalized singleton open ball ($\|M'-M_{670}\|_\infty \le 10^{-9}$, arbitrary $48$-parameter collisions).
      - *Strongly Connected Class~$755$*: a single collision jump ($l_2 \le -1/8$, without stationarity) admits a `36`-row exact rational Farkas dual with $\sup\|D_x^4 H\|_{\mathrm{op}} > 83m$, realized by a 2-entry modification of Wave 5's certified SC~$755$ game (`4x` native Z3 `UNSAT`, `375` exact Bernstein boxes).
    - **Independent-Word Bound & Frozen-Word Information Cost (`thm:indep-word`, `prop:nonstraddling`)**: Sharp bound $\sqrt{\pi_W(01)} + \sqrt{\pi_W(23)} \le 1$ (minimum TV distance $\sqrt{2}-1$ to a balanced pair lottery), exact frozen-word kink premium recursion, non-straddling sunspot derandomization, and a symmetric four-player strict-kink separation example ($E_0 = 0$, $J_i = 1/16 > 0$ on all four players, yet $G(W^*) = 0$).
+   - **Kal'tsit Theorem I (`thm:kaltsit-1`, Block-Lottery Dependent-Rounding Purification & 1D–2D Adaptive Dichotomy)**: Horizon-independent marginal-preserving dependent rounding for common-continuation block lotteries ($G_i(W) \le b_{1,i}-u_{1,i}+4d\delta \le b_{1,i}-u_{1,i}+8n\delta$, permitting simultaneous straddling on all players at all dates, plus cyclic version), sharp $2\sqrt{2R\delta}$ product-law martingale rate, and sharp 1D vs.\ 2D adaptive-tree dichotomy refuting unrestricted small-innovation freezing with explicit $1/(16\sqrt{2})$ lower bound on every path of a four-player exact public equilibrium.
+   - **Kal'tsit Theorem II (`thm:kaltsit-2`, Single-Macroscopic-Weight LCP Scheduling & 13-Class Macroscopic-Hazard Obstruction)**: Direct independent scheduling for LCP chains as the second-largest exit weight $\beta \to 0$ (arbitrary collision payoffs), paired with a bounded-window macroscopic-hazard obstruction across **13 of 21 residual digraph classes** (`594, 595, 596, 626, 660, 661, 666, 667, 741, 756, 670, 694, 757`; strict `660` under $R_0$ without genericity), proving simultaneous macroscopic weights are unavoidable in long low-seam LCP chains on those 13 classes.
 
 > **Honest Scope:** Unconditional general four-player existence remains open and is isolated precisely as **Reduced Open Lemma 5.1** (`Problem 6.1` in [`paper/main.pdf`](paper/main.pdf)).
 
@@ -42,8 +47,8 @@ Companion repository to the working preprint:
 ## Repository Structure
 
 - [`paper/`](paper/) — Self-contained pure-ASCII arXiv-ready LaTeX source (`main.tex`, Sections 1–6, `references.bib`) and compiled PDF ([`paper/main.pdf`](paper/main.pdf)).
-- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **22/22** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
-- [`verification/`](verification/) — Reproducible **39-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
+- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **24/24** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
+- [`verification/`](verification/) — Reproducible **41-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
 
 ---
 
@@ -54,7 +59,7 @@ Companion repository to the working preprint:
 pip install -r requirements.txt
 ```
 
-### 2. Lean 4.14.0 Kernel Formalization (22/22 Theorems, 0 `sorry`)
+### 2. Lean 4.14.0 Kernel Formalization (24/24 Theorems, 0 `sorry`)
 Requires [Lean 4.14.0](https://github.com/leanprover/elan) (`lake` on `PATH` or `ELAN_HOME` set):
 ```bash
 cd lean4
@@ -65,12 +70,12 @@ Or via the wrapper:
 python verification/verify_lean4_quitting_4p.py
 ```
 
-### 3. Master 39-Check Certification Suite
+### 3. Master 41-Check Certification Suite
 ```bash
-# Run all 39 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
+# Run all 41 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
 python verification/run_all_line3_certifications.py
 
-# Run the recent core checks #23-#39 (SP1 218-digraphs, Waves 2-10, Lean 4.14.0) in ~100 seconds
+# Run the recent core checks #23-#41 (SP1 218-digraphs, Waves 2-12, Kal'tsit I-V, Lean 4.14.0) in ~110 seconds
 python verification/run_all_line3_certifications.py --from 23
 ```
 

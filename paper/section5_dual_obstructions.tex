@@ -697,3 +697,148 @@ $J_i=\frac{1/8}{2}(1-0)=1/16>0$ for all four players (matching the exact
 expected frozen regret $1/16$). Nevertheless, the one-round independent
 word $W^*=((1,1,0,0))$ attains exact zero regret $G(W^*)=0$.
 \end{example}
+
+\subsection{Block-lottery purification and LCP hazards (Kal'tsit Theorems I--II)}
+
+To quantify how far public-signal equilibria can be derandomized without
+the non-straddling assumption of Proposition~\ref{prop:nonstraddling},
+write $x_t=(b_t,u_t)\in\R^{2n}$ for pre-signal public best-response and
+compliance values on a finite public tree over blocks (finite words),
+$x_t^+$ for post-signal values, and $a_t=x_t^+-x_t$ for the centered
+innovations ($\E[a_t\mid\mathcal{F}_{t-}]=0$). Along any frozen path,
+coordinatewise block secants satisfy $\widehat{x}_{t,k}-x_{t,k}=
+a_{t,k}+\lambda_{t,k}(\widehat{x}_{t+1,k}-x_{t+1,k})$ with
+$0\le\lambda_{t,k}\le1$, giving the exact pathwise prefix bound
+$|\widehat{x}_{1,k}-x_{1,k}|\le\max_l|\sum_{t=1}^l a_{t,k}|$ (machine-verified
+in Lean~4.14.0).
+
+\begin{theorem}[Kal'tsit Theorem I: Block-lottery dependent-rounding
+purification, sharp martingale rate, and 1D--2D adaptive
+dichotomy]\label{thm:kaltsit-1}
+\leavevmode
+\begin{enumerate}
+\item \emph{Horizon-independent marginal-preserving purification.} Suppose
+each date $t=1,\ldots,T$ draws from a fixed finite lottery on blocks and
+rejoins a common next lottery on survival, with $\|a_t\|_\infty\le\delta$
+for every supported branch, and let $d\le2n$ be the dimension of the span
+of all innovations. Then there exists a joint law on words preserving
+every one-block marginal such that \emph{every} supported word $W$ obeys
+\[
+ \|\widehat{x}_1-x_1\|_\infty\le2d\delta,\qquad
+ G_i(W)\le b_{1,i}-u_{1,i}+4d\delta\le b_{1,i}-u_{1,i}+8n\delta,
+\]
+with no factor depending on the horizon, signal count, hazard, or
+simultaneous straddling across all players and dates. For a periodic
+lottery sequence with per-period expected opponent hazard $H_i>0$,
+rounding $K$ periods in dimension $D\le3n$ (appending centered block
+hazards) yields $G_i(W)\le b_{1,i}-u_{1,i}+4D\delta+2R\exp(2D-KH_i)$
+against the actual perpetual tail.
+\item \emph{Sharp martingale rate for the original product law.} On any
+finite public tree, the original propagated information cost obeys
+$0\le I_i=\E\widehat{b}_{1,i}-b_{1,i}\le2(\E\sum_t P_{t,i}^2(a_{t,i}^b)^2)^{1/2}$
+with $P_{t,i}=\prod_{s<t}p_{W_s,i}$. For common-continuation nonempty
+blocks with $|a_{t,i}^b|\le\delta$, this gives $I_i\le2\sqrt{2R\delta}$,
+and the $\sqrt{\delta}$ rate is sharp: an explicit four-player repeated
+binary lottery with $h=1/(8m)$ has all players interior and strictly
+straddling at every date, original cost $I_i=\Omega(\sqrt{h})$, and
+alternating dependent rounding achieving $G_i\le2h$.
+\item \emph{Sharp 1D vs.\ 2D adaptive-tree dichotomy.} On a general
+adaptive finite tree, if innovations lie in $L$ fixed lines (or satisfy a
+uniform opposing-angle condition $\langle S,a\rangle\le-\alpha\|S\|_2\|a\|_2$
+against the running sum~$S$), then a supported frozen word satisfies
+$G_i\le E_{0,i}+2L\delta$ (resp.\ $E_{0,i}+2\delta(1+1/(2\alpha))$). In
+sharp contrast, in dimension two an explicit four-player exact public
+equilibrium ($g=0$, $r_i(S)=2\cdot\mathbf{1}_{j_i\in S}+\mathbf{1}_{S=N}$
+with $j=(1,0,0,1)$) using $m^2$ perpendicular binary innovations of
+length $1/m$ in the unit disk has $\|a_t\|_\infty\le1/m$ everywhere yet
+satisfies $\max_i G_i(W)\ge1/(16\sqrt{2})$ on \emph{every} frozen path
+(while on the same game, a 1D walk has nonvanishing original cost
+$\ge3/512$ yet admits an exact alternating frozen equilibrium).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For part~(1), process lotteries sequentially while maintaining the exact
+prefix vector sum $\sum_{s\le t}\sum_j w_{sj}a_{sj}=0$: whenever total
+free support degrees of freedom exceed~$d$, pivot along a nullspace
+direction to a boundary endpoint with barycentric weights, eliminating at
+least one support weight without reviving deleted entries. At most $d$
+rows of any prefix remain fractional afterward, bounding every prefix sum
+by $2d\delta$ on every leaf; the pathwise secant prefix bound then yields
+$\|\widehat{x}_1-x_1\|_\infty\le2d\delta$ and $G_i(W)\le b_{1,i}-u_{1,i}+4d\delta$.
+Part~(2) factors the best-response secant through $p_{W_t,i}$, applies the
+$L^2$ martingale maximal inequality to $P_{t,i}a_{t,i}^b$, and bounds the
+conditional second moment by $2R\delta\E[1-p\mid\mathcal{F}_{t-}]$ using
+$\sum_t P_t^2(1-p_t)\le1$; the four-player binary game $r_i(S)=\mathbf{1}_{j\in S}-\mathbf{1}_{k\in S}$
+gives $\E|X|\ge(\E X^2)^{3/2}/(\E X^4)^{1/2}=\Omega(\sqrt{h})$. Part~(3)
+opposes the running sum on each line (or by the angular condition) for the
+upper bounds, whereas on the four-player disk game $G_i(W)=|w|/16$ with
+every perpendicular-walk path terminating on the unit circle
+($x^2+y^2=1$), forcing $\max(|x|,|y|)\ge1/\sqrt{2}$ and
+$\max_i G_i(W)\ge1/(16\sqrt{2})$ on every leaf (independently verified in
+\texttt{verify\_\allowbreak wave11\_\allowbreak task3.py} across $190$
+rounding leaves, $256$ cyclic words, and $5$ native Z3 \texttt{QF\_NRA}
+checks).
+\end{proof}
+
+\begin{theorem}[Kal'tsit Theorem II: Single-macroscopic-weight LCP
+scheduling and 13-class bounded-window macroscopic-hazard
+obstruction]\label{thm:kaltsit-2}
+In solo-centered coordinates ($M_{ii}=0$), assume every column of~$M$ has a
+strictly negative entry and $R_0$ holds (no $p\in\Delta(N)$ with $Mp\ge0$
+and $(Mp)_i=0$ on $\supp(p)$).
+\begin{enumerate}
+\item \emph{Single-macroscopic-weight LCP independent scheduling.} Consider
+sequences of finite forward chains
+\[
+ w_t=z_{0t}y_t+\sum_{i=1}^n z_{it}M_i,\qquad
+ z_{0t}+\sum_i z_{it}=1,\quad z\ge0,\quad w_t,y_t\ge0,\quad
+ z_{it}w_{t,i}=0,
+\]
+with $y_t$ in the centered row intervals, seam error
+$\sum_{t<T}\|y_t-w_{t+1}\|_\infty=\eta\to0$, and divergent total weight
+$\sum_t(1-z_{0t})\to\infty$. If the maximum over all steps of the
+\emph{second-largest} actor weight $\beta$ tends to zero (allowing the
+largest actor weight to remain macroscopic), then $d_*(\Gamma)=0$ for
+arbitrary collision and perpetual payoffs, realized by independent words
+with maximum one-date hazard tending to zero.
+\item \emph{13-class bounded-window macroscopic-hazard obstruction.}
+Assume strict nonzero off-diagonals, a negative entry in each column, no
+principal block $M_{SS}$ ($|S|\ge2$) with a strictly positive kernel
+vector, and that the switch digraph ($i\to j$ iff $M_{ij}>0>M_{ji}$) is
+acyclic. Put $a=\min_{M_{ji}<0}|M_{ji}|$ and $L>n\log(1+R/a)$. Then there
+exists $\xi>0$ such that every independent word with maximal root regret
+$<\xi$ reaching compliance survival $\le e^{-L}$ must execute some action
+of hazard $1-c\ge\xi$ at or before the first crossing. In particular,
+across the $21$ residual digraph classes of Theorem~\ref{thm:sp1-218},
+exactly $13$ classes---codes \textup{\texttt{594}}, \textup{\texttt{595}},
+\textup{\texttt{596}}, \textup{\texttt{626}}, \textup{\texttt{660}},
+\textup{\texttt{661}}, \textup{\texttt{666}}, \textup{\texttt{667}},
+\textup{\texttt{741}}, \textup{\texttt{756}}, \textup{\texttt{670}},
+\textup{\texttt{694}}, and \textup{\texttt{757}}---have acyclic switch
+digraphs (and on strict class~\textup{\texttt{660}} with~$R_0$, the
+obstruction holds with no genericity qualification and $L>\log(1+R/a)$),
+forcing every long low-seam LCP chain to contain a step with two
+simultaneously macroscopic actor weights ($\ge\beta_*>0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), compactness and $R_0$ yield $z_{0t}\ge\kappa>0$. Ordering
+positive actors with a largest actor first and splitting each unconditional
+mass $z_i$ into fine solo attempts of probability $\le\epsilon$ preserves
+exact compliance $w_t$, keeps intermediate ideal values $\ge-B$ with
+$B=(n-1)R\beta/\kappa$, and charges every small actor's own-attempt error
+to opponents via the telescoping step bound $b+p_ie+K(1-p_i)$ with
+$K=R\beta/\kappa^2$. Divergent total weight forces $\prod_t p_{t,i}\to0$
+for every~$i$ (otherwise a stretch of weight $\ge L$ with vanishing
+opponent mass produces a negative entry in some row $M_{ki}<0$), yielding
+$d_*=0$. In part~(2), a contradicting sequence of vanishing-hazard words
+reaching survival $\le e^{-L}$ interpolates $Y=e^{-t}u$ to a limiting
+nonnegative drift $Y'=-e^{-t}Mp$ with $p_iY_i=0$ a.e.\ on $[0,L]$;
+principal-kernel exclusion and switch acyclicity bound the total number of
+pure runs by~$n$, each of duration $\le\log(1+R/a)$, contradicting
+$L>n\log(1+R/a)$. Exact enumeration of all $21$ residual switch digraphs
+and strict-$660$ triple signs is certified in
+\texttt{verify\_\allowbreak wave11\_\allowbreak task3.py}. Combining
+parts~(1) and~(2) shows that on these $13$ classes, arbitrarily long
+low-seam LCP chains cannot avoid simultaneous macroscopic actor weights.
+\end{proof}

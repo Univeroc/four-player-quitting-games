@@ -61,6 +61,8 @@ def main():
         "wave9b_farkas_fourth_derivative_lower_bound",
         "wave10a_halfspace_domination_and_cycle_contraction",
         "wave10b_unnormalized_taylor_ratio_bound",
+        "kaltsit_theorem_I_secant_prefix_bound",
+        "kaltsit_theorem_III_hybrid_cycle_contraction",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:
