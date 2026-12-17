@@ -1336,6 +1336,126 @@ theorem wave6_singleton_chord_curvature_beats_8gap
     have h := mul_le_mul_of_nonneg_right hle (le_of_lt ht0)
     exact not_le_of_lt hmul4 h
 
+/- =========================================================================
+   THEOREM 16 (Wave 7A §2): Uniform Leaf-Difference Convex Combination Bound
+   For any cell parameter 0 ≤ k ≤ K and leaf lower bounds P2 ≥ m, P3 ≥ m,
+   both symmetric combinations K*(P2 + P3) ± k*(P2 - P3) used to eliminate
+   the unknown leaf difference k = c - d ≥ 0 satisfy ≥ (2*K)*m uniformly
+   across the entire cell [k0, K] (and setting m = 0 yields the upper-face
+   derivative admissibility).
+   ========================================================================= -/
+theorem wave7a_leaf_diff_convex_combination_lower
+    (Kmax k P2 P3 m : K)
+    (hk0 : 𝟎 ≤ k) (hkK : k ≤ Kmax)
+    (hP2 : m ≤ P2) (hP3 : m ≤ P3) :
+    let two := 𝟏 + 𝟏
+    ((two * Kmax) * m ≤ Kmax * (P2 + P3) + k * (P2 - P3)) ∧
+    ((two * Kmax) * m ≤ Kmax * (P2 + P3) - k * (P2 - P3)) := by
+  intro two
+  have hK0 : 𝟎 ≤ Kmax := OrderedField.le_trans hk0 hkK
+  have hKpk : 𝟎 ≤ Kmax + k := by
+    have h1 : 𝟎 + 𝟎 ≤ Kmax + k := add_le_add hK0 hk0
+    rwa [OrderedField.add_zero] at h1
+  have hKmk : 𝟎 ≤ Kmax - k := by
+    have h1 := add_le_add_right hkK (-k)
+    rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at h1
+  have hsum2K : (Kmax + k) + (Kmax - k) = two * Kmax := by
+    rw [OrderedField.sub_eq_add_neg, OrderedField.add_assoc Kmax k (Kmax + -k),
+        OrderedField.add_comm k (Kmax + -k), OrderedField.add_assoc Kmax (-k) k,
+        neg_add, OrderedField.add_zero, right_distrib, one_mul]
+  have hsum2K' : (Kmax - k) + (Kmax + k) = two * Kmax := by
+    rw [OrderedField.add_comm, hsum2K]
+  have hid_plus : Kmax * (P2 + P3) + k * (P2 - P3) = (Kmax + k) * P2 + (Kmax - k) * P3 := by
+    rw [OrderedField.left_distrib, mul_sub, right_distrib, sub_mul]
+    rw [OrderedField.sub_eq_add_neg, OrderedField.sub_eq_add_neg]
+    let A := Kmax * P2
+    let B := Kmax * P3
+    let C := k * P2
+    let D := k * P3
+    change (A + B) + (C + -D) = (A + C) + (B + -D)
+    rw [OrderedField.add_assoc A B (C + -D), ← OrderedField.add_assoc B C (-D),
+        OrderedField.add_comm B C, OrderedField.add_assoc C B (-D),
+        ← OrderedField.add_assoc A C (B + -D)]
+  have hid_minus : Kmax * (P2 + P3) - k * (P2 - P3) = (Kmax - k) * P2 + (Kmax + k) * P3 := by
+    rw [OrderedField.left_distrib, mul_sub, sub_mul, right_distrib]
+    have hneg_sub : -(k * P2 - k * P3) = -(k * P2) + k * P3 := by
+      apply add_left_cancel (c := k * P2 - k * P3)
+      rw [OrderedField.add_neg, OrderedField.sub_eq_add_neg,
+          OrderedField.add_assoc (k * P2) (-(k * P3)) (-(k * P2) + k * P3),
+          OrderedField.add_comm (-(k * P2)) (k * P3),
+          ← OrderedField.add_assoc (-(k * P3)) (k * P3) (-(k * P2)),
+          neg_add, zero_add, OrderedField.add_neg]
+    rw [OrderedField.sub_eq_add_neg (Kmax * P2 + Kmax * P3) (k * P2 - k * P3), hneg_sub,
+        OrderedField.sub_eq_add_neg (Kmax * P2) (k * P2)]
+    let A := Kmax * P2
+    let B := Kmax * P3
+    let C := k * P2
+    let D := k * P3
+    change (A + B) + (-C + D) = (A + -C) + (B + D)
+    rw [OrderedField.add_assoc A B (-C + D), ← OrderedField.add_assoc B (-C) D,
+        OrderedField.add_comm B (-C), OrderedField.add_assoc (-C) B D,
+        ← OrderedField.add_assoc A (-C) (B + D)]
+  constructor
+  · rw [hid_plus]
+    have h1 := mul_le_mul_of_nonneg_left hP2 hKpk
+    have h2 := mul_le_mul_of_nonneg_left hP3 hKmk
+    have h3 := add_le_add h1 h2
+    rwa [← right_distrib, hsum2K] at h3
+  · rw [hid_minus]
+    have h1 := mul_le_mul_of_nonneg_left hP2 hKmk
+    have h2 := mul_le_mul_of_nonneg_left hP3 hKpk
+    have h3 := add_le_add h1 h2
+    rwa [← right_distrib, hsum2K'] at h3
+
+/- =========================================================================
+   THEOREM 17 (Wave 7B Theorem 7B.1): Multistate Upper-Set Block Induction
+   For any block survival sequence 0 ≤ c n ≤ 1 - lam (with 0 ≤ lam ≤ 1) and
+   regret sequence satisfying e 0 ≤ t + R and e (n+1) ≤ c n * e n + t*(1 - c n)
+   with R ≥ 0, every H : Nat satisfies e H ≤ t + R * (1 - lam)^H.
+   ========================================================================= -/
+theorem wave7b_multistate_block_induction
+    (c e : Nat → K) (lam t R : K)
+    (hlam1 : lam ≤ 𝟏) (hR0 : 𝟎 ≤ R)
+    (hc0 : ∀ n : Nat, 𝟎 ≤ c n)
+    (hc1 : ∀ n : Nat, c n ≤ 𝟏 - lam)
+    (he0 : e 0 ≤ t + R)
+    (hstep : ∀ n : Nat, e (n + 1) ≤ c n * e n + t * (𝟏 - c n)) :
+    ∀ H : Nat, e H ≤ t + R * kpow (𝟏 - lam) H := by
+  have h1mlam : 𝟎 ≤ 𝟏 - lam := by
+    have h := add_le_add_right hlam1 (-lam)
+    rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at h
+  intro H
+  induction H with
+  | zero =>
+    unfold kpow
+    rwa [OrderedField.mul_one]
+  | succ n ih =>
+    have h1 : c n * e n ≤ c n * (t + R * kpow (𝟏 - lam) n) :=
+      mul_le_mul_of_nonneg_left ih (hc0 n)
+    have h2 : e (n + 1) ≤ c n * (t + R * kpow (𝟏 - lam) n) + t * (𝟏 - c n) :=
+      OrderedField.le_trans (hstep n) (add_le_add_right h1 (t * (𝟏 - c n)))
+    have hident :
+        c n * (t + R * kpow (𝟏 - lam) n) + t * (𝟏 - c n)
+        = t + c n * (R * kpow (𝟏 - lam) n) := by
+      rw [OrderedField.left_distrib, mul_sub, OrderedField.mul_one,
+          OrderedField.mul_comm t (c n), OrderedField.sub_eq_add_neg t (c n * t)]
+      let A := c n * t
+      let B := c n * (R * kpow (𝟏 - lam) n)
+      change (A + B) + (t + -A) = t + B
+      rw [OrderedField.add_comm A B, OrderedField.add_assoc B A (t + -A),
+          OrderedField.add_comm t (-A), ← OrderedField.add_assoc A (-A) t,
+          OrderedField.add_neg, zero_add, OrderedField.add_comm B t]
+    rw [hident] at h2
+    have hRk_nonneg : 𝟎 ≤ R * kpow (𝟏 - lam) n :=
+      OrderedField.mul_nonneg hR0 (kpow_nonneg h1mlam n)
+    have h3 : c n * (R * kpow (𝟏 - lam) n) ≤ (𝟏 - lam) * (R * kpow (𝟏 - lam) n) :=
+      mul_le_mul_of_nonneg_right (hc1 n) hRk_nonneg
+    have hpow : (𝟏 - lam) * (R * kpow (𝟏 - lam) n) = R * kpow (𝟏 - lam) (n + 1) := by
+      change (𝟏 - lam) * (R * kpow (𝟏 - lam) n) = R * ((𝟏 - lam) * kpow (𝟏 - lam) n)
+      rw [← OrderedField.mul_assoc, OrderedField.mul_comm (𝟏 - lam) R, OrderedField.mul_assoc]
+    rw [hpow] at h3
+    exact OrderedField.le_trans h2 (OrderedField.add_le_add_left h3 t)
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1354,5 +1474,7 @@ end OrderedFieldLemmas
 #print axioms wave5_subgame_lifting_outsider_bound
 #print axioms wave6_affine_interior_min_flat
 #print axioms wave6_singleton_chord_curvature_beats_8gap
+#print axioms wave7a_leaf_diff_convex_combination_lower
+#print axioms wave7b_multistate_block_induction
 
 end Quitting4P

@@ -10,11 +10,11 @@ passage to infinite returns and the game-theoretic interpretation
 remain analytic.
 
 The file \texttt{Quitting4P/CoreTheorems.lean} in
-\texttt{lean4\_quitting\_4p} proves the following fifteen results over
+\texttt{lean4\_quitting\_4p} proves the following seventeen results over
 an abstract ordered field. Names are relative to \texttt{Quitting4P}.
 In the audit column, 0 means no axioms, P means \texttt{propext},
 and C means \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. The fifteen \texttt{\#print axioms} outputs in
+\texttt{Quot.sound}. The seventeen \texttt{\#print axioms} outputs in
 Lean 4.14.0 show zero uses of \texttt{sorry} and zero custom axioms.
 
 \begin{center}
@@ -54,6 +54,10 @@ $P_d Q_d=c_W,\ c_W(s_i-g_i)\le G_i\Rightarrow G_j\le D_j G_i/(s_i-g_i)$. & 0\\
 Interior minimum of $c_0+c_1u$ on $[0,1]$ forces $c_1\le0\wedge0\le c_1$. & C\\
 \verb|wave6_singleton_chord_curvature_beats_8gap| &
 $0<\mathrm{dist}<t^2\mathrm{diam},\ \mathrm{curv}\cdot\mathrm{dist}\ge2\alpha\mathrm{gap}\Rightarrow8\mathrm{gap}<\mathrm{curv}\cdot\mathrm{diam}$. & P\\
+\verb|wave7a_leaf_diff_convex_combination_lower| &
+$0\le k\le K,\ P_2,P_3\ge m\Rightarrow 2Km\le K(P_2+P_3)\pm k(P_2-P_3)$. & 0\\
+\verb|wave7b_multistate_block_induction| &
+$e_0\le t+R,\ e_{n+1}\le c_ne_n+t(1-c_n),\ c_n\le1-\lambda\Rightarrow e_H\le t+R(1-\lambda)^H$. & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -76,7 +80,7 @@ temporary directory and Python interpreter paths. Adjust those paths
 and the Lean wrapper's Lake and Elan paths on relocation. Check 27
 cleans and rebuilds the Lean package. The runner counts missing
 scripts against the total and accepts a check only on exit code zero.
-The complete run returned 32 passes.
+The complete run returned 34 passes.
 
 In the tables, R denotes Python \texttt{Fraction}, S denotes SymPy,
 B denotes exact Bernstein subdivision, and Z denotes Z3
@@ -119,12 +123,14 @@ No. & Subject & Tier & Method & Script\\\midrule
 24 & HF5 \#7 and unbounded $a$ & 2,3 & RSDZ & \verb|verify_sp3_sp4_switching.py|\\
 25 & SP3.3 and twelve digraphs & 2,3 & SBZ & \verb|verify_sp33_down_player_and_nonsc.py|\\
 26 & Cycle and two-phase example & 2,3 & SZ & \verb|verify_sp7_multistate_cycle_sp33.py|\\
-27 & Fifteen declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
+27 & Seventeen declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
 28 & Graph 595, dual and words & 2,3 & RSBZ & \verb|verify_wave4a_dynamic_floor_and_dual.py|\\
 29 & SC 8/9 obstructions \& 694 & 2,3 & RBZ & \verb|verify_wave5_sc8_and_694_dichotomy.py|\\
 30 & 4D cubic dual, kink \& lift & 2,3 & RSZ & \verb|verify_wave5_cubic_kink_and_lift.py|\\
 31 & Chord, diag-cubic \& witness & 2,3 & RSBZ & \verb|verify_wave6b1_cubic_exclusion.py|\\
 32 & Upper-set 595 \& 21/21 694 & 2,3 & RSBZ & \verb|verify_wave6b2_upperset_and_694.py|\\
+33 & All-35 cubic \& collision dual & 2 & RSB & \verb|verify_wave7a_interior_cubic.py|\\
+34 & Retry upper-set \& 60D 595 & 2,3 & RSZ & \verb|verify_wave7b_multistate_upperset.py|\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -154,14 +160,23 @@ and tests for Theorem~\ref{thm:sp33-ext}. Checks 16--17 support
 Theorem~\ref{thm:condA-critP}, and 28 supports
 Theorem~\ref{thm:wave4a-dynfloor}. Check 27 includes the induction of Theorem~\ref{thm:fixed-prefix}, the
 outsider bound of Theorem~\ref{thm:subgame-lift}, the 1D cubic
-identities of Theorem~\ref{thm:cubic-jensen}, and the affine-flatness
-and chord-curvature bounds of Theorem~\ref{thm:singleton-chord}. Checks
+identities of Theorem~\ref{thm:cubic-jensen}, the affine-flatness
+and chord-curvature bounds of Theorem~\ref{thm:singleton-chord}, the
+leaf-difference convex combination of Theorem~\ref{thm:core4-degree4},
+and the multistate block induction of
+Theorem~\ref{thm:multistate-upper-set}. Checks
 29 and 32 certify all $21/21$ residual obstructions (including code
 $694$) and the Graph~$595$ separation for Theorem~\ref{thm:upper-set};
 Check 30 checks the 4D 35-monomial cubic identities, strict-kink example,
 and subgame-lifting separation; Check 31 certifies the Core4 diagonal-cubic
 interval exclusion and mixed-cubic singleton witness of
-Theorem~\ref{thm:singleton-chord}. Check 26 reconstructs 22 support
+Theorem~\ref{thm:singleton-chord}; Check 33 certifies the five exact
+integer sum-of-squares identities ($3{,}500$ equations, $6{,}001$
+positive Gram matrices) and single-collision-jump exclusions of
+Theorems~\ref{thm:core4-degree4} and~\ref{thm:core4-collision-deg4};
+Check 34 certifies the two-phase retry separation and full-dimensional
+$60$-parameter open Graph~$595$ family of
+Theorem~\ref{thm:open-595-family}. Check 26 reconstructs 22 support
 systems for the example following Theorem~\ref{thm:sp71-cycle}.
 The transfers are analytic. Checks 21 and 24 supply the polynomial
 tests in Theorem~\ref{thm:core4-unbounded}. For the dual results,
@@ -193,7 +208,9 @@ perpetual continuation with $\theta^\top E_0\to0$ and
 \end{enumerate}
 \end{problem}
 Polynomial completeness and Corollary~\ref{cor:no-quad-barrier}
-give the first equivalence. Equation~\eqref{eq:frozen-regret} gives
+give the first equivalence (and Theorem~\ref{thm:core4-degree4} already
+pushes the required total degree to at least four on central Core4
+regardless of collision completion). Equation~\eqref{eq:frozen-regret} gives
 sufficiency of the second assertion. Conversely if $D=0$, take
 deterministic words approaching the infimum as public profiles.
 All conditional premiums vanish. The quantifier is existential over

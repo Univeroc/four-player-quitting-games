@@ -54,6 +54,8 @@ def main():
         "wave5_subgame_lifting_outsider_bound",
         "wave6_affine_interior_min_flat",
         "wave6_singleton_chord_curvature_beats_8gap",
+        "wave7a_leaf_diff_convex_combination_lower",
+        "wave7b_multistate_block_induction",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

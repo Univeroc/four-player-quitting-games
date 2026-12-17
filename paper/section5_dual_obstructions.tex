@@ -363,6 +363,98 @@ polynomial identities of \texttt{verify\_\allowbreak wave6b1\_\allowbreak
 cubic\_\allowbreak exclusion.py}.
 \end{proof}
 
+\begin{theorem}[Interior-minimum mixed-cubic exclusion on central Core4;
+degree at least four]\label{thm:core4-degree4}
+For the Core4 singleton family $M_t$ in coordinates
+$v=(t\ones+x)/(1+t)$ on $B=[0,1]^4$ and $U_t=[-t,1]^4$, assume
+$|t-1/2|\le10^{-16}$. No polynomial $H$ of total degree at most three
+(across all $35$ monomials in four variables) can simultaneously satisfy
+the four lower-face singleton inequalities
+$\nabla H(x)\cdot(x-M_t^j)-H(x)\ge0$ ($x\in B$, $x_j=0$), the
+full-cube upper-face normalization $H_j(x)\ge0$ ($x\in U_t$, $x_j=1$),
+and an interior or stationary minimum condition
+$H\ge m=H(x^*)>0$ on $B$, $\nabla H(x^*)=0$, $D^2H(x^*)\succeq0$ for
+any $x^*\in B$. Neither the derivative cap nor any scale bound is
+required. Consequently:
+\begin{enumerate}
+\item Combined with strict interiority of global barrier minimizers
+(Theorem~\ref{thm:smooth-min} and upper normalization), \emph{every}
+normalized polynomial box barrier certificate on central Core4 must have
+\emph{total degree at least four}, for completely arbitrary multi-player
+collision payoffs.
+\item At $t=1/2$, every $C^4$ function satisfying these inequalities
+obeys the quantitative fourth-derivative bound
+\[
+ \sup_{U_{1/2}}\|D_x^4H\|_{\mathrm{op}}>\frac{m}{2000}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By leaf symmetry exchange $c,d$ so that $k=c-d\ge0$ at $x^*=(a,b,c,d)$
+and $z=(c+d)/2$. Introduce the linear map
+$T_k(A,B,Z,R)=(A,B,Z+kR/2,Z-kR/2)$ and $f=H\circ T_k-m$, so that
+$y=(a,b,z,1)$ satisfies $f(y)=0$, $\nabla f(y)=0$, and
+$D^2f(y)\succeq0$ by congruence, without inverting $T_k$. Cover
+$k\in[0,1]$ by five adjacent cells $[k_0,K]$ with endpoints
+$0,1/2,5/8,4/5,9/10,1$ and $\lambda=k_0/2$. Then $(a,b,z)$ lies in the
+tetrahedron with vertices $P_0=(0,0,\lambda)$ and
+$P_i=P_0+(3-2\lambda)e_i$ ($i=1,2,3$), parametrized by barycentric
+coordinates $u\in\Delta_4$. Across each cell, the leaf active PDE rows
+at $Z=R=0$ with $\pm f_R/(2K)$ and upper leaf rows at $Z=1,R=0$ with
+$\pm2f_R/K$ form exact nonnegative combinations of the two leaf
+inequalities (the convex-combination identity is machine-verified in
+Lean~4.14.0).
+
+In \texttt{verify\_\allowbreak wave7a\_\allowbreak interior\_\allowbreak
+cubic.py}, five exact integer sum-of-squares certificates verify, over
+all $20$ degree-three barycentric monomials $u^I$ and all $35$ cubic
+monomials ($3{,}500$ exact rational coefficient identities across the
+five cells), the uniform identity
+\[
+ 0=\eta f(y)+\sum_{i=0}^3 u_i g_i^\top\nabla f(y)
+ +\operatorname{tr}\!\bigl(G\cdot(uu^\top\otimes D^2f(y))\bigr)
+ +\sum_j W_j(u)A_jf,
+\]
+where $G\succ0$ ($16\times16$) and $4\times4$ Gram matrices $G_{jl}\succ0$
+(a total of $6{,}001$ matrices verified positive definite by fraction-free
+Bareiss symmetric elimination) together with strictly positive scalars
+$L_{Ij},\sigma>0$ force $W_j(u)>0$ everywhere on $\Delta_4$. At $x^*$
+the first two terms vanish, the trace term is nonnegative, and every
+active row contributes $\ge m>0$, a contradiction. Explicit exact
+Neumann-series stability on the $35\times35$ basis inverse extends the
+positivity to $|t-1/2|\le10^{-16}$, and subtracting the third Taylor
+polynomial of a $C^4$ function at $x^*$ yields $\|D_x^4H\|_{\mathrm{op}}
+>m/2000$.
+\end{proof}
+
+\begin{theorem}[Single collision-jump degree-$\ge4$ exclusion without
+stationarity]\label{thm:core4-collision-deg4}
+At central Core4 ($t=1/2$), suppose $H$ satisfies the lower-face
+singleton inequalities, upper-face normalization, and $H\ge m>0$ on a
+rectangular box with lower corner $l\le0$ (no interior minimum or
+stationarity assumed). If $l_1\le-1/8$, $l_2\le-1/8$, or
+$l_3,l_4\le-1/8$, then no cubic can satisfy these inequalities, and
+every $C^4$ solution obeys $\sup_{U_{1/2}}\|D_x^4H\|_{\mathrm{op}}$
+strictly above $43m$, $19m$, or $26m$, respectively. Moreover, there
+exists an explicit rational collision completion of central Core4 with
+\emph{no extinction equilibrium} and \emph{no stationary equilibrium}
+(all $15$ nonempty supports excluded by exact rational Bernstein
+subdivision in $17$ boxes) whose all-quit jump $q=(1,1,1,1)$ has
+strictly positive regret $(2,1,2,2)/8$ and hits $B_2=-1/8$, triggering
+the $19m$ exclusion via a single extra floor evaluation.
+\end{theorem}
+\begin{proof}
+Restricting to the symmetric slice $S(a,b,z)=H(a,b,z,z)$ ($20$ cubic
+monomials), \texttt{verify\_\allowbreak wave7a\_\allowbreak
+interior\_\allowbreak cubic.py} exhibits three exact $21$-row Farkas
+duals with strictly positive rational weights annihilating all $20$
+monomials, together with upward-rounded Euclidean Taylor remainder bounds
+certifying the ratios $>43,19,26$. For the explicit completion, strict
+payoff-difference signs exclude every forced-quit extinction profile,
+lone actors fail against designated spectators, and exact tensor
+Bernstein checks close all $11$ multi-player stationary supports.
+\end{proof}
+
 \subsection{Independent words and public information}
 \begin{theorem}[4A.4]\label{thm:indep-word}
 Let $\pi_W$ be the first-exit law of an independent word, including

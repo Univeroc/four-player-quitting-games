@@ -262,6 +262,105 @@ $H_0=-x$ and $Q_0=Kx/(1+x)\le Kx$, so $B=\{0\}$ and
 $\eta=\epsilon/K$ suffice.
 \end{example}
 
+\begin{theorem}[Multistate closed upper-set chains on retry cycles]%
+\label{thm:multistate-upper-set}
+In the $d$-phase retry cycle model of Theorem~\ref{thm:sp71-cycle}, fix
+$\sigma>0$ and phase-indexed chains of closed upper sets
+$K^k=F_0^k\supseteq\cdots\supseteq F_p^k=F^k\ni v^0$ ($k\bmod d$). For
+$y\in F_l^{k+1}$ and $0<\kappa<\sigma/2$, call a pair $(w,q)$ a small
+witness if either $w=y-\delta$ satisfies the one-step perturbation of
+Theorem~\ref{thm:upper-set} with $x=\min_j(y_j-s_j)\le\kappa$ (flag
+$b=0$) or $\|w-y\|_\infty<2\kappa$ ($b>0$), and a large witness if
+$w=y-\delta$ satisfies the perturbation with $x>\kappa$, where $q$ is
+either a regular positive profile with $H_j^k=w_j$ ($j\in T$) and
+$H_j^k<w_j$ ($j\notin T$), or the empty profile $q=0$ when
+$w_j\ge r_j^k(\{j\})$ for all $j$. Assume $B^k(q,y)\in F_{l+1}^k$ for
+every witness at every link $l<p$ (including nonadmissible and empty
+witnesses), and define $\omega_S,\omega_L$ as the $\eta\downarrow0$
+limits of $\sup(\{0\}\cup\{\min_{j\in T}(Q_j^k-s_j)\})$ over admissible
+mixed small and large witnesses with $y\in F^{k+1}$ and $\kappa<\eta$.
+\begin{enumerate}
+\item If $\omega_L=0$, then $d_*^k\le\omega_S$ at every cycle cut $k$.
+In particular, $\omega_S=\omega_L=0$ yields an ordinary uniform Nash
+equilibrium payoff for every initial phase, with uniform block hazard
+$\lambda=\kappa/[\kappa+R(3+2/p_*^2)]$ and $T$-date expected average
+gain at most $t+R(1-\lambda)^H+(2R/T)((L+1)/p_*+d)$ for
+$L\le Hd+d-1$.
+\item This theorem strictly subsumes both Theorem~\ref{thm:upper-set}
+($d=1,p_J=1$) and Theorem~\ref{thm:sp71-cycle}
+($F^k=K^k\cap\{v_b\ge s_b:b\in B_k\}$). Moreover, for any finite public
+all-continue Markov kernel whose recurrent classes are deterministic
+retry cycles satisfying $\omega_S=\omega_L=0$ (and transient states
+either absorbing or retrying with success at least $p_*$), finite
+$M$-visit transient backward induction yields an ordinary uniform
+equilibrium payoff with error at most
+$O(\epsilon+R(\tau_M+(M/p_*+T_0)/T))$, without external stopping
+theorems.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Follow the backward selection and uniform hazard bound of
+Theorem~\ref{thm:sp71-cycle}. In the small branch ($x\le\kappa$),
+restoration bounds $0\le V_j^k-W_j^k\le\delta_j<2\kappa$ keep every
+step inside the small witness class, so link induction gives
+$V^k\in F^k$. In the large branch ($x>\kappa$), let $h$ be the last
+phase maximizing $i$'s solo reward. Prescribing empty play at every
+visit after $h$ leaves $W,V$ unchanged and---crucially via the empty
+witnesses in the link hypothesis---transports $v\in F^a$ successively
+into $F^d,\ldots,F^{h+1}$. Stopping after phase $h$ then lands in
+$V^h\in F^h$, the exact upper set required at the rotated cut $h$, while
+replacing $\kappa$ by $3\alpha$ preserves the perturbation box and gives
+the vanishing surplus bound via $\omega_L=0$. The block contraction
+$e_{m+1}\le c_m e_m+t(1-c_m)$ with $c_m\le1-\lambda$ iterates to
+$t+R(1-\lambda)^H$ (machine-verified in Lean~4.14.0), and the
+finite-horizon and transient-kernel coupling bounds follow directly from
+the timeout probability $\tau_M\to0$.
+\end{proof}
+
+\begin{theorem}[Three-way two-phase separation and full-dimensional open
+Graph~595 family]\label{thm:open-595-family}
+Let $M$ be the explicit $16\times4$ rational center table certified in
+\textup{\texttt{verify\_\allowbreak wave7b\_\allowbreak multistate\_\allowbreak
+upperset.py}} (with solo benchmark $s=v^0=0$, residual digraph code
+$595$, and mutual positive pair bonus on $\{0,2\}$).
+\begin{enumerate}
+\item \emph{Two-phase retry separation.} Scaling $M$ by
+$(A_1,A_2)=(1,26/25)$ with entry $(7,1)$ set to $10-2(A_k-1)$ and retry
+probabilities $p_J^k=\beta_k^{|J|}$ ($\beta_1=1/2$, $\beta_2=1/3$,
+$p_*=1/81$) yields a four-player two-phase game in which every player
+has $m_i(k)<0$, both Theorem~\ref{thm:sp71-cycle} and every
+phase-dependent rectangular chain retain admissible bonus at least
+$79/10000$, yet Theorem~\ref{thm:multistate-upper-set} with
+$F^k=K^k\cap\{\max(v_0,v_1)\ge-\theta_k\}$
+($\theta_1=1/1000$, $\theta_2=1/500$, $\sigma=1/100$) proves ordinary
+uniform equilibrium existence.
+\item \emph{Full-dimensional open single-state family.} For arbitrary
+solo translations $s\in\R^4$ and every independent perturbation of all
+$60$ remaining normalized payoff entries within strict radius $10^{-6}$
+of $M$, the resulting four-player game lies in residual graph~$595$,
+has $m_i<s_i$ for all four players, defeats Condition~(A), acyclic
+collision criteria, Theorem~\ref{thm:sp33-ext}, and every rectangular
+chain of Theorem~\ref{thm:wave4a-dynfloor} (retaining bonus above
+$79/10000$), yet satisfies $d_*=0$ by Theorem~\ref{thm:upper-set} with
+$F=K\cap\{\max(v_0-s_0,v_1-s_1)\ge-1/1000\}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In effective odds $y=\beta_k z$ (with $\beta=1,A=1$ in part~(2)),
+retry cancellation reduces both phases to scaled single-state tables
+(verified symbolically). Across the entire closed $60$-dimensional
+perturbation box, exact rational interval arithmetic certifies
+$\max(Q_0,Q_1)\ge-1.04(0.000101)>-1/1000$ on all profiles (including
+empty play, where $Q_0=Q_1=0$), establishing global invariance of $F^k$.
+Simultaneously, native Z3 \texttt{QF\_NRA} and rational interval checks
+show that player~$3$ cannot enter an admissible support, pairs fail on
+sign or determinant, and on $\{0,1,2\}$ admissibility forces
+$c>0.0495$ and $H_0,H_1<-0.02$, contradicting the disjunctive floor
+with $\sigma=1/100$. Three explicit regular pairs force every
+rectangular floor below $(-0.09,-0.24,-0.108,0)$, above which the
+admissible triple $(1/4,1/100,1/10,0)$ preserves bonus $>79/10000$.
+\end{proof}
+
 \subsection{Changing the support of a return}
 
 For a switching player write $D_i$ for continuation minus quitting,

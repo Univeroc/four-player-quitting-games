@@ -54,9 +54,14 @@ to the full $n$-player game under outsider deterrence, while
 Theorem~\ref{thm:fixed-prefix} shows precisely when a bounded number of
 initial rounds before stationary play suffices.
 Section~4 extends the construction to deterministic cycles with retry
-(Theorem~\ref{thm:sp71-cycle}), analyzes local changes of mixing support
-(Lemma~\ref{thm:sp41-switch}), and treats a four-player family with
-unbounded bonuses (Theorem~\ref{thm:core4-unbounded}).
+(Theorem~\ref{thm:sp71-cycle}) and lifts closed upper-set chains to
+phase-indexed retry cycles and finite transient-to-cycle Markov kernels
+(Theorem~\ref{thm:multistate-upper-set}), yielding a three-way two-phase
+separation and a full-dimensional $60$-parameter open existence family on
+residual graph~$595$ (Theorem~\ref{thm:open-595-family}), before analyzing
+local changes of mixing support (Lemma~\ref{thm:sp41-switch}) and a
+four-player family with unbounded bonuses
+(Theorem~\ref{thm:core4-unbounded}).
 
 \paragraph{Limits of obstruction arguments.}
 Section~5 studies smooth lower bounds on regret.
@@ -70,8 +75,17 @@ Theorem~\ref{thm:singleton-chord} sharpens negative curvature along an
 explicit singleton-hull chord (excluding all disconnected additive
 partitions, multiaffine polynomials, submodular negative-cubic barriers,
 and diagonal cubics on a Core4 interval, while a rational mixed cubic
-passes every finite singleton Bellman cut and is defeated only by a
-collision). The minimum total variation distance from an independent
+passes every finite singleton Bellman cut on lower-face minima and is
+defeated only by a collision). Theorem~\ref{thm:core4-degree4} resolves
+the interior-minimum mixed-cubic question on central Core4
+($|t-1/2|\le10^{-16}$): five exact sum-of-squares identities exclude
+every $35$-monomial cubic with an interior minimum under the upper-face
+normalization, forcing total degree at least four for every normalized
+polynomial certificate regardless of collision completion, while
+Theorem~\ref{thm:core4-collision-deg4} shows that a single collision jump
+yields degree-$\ge4$ and quantitative fourth-derivative bounds without
+stationarity on a zero-extinction, zero-stationary Core4 completion.
+The minimum total variation distance from an independent
 word to a fair lottery between two disjoint pairs is $\sqrt{2}-1$
 (Theorem~\ref{thm:indep-word}). Proposition~\ref{prop:nonstraddling}
 derandomizes non-straddling public profiles, whereas a symmetric
