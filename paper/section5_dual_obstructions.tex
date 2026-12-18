@@ -598,6 +598,100 @@ while $50000(c-d)^2$ dominates the residual leaf derivatives on $B$.
 (The full-cube unnormalized problem near the origin remains open.)
 \end{proof}
 
+\begin{theorem}[Kal'tsit Theorem VI: Universal all-$n$ conical-ray
+unnormalized cubic exclusion and $C^4$ bound across all $21/21$ residual
+classes]\label{thm:kaltsit-6}
+Let $n\ge2$, let $M\in\R^{n\times n}$ be any solo-centered singleton
+matrix ($M_{ii}=0$), and let $B=[0,1]^n$. Suppose $H\in C^4(B)$ satisfies
+\emph{only} the unnormalized inequalities---with \emph{no} upper-face
+condition~(U), \emph{no} derivative cap, \emph{no} evaluation outside
+$[0,1]^n$, and \emph{no} collision inequality: $H(x)\ge m=H(x^*)>0$ on
+$B$ with $\nabla H(x^*)=0$ and $D^2H(x^*)\succeq0$ at $x^*\in B$,
+together with the lower-face singleton inequalities
+$(A_j H)(z)=(z-M^j)\cdot\nabla H(z)-H(z)\ge0$ ($j\in S$) at a
+\emph{single} boundary point $z\in B$ with $z_S=0$ ($\varnothing\ne
+S\subseteq N$). Write $h(t)=H(z+t(x^*-z))$. Whenever $p\in\Delta(S)$ and
+$\alpha>0$ satisfy $Mp-z=\alpha(x^*-z)$:
+\begin{enumerate}
+\item \emph{Conical-ray exclusion ($0<\alpha\le1/3$).} One has the exact
+identity
+\[
+\begin{aligned}
+ &\sum_{j\in S}p_j(A_j H)(z)+(1-3\alpha)(H(z)-m)
+ +\frac{\alpha}{2}(x^*-z)^\top D^2H(x^*)(x^*-z)\\
+ &\qquad=-m+\frac{\alpha}{2}\int_0^1 t^2(1-t)\,h^{(4)}(t)\,dt.
+\end{aligned}
+\]
+Hence \emph{no} polynomial of total degree at most three satisfies these
+unnormalized inequalities at $x^*$, and every $C^4(B)$ solution obeys
+\[
+ \sup_{x\in[z,x^*]}\|D^4H(x)\|_{\mathrm{op}}
+ \ge\frac{24\,m}{\alpha\|x^*-z\|_2^4}.
+\]
+\item \emph{Extended ray exclusion ($1/3<\alpha\le T/(2T+1)$).} If
+$T>1$ satisfies $z+T(x^*-z)\in B$, then the nonnegative piecewise kernel
+$K_1(u)=u^2(3\alpha-u)/6$ on $[0,1]$ and
+$K_2(u)=(3\alpha-1)(T-u)^3/(6(T-1)^3)$ on $[1,T]$ yields
+\[
+ \begin{aligned}
+  &\sum_{j\in S}p_j(A_j H)(z)
+  +\frac{3\alpha-1}{(T-1)^3}\bigl(H(z+T(x^*-z))-m\bigr)\\
+  &\quad+\frac{T-(2T+1)\alpha}{2(T-1)}(x^*-z)^\top D^2H(x^*)(x^*-z)\\
+  &\qquad=-m+\int_0^1 K_1(u)\,h^{(4)}(u)\,du
+  +\int_1^T K_2(u)\,h^{(4)}(u)\,du,
+ \end{aligned}
+\]
+again excluding all cubics and forcing
+\[
+ \sup_{t\in[0,T]}\|D^4H(z+t(x^*-z))\|_{\mathrm{op}}
+ \ge\frac{24\,m}{\bigl((3\alpha-1)T+\alpha\bigr)\|x^*-z\|_2^4}.
+\]
+\item \emph{Universal $R_0$ consequence, Core4 inverse-positivity, and
+all $21/21$ residual classes.} For every $n\ge2$ and every $M\in R_0$
+with $\deg(-M)\ne0$, LCP degree theory supplies $p\in\Delta(N)$ with
+$Mp>0$, excluding a full-dimensional conical region of $B$ regardless of
+collisions. On central Core4 ($M_{625}$),
+\[
+ M_{625}^{-1}=\begin{pmatrix}2&3&2&2\\3&4&2&2\\1&2&2&0\\1&2&0&2\end{pmatrix}\ge0,
+\]
+so taking $z=0$ excludes all unnormalized cubics across
+$7a+11b+6c+6d\ge3$ ($99.85\%$ of $[0,1]^4$, with
+$\sup\|D^4H\|_{\mathrm{op}}\ge 9m/2$ everywhere and $\ge 45{,}000m$ at
+$x^*=(1/10)^4$) and $7a+11b+6c+6d\ge 2+\max_i x^*_i$ ($>99.98\%$ of
+$[0,1]^4$), persisting across a full $12$-parameter open neighborhood of
+$M_{625}$ on any compact interior cone. Moreover, across \emph{all
+$21/21$ certified residual digraph classes} (all $12$ non-SC and all $9$
+SC classes), exact rational verification confirms $\det(M)>0$, $Mp>0$,
+and $\max_i(Mp)_i\le1/3$, certifying unnormalized degree-$\ge4$ and
+explicit $C^4$ lower bounds (minimum $>41.5m$) on every residual class.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Expanding $h(t)=H(z+t(x^*-z))$ about $t=1$ with $h(1)=m$, $h'(1)=0$, and
+$h''(1)=(x^*-z)^\top D^2H(x^*)(x^*-z)\ge0$ gives
+$h(0)=m+\tfrac12 h''(1)-\tfrac16 h'''(1)+\tfrac16\int_0^1 u^3 h^{(4)}(u)\,du$,
+$h'(0)=-h''(1)+\tfrac12 h'''(1)-\tfrac12\int_0^1 u^2 h^{(4)}(u)\,du$, and
+$h(T)=m+\tfrac12(T-1)^2h''(1)+\tfrac16(T-1)^3h'''(1)+\tfrac16\int_1^T(T-u)^3h^{(4)}(u)\,du$.
+Since $\sum_{j\in S}p_j(A_j H)(z)=(z-Mp)\cdot\nabla H(z)-H(z)=-\alpha h'(0)-h(0)$,
+direct cancellation of $h''(1)$ and $h'''(1)$ yields the exact identities
+in parts~(1) and~(2) (the cubic algebraic contradiction is
+machine-verified with zero axioms in Lean~4.14.0, and the exact integral
+constants $\int_0^1\frac{\alpha}{2}t^2(1-t)\,dt=\alpha/24$ and
+$\int_0^1K_1+\int_1^T K_2=((3\alpha-1)T+\alpha)/24$ are verified
+symbolically in \texttt{verify\_\allowbreak wave13\_\allowbreak
+kaltsit6\_\allowbreak 7.py}). Because all three summands on the left are
+nonnegative, $m$ is bounded above by the nonnegative integral remainder
+times $\sup\|h^{(4)}\|\le\|x^*-z\|_2^4\sup\|D^4H\|_{\mathrm{op}}$. For
+part~(3), when $M\in R_0$ and $\deg(-M)\ne0$, the LCP $x\ge0$,
+$Mx-\ones\ge0$, $x^\top(Mx-\ones)=0$ has a nonzero solution $x$, so
+$p=x/\sum_jx_j\in\Delta(N)$ satisfies $Mp>0$. Exact rational arithmetic
+in \texttt{verify\_\allowbreak wave13\_\allowbreak kaltsit6\_\allowbreak
+7.py} confirms $M_{625}^{-1}\ge0$, the Core4 $45{,}000m$ bound, and
+exact rational witnesses with $\max_i(Mp)_i\le1/3$ across all $21/21$
+certified residual matrices (minimum witness bound $41.54m$, and
+entrywise inverse-positivity on classes~$625$, $660$, and~$597$).
+\end{proof}
+
 \subsection{Independent words and public information}
 \begin{theorem}[4A.4]\label{thm:indep-word}
 Let $\pi_W$ be the first-exit law of an independent word, including

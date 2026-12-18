@@ -1,5 +1,5 @@
 """Master Reproducible Verification Runner for Four-Player and General Quitting Games.
-Runs all 41 Tier 1 (Lean 4.14.0), Tier 2 (Exact Rational / SymPy / Bernstein), and
+Runs all 42 Tier 1 (Lean 4.14.0), Tier 2 (Exact Rational / SymPy / Bernstein), and
 Tier 3 (Z3 SMT / Outward-Rounded Interval Arithmetic) certification scripts in sequence.
 """
 import os
@@ -38,7 +38,7 @@ CHECKS = [
     ("24. Wave 2: HF5 #7 71D Interval Return (8/8) & Unbounded-a Bridge",   "verify_sp3_sp4_switching.py"),
     ("25. Wave 3: SP3.3 Multi-Down-Player (U) & 12 Non-SC Exact Audit",     "verify_sp33_down_player_and_nonsc.py"),
     ("26. Wave 4B: SP7.1 Multistate Cycle SP3.3 Lift (22 supports + Z3)",   "verify_sp7_multistate_cycle_sp33.py"),
-    ("27. Lean 4.14.0 Kernel Formalization (24/24 Core Theorems, 0 sorry)", "verify_lean4_quitting_4p.py"),
+    ("27. Lean 4.14.0 Kernel Formalization (26/26 Core Theorems, 0 sorry)", "verify_lean4_quitting_4p.py"),
     ("28. Wave 4A: Dynamic-Floor SP3.3, Quadratic Dual & Word Bound (Z3)",  "verify_wave4a_dynamic_floor_and_dual.py"),
     ("29. Wave 5: SC Residual Obstructions (20/21) & Graph 694 Dichotomy",  "verify_wave5_sc8_and_694_dichotomy.py"),
     ("30. Wave 5: 4D Cubic Dual, Strict-Kink Sunspot & Subgame Lifting",    "verify_wave5_cubic_kink_and_lift.py"),
@@ -53,6 +53,7 @@ CHECKS = [
     ("39. Wave 10B: Unnormalized NO-(U) Core4 Cubic Exclusion (50 Cells)",  "verify_wave10b_unnormalized_cubic.py"),
     ("40. Kal'tsit Theorems I-II (Wave 11: Rounding, 2D Obstruction, 13-Class)", "verify_wave11_task3.py"),
     ("41. Kal'tsit Theorems III-V (Wave 12: Hybrid 625 Open & Neg-Cut 625/660)", "verify_wave12_hybrid_jump_drift.py"),
+    ("42. Kal'tsit Theorems VI-VII (Wave 13: All-21 Ray C^4 & 60D Neg-Cut)",    "verify_wave13_kaltsit6_7.py"),
 ]
 
 def main():
@@ -64,7 +65,7 @@ def main():
     t_all = time.time()
     passed = 0
     print("=" * 88)
-    print("FOUR-PLAYER & GENERAL QUITTING GAMES — MASTER CERTIFICATION SUITE (41 CHECKS)")
+    print("FOUR-PLAYER & GENERAL QUITTING GAMES — MASTER CERTIFICATION SUITE (42 CHECKS)")
     print("=" * 88)
     for label, script in selected:
         path = DIR / script

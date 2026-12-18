@@ -1798,6 +1798,129 @@ theorem kaltsit_theorem_III_hybrid_cycle_contraction
   rw [hre] at hstep1
   exact OrderedField.le_trans hG hstep1
 
+/- =========================================================================
+   THEOREM 25 (Kal'tsit Theorem VI — Wave 13 Universal Conical-Ray Cubic Obstruction):
+   Over any ordered field K, for a 1D cubic section h(t) = m + c2*(1-t)^2 + c3*(1-t)^3
+   along [z, x*] with m > 0, c2 >= 0 (from D^2 H(x*) >= 0), h(0) = m + c2 + c3 >= m,
+   and 0 <= alpha <= 1/3, the weighted lower-face inequality at the single point z,
+     -alpha * h'(0) - h(0) >= 0   (where h'(0) = -(2*c2 + 3*c3)),
+   is algebraically impossible:
+     (-alpha * h'(0) - h(0)) + (1 - 3*alpha) * (h(0) - m) + alpha * c2 = -m < 0.
+   ========================================================================= -/
+theorem kaltsit_theorem_VI_conical_ray_cubic_obstruction
+    (m c2 c3 alpha : K)
+    (hm : 𝟎 < m)
+    (halpha0 : 𝟎 ≤ alpha)
+    (halpha3 : (𝟏 + 𝟏 + 𝟏) * alpha ≤ 𝟏)
+    (hc2 : 𝟎 ≤ c2)
+    (hh0 : 𝟎 ≤ c2 + c3)
+    (hA : 𝟎 ≤ alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3) - (m + c2 + c3)) :
+    False := by
+  have h1m3a : 𝟎 ≤ 𝟏 - (𝟏 + 𝟏 + 𝟏) * alpha := sub_nonneg_of_le halpha3
+  have ht2 : 𝟎 ≤ (𝟏 - (𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3) := OrderedField.mul_nonneg h1m3a hh0
+  have ht3 : 𝟎 ≤ alpha * c2 := OrderedField.mul_nonneg halpha0 hc2
+  have h12 : 𝟎 ≤ (alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3) - (m + c2 + c3))
+                 + (𝟏 - (𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3) := by
+    have := add_le_add hA ht2
+    rwa [zero_add] at this
+  have hlhs_nn : 𝟎 ≤ (alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3) - (m + c2 + c3))
+                     + (𝟏 - (𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3) + alpha * c2 := by
+    have := add_le_add h12 ht3
+    rwa [zero_add] at this
+  have hid : (alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3) - (m + c2 + c3))
+             + (𝟏 - (𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3) + alpha * c2 = -m := by
+    have h2 : alpha * ((𝟏 + 𝟏) * c2) + alpha * c2 = ((𝟏 + 𝟏 + 𝟏) * alpha) * c2 := by
+      have hc1 : alpha * c2 = alpha * (𝟏 * c2) := by rw [one_mul]
+      rw [hc1, ← OrderedField.left_distrib, ← right_distrib,
+          OrderedField.mul_comm alpha ((𝟏 + 𝟏 + 𝟏) * c2),
+          OrderedField.mul_assoc, OrderedField.mul_comm c2 alpha,
+          ← OrderedField.mul_assoc]
+    have h3 : alpha * ((𝟏 + 𝟏 + 𝟏) * c3) = ((𝟏 + 𝟏 + 𝟏) * alpha) * c3 := by
+      rw [OrderedField.mul_comm alpha ((𝟏 + 𝟏 + 𝟏) * c3),
+          OrderedField.mul_assoc, OrderedField.mul_comm c3 alpha,
+          ← OrderedField.mul_assoc]
+    have h1 : alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3) + alpha * c2
+            = ((𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3) := by
+      rw [OrderedField.left_distrib, OrderedField.add_comm (alpha * ((𝟏 + 𝟏) * c2)) (alpha * ((𝟏 + 𝟏 + 𝟏) * c3)),
+          OrderedField.add_assoc, OrderedField.add_comm (alpha * ((𝟏 + 𝟏) * c2)) (alpha * c2),
+          OrderedField.add_comm (alpha * c2) (alpha * ((𝟏 + 𝟏) * c2)),
+          h2, h3, OrderedField.add_comm (((𝟏 + 𝟏 + 𝟏) * alpha) * c3) (((𝟏 + 𝟏 + 𝟏) * alpha) * c2),
+          ← OrderedField.left_distrib]
+    have hsub1 : (𝟏 - (𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3)
+               = (c2 + c3) - ((𝟏 + 𝟏 + 𝟏) * alpha) * (c2 + c3) := by
+      rw [sub_mul, one_mul]
+    have hYm : ∀ a b : K, b + -(a + b) = -a := by
+      intro a b
+      have h0 : a + (b + -(a + b)) = 𝟎 := by
+        rw [← OrderedField.add_assoc, OrderedField.add_comm (a + b) (-(a + b)), neg_add]
+      have h1' : -a + (a + (b + -(a + b))) = -a + 𝟎 := congrArg (fun u => -a + u) h0
+      rw [← OrderedField.add_assoc, neg_add, zero_add, OrderedField.add_zero] at h1'
+      exact h1'
+    let X := alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3)
+    let Y := c2 + c3
+    let Z := ((𝟏 + 𝟏 + 𝟏) * alpha) * Y
+    have hXY : X + alpha * c2 = Z := h1
+    rw [hsub1, OrderedField.add_assoc m c2 c3]
+    change (X - (m + Y)) + (Y - Z) + alpha * c2 = -m
+    rw [OrderedField.sub_eq_add_neg X (m + Y),
+        OrderedField.sub_eq_add_neg Y Z,
+        OrderedField.add_assoc (X + -(m + Y)) (Y + -Z) (alpha * c2),
+        OrderedField.add_comm (Y + -Z) (alpha * c2),
+        ← OrderedField.add_assoc (X + -(m + Y)) (alpha * c2) (Y + -Z),
+        OrderedField.add_assoc X (-(m + Y)) (alpha * c2),
+        OrderedField.add_comm (-(m + Y)) (alpha * c2),
+        ← OrderedField.add_assoc X (alpha * c2) (-(m + Y)),
+        hXY,
+        OrderedField.add_assoc Z (-(m + Y)) (Y + -Z),
+        OrderedField.add_comm (-(m + Y)) (Y + -Z),
+        ← OrderedField.add_assoc Z (Y + -Z) (-(m + Y)),
+        OrderedField.add_comm Y (-Z),
+        ← OrderedField.add_assoc Z (-Z) Y,
+        OrderedField.add_comm Z (-Z), neg_add, zero_add,
+        hYm m Y]
+  rw [hid] at hlhs_nn
+  have hml : m ≤ 𝟎 := by
+    have := OrderedField.add_le_add_left hlhs_nn m
+    rw [OrderedField.add_zero, OrderedField.add_comm m (-m), neg_add] at this
+    exact this
+  exact not_le_of_lt hm hml
+
+/- =========================================================================
+   THEOREM 26 (Kal'tsit Theorem VII — Wave 13 Negative-Region Viability Bound):
+   For any backward-viable chain in a compact negative region with uniform
+   opponent survival d_t <= 1 - rho0 (rho0 <= 1) and nonnegative
+   gaps obeying G_0 <= R + R and G_{t+1} <= d_t * G_t:
+     G_H <= (R + R) * (1 - rho0)^H   for all H : Nat.
+   ========================================================================= -/
+theorem kaltsit_theorem_VII_negative_region_viability_bound
+    (G d : Nat → K) (rho0 R : K)
+    (hrho1 : rho0 ≤ 𝟏)
+    (hd_hi : ∀ t : Nat, d t ≤ 𝟏 - rho0)
+    (hGnn : ∀ t : Nat, 𝟎 ≤ G t)
+    (hG0 : G 0 ≤ R + R)
+    (hstep : ∀ t : Nat, G (t + 1) ≤ d t * G t) :
+    ∀ H : Nat, G H ≤ (R + R) * kpow (𝟏 - rho0) H := by
+  intro H
+  induction H with
+  | zero =>
+    unfold kpow
+    rw [OrderedField.mul_comm (R + R) 𝟏, one_mul]
+    exact hG0
+  | succ k ih =>
+    unfold kpow
+    have h1mr : 𝟎 ≤ 𝟏 - rho0 := sub_nonneg_of_le hrho1
+    have h1 : G (k + 1) ≤ d k * G k := hstep k
+    have h2 : d k * G k ≤ (𝟏 - rho0) * G k :=
+      mul_le_mul_of_nonneg_right (hd_hi k) (hGnn k)
+    have h3 : (𝟏 - rho0) * G k ≤ (𝟏 - rho0) * ((R + R) * kpow (𝟏 - rho0) k) :=
+      mul_le_mul_of_nonneg_left ih h1mr
+    have h4 : (𝟏 - rho0) * ((R + R) * kpow (𝟏 - rho0) k)
+            = (R + R) * ((𝟏 - rho0) * kpow (𝟏 - rho0) k) := by
+      rw [← OrderedField.mul_assoc, OrderedField.mul_comm (𝟏 - rho0) (R + R),
+          OrderedField.mul_assoc]
+    rw [h4] at h3
+    exact OrderedField.le_trans (OrderedField.le_trans h1 h2) h3
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1825,5 +1948,7 @@ end OrderedFieldLemmas
 #print axioms wave10b_unnormalized_taylor_ratio_bound
 #print axioms kaltsit_theorem_I_secant_prefix_bound
 #print axioms kaltsit_theorem_III_hybrid_cycle_contraction
+#print axioms kaltsit_theorem_VI_conical_ray_cubic_obstruction
+#print axioms kaltsit_theorem_VII_negative_region_viability_bound
 
 end Quitting4P

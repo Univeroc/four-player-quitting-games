@@ -1,6 +1,6 @@
 # Uniform Approximate Equilibria in Four-Player and General Quitting Games
 
-**Preprint, Lean 4.14.0 Kernel Formalization, and 41-Check Machine-Verification Suite**
+**Preprint, Lean 4.14.0 Kernel Formalization, and 42-Check Machine-Verification Suite**
 
 Companion repository to the working preprint:
 
@@ -24,6 +24,7 @@ Companion repository to the working preprint:
    - **Kal'tsit Theorem III (`thm:kaltsit-3`, All-$n$ Hybrid Jump-Drift Closure & Full-Dimensional Existence)**: Establishes horizon-independent contraction $G \le R\varepsilon + Rc_*^m + R\rho^m \le R\varepsilon + 2R\rho^m \to 0 \implies d_* = 0$ for arbitrary hybrid cycles of Nash jumps and continuous drift arcs, exact drift & collision-payoff projection (1-scalar reduction on `660`), and full-dimensional nonzero-degree ($\pm 1$) existence across **every strict singleton class (all 218 classes)** for every jump support of size $k \ge 3$.
    - **Kal'tsit Theorem IV (`thm:kaltsit-4`, 60D Core4 Hybrid Witness Defeating All Prior Criteria)**: Flagship rational `Core4` (Graph~$625$) hybrid witness `GOOD` (jump $q=(1/5,2/3,2/9,0)$ + 3 pure drift legs `1, 2, 0`) and centered $60$-dimensional open ball of radius $10^{-12}$ simultaneously defeating extinction (`4x` Z3 `UNSAT`), stationary equilibrium (`381` Bernstein nodes), expanding drift, Subgame Lifting, Condition `(A)`, static SP3.3, all rectangular chains, **even the general compatible closed upper-set criterion (`thm:upper-set`)**, every polyhedral half-space (`thm:polyhedral-halfspace`), and all complementary alternating-pair schedules.
    - **Kal'tsit Theorem V (`thm:kaltsit-5`, Negative-Continuation Adjacent-Macroscopic-Jump Necessity on `625` & `660`)**: Certified zero-extinction (`4x` Z3 `UNSAT` each), zero-stationary (`195` & `381` Bernstein nodes), zero-drift tables `B625` and `B660` where NO simultaneous Nash jump connects two nonnegative continuations, proving every sufficiently good finite independent word must traverse a uniformly negative continuation ($u_i \le -\delta < 0$) between two adjacent macroscopic actions within bounded survival time (yet both tables admit exact adjacent two-jump equilibria, $d_* = 0$).
+   - **Kal'tsit Theorem VII (`thm:kaltsit-7`, All-$n$ Negative-Region Signed-Graph Viability & 60D Open Negative-Cut Balls on `625` & `660`)**: Overcomes the negative-cut barrier by establishing an all-$n$ (and multistate) backward-viability existence theorem on compact regions avoiding $Q_+$ and lone-actor equilibria under no-extinction (no upper-set monotonicity, no perturbation, no periodicity, exponential rate $G(W_H) \le 2R(1-\rho_0)^H \to 0$), and upgrades both `B625` and `B660` to full-dimensional **$60$-parameter open balls ($\varepsilon = 10^{-8}$)** where negative-cut necessity and strict signed-parallelepiped contraction ($\|P^{-1}DF_2P\|_\infty \le 0.7596$ / $0.9163 < 1$, two-step opponent survival $\le 0.1260 < 1$) hold simultaneously.
    - **Small-Coalition Subgame Lifting (`thm:subgame-lift`)**: Lifts any solvable subcoalition $S \subsetneq N$ (in particular $|S| \le 3$) to $d_*(\Gamma) = 0$ under outsider deterrence, regardless of internal collisions.
    - **Multistate Retry-Cycle Upper-Set & Polyhedral Lifts (`thm:sp71-cycle`, `thm:multistate-upper-set`, `thm:multistate-polyhedral`)**: Lifts closed upper-set chains and multiplicative-retry polyhedral half-space criteria (via exact convex decomposition $Q_i^k(q,y_i)=\alpha_i^k(q)R_i^{k,\mathrm{abs}}(\tilde q^k)+(1-\alpha_i^k(q))y_i$ and automatic empty-visit upper-set invariance) to $d$-phase deterministic retry cycles and finite transient-to-cycle Markov kernels without external stopping theorems, strictly separated from static and rectangular phase chains on a two-phase retry game (`thm:open-595-family`).
    - **Fixed-Prefix Criterion (`thm:fixed-prefix`)**, **Schur-Complement Local Support-Switching Lemma (`thm:sp41-switch`)**, **Core4 Unbounded-$a$ Bridge (`thm:core4-unbounded`)**, **`HF5` 8/8 Closure**, and outward-rounded corner-homoclinic returns.
@@ -31,6 +32,7 @@ Companion repository to the working preprint:
 3. **Smooth Dual Obstructions & Independent-Word Limits (Section 5)**
    - **Public-Signal Curvature Budget & Quadratic Barrier Exclusion (`thm:curvature-budget`, `cor:no-quad-barrier`)**: Every smooth box regret barrier $F = \theta^\top v - P$ obeys $4\gamma \le \inf_y \max_{x \in Y}(x-y)^\top M(x-y)$, forcing $\max_K[-\lambda_{\min}(D^2 F)]_+ \ge 4\gamma$ ($n=4$) and excluding **all** completeness-preserving normalized quadratic polynomial barrier certificates for four players (every normalized certificate has total degree $\ge 3$).
    - **Exact Cubic Jensen--Hessian Identity & Singleton-Hull Chord Theorem (`thm:cubic-jensen`, `thm:singleton-chord`)**: Exact $1/3$-point cubic Hessian formula, singleton-hull chord curvature beating $8m/n$ without sunspots, exclusions of all disconnected additive partitions, multiaffine polynomials, submodular negative-cubic barriers, and quadratic-plus-diagonal-cubic barriers on a Core4 interval ($497/1000 \le t \le 512/1000$), plus an exact rational mixed cubic passing every finite singleton Bellman cut on lower-face minima.
+   - **Kal'tsit Theorem VI (`thm:kaltsit-6`, Universal All-$n$ Conical-Ray Unnormalized Cubic Exclusion & $C^4$ Bound Across ALL `21/21` Residual Classes)**: A **3-line pure analytic identity** using ONLY a single boundary point $z$ ($z_S = 0$, zero upper-face normalization `(U)`, zero negative coordinates, zero collisions) excludes every unnormalized cubic and forces explicit closed-form $C^4$ bounds whenever $Mp - z = \alpha(x^* - z)$ for $0 < \alpha \le 1/3$ ($\sup_{[z, x^*]}\|D^4 H\|_{\mathrm{op}} \ge 24m/(\alpha\|x^*-z\|_2^4)$) or $1/3 < \alpha \le T/(2T+1)$ (nonnegative piecewise kernel, exact constant $((3\alpha-1)T+\alpha)/24$). On central Core4 ($M_{625}^{-1} \ge 0$), this immediately covers $7a+11b+6c+6d \ge 3$ ($99.85\%$ of $[0,1]^4$, $\ge 45{,}000\,m$ at $(1/10)^4$) and $7a+11b+6c+6d \ge 2+\max_i x^*_i$ ($>99.98\%$). Exact rational verification confirms $\det(M) > 0$, $Mp > 0$, and $\max_i(Mp)_i \le 1/3$ across **all `21/21` certified residual digraph classes** (minimum witness bound $> 41.54\,m$).
    - **Degree-$\ge 4$ Barrier Obstructions Across Three Strongly Connected Residual Classes (`thm:core4-degree4`, `thm:core4-collision-deg4`, `thm:sc670-bare-deg4`, `thm:sc755-jump-deg4`)**:
      - *Central Core4 (Graph~$625$, $|t-1/2|\le 10^{-16}$)*: five exact integer SOS certificates (`3,500` rational equations, `6,001` positive-definite Gram matrices) exclude **every** $35$-monomial cubic with an interior/stationary minimum under lower-face singleton PDEs and upper-face normalization (forcing total degree $\ge 4$ regardless of collision completion, $\sup\|D_x^4 H\|_{\mathrm{op}} > m/2000$), complemented by single-collision-jump exclusions ($\|D^4 H\|_{\mathrm{op}} > 43m, 19m, 26m$) without stationarity.
      - *Unnormalized Core4 (`NO (U)`, Pure $B=[0,1]^4$, `thm:core4-unnorm-deg4`)*: removing upper-face normalization `(U)`, derivative caps, and all negative-coordinate evaluations entirely on central Core4 ($|t-1/2|\le 10^{-14}$), **50 exact integer tetrahedral SOS certificates** (`398` cube rows, `35,000` polynomial identities, pure integer arithmetic) exclude all cubics with stationary minima on $[1/4,1]^4$, $\{a+b+(c+d)/2 \ge 11/8\}$, and six boundary-reaching boxes with **$\sup_B \|D_x^4 H\|_{\mathrm{op}} > m/10$** (`200x` sharper than Wave 7A), paired with an explicit homogeneous cubic obstruction at the origin.
@@ -47,8 +49,8 @@ Companion repository to the working preprint:
 ## Repository Structure
 
 - [`paper/`](paper/) — Self-contained pure-ASCII arXiv-ready LaTeX source (`main.tex`, Sections 1–6, `references.bib`) and compiled PDF ([`paper/main.pdf`](paper/main.pdf)).
-- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **24/24** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
-- [`verification/`](verification/) — Reproducible **41-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
+- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **26/26** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
+- [`verification/`](verification/) — Reproducible **42-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
 
 ---
 
@@ -59,7 +61,7 @@ Companion repository to the working preprint:
 pip install -r requirements.txt
 ```
 
-### 2. Lean 4.14.0 Kernel Formalization (24/24 Theorems, 0 `sorry`)
+### 2. Lean 4.14.0 Kernel Formalization (26/26 Theorems, 0 `sorry`)
 Requires [Lean 4.14.0](https://github.com/leanprover/elan) (`lake` on `PATH` or `ELAN_HOME` set):
 ```bash
 cd lean4
@@ -70,12 +72,12 @@ Or via the wrapper:
 python verification/verify_lean4_quitting_4p.py
 ```
 
-### 3. Master 41-Check Certification Suite
+### 3. Master 42-Check Certification Suite
 ```bash
-# Run all 41 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
+# Run all 42 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~4 min total)
 python verification/run_all_line3_certifications.py
 
-# Run the recent core checks #23-#41 (SP1 218-digraphs, Waves 2-12, Kal'tsit I-V, Lean 4.14.0) in ~110 seconds
+# Run the recent core checks #23-#42 (SP1 218-digraphs, Waves 2-13, Kal'tsit I-VII, Lean 4.14.0) in ~115 seconds
 python verification/run_all_line3_certifications.py --from 23
 ```
 

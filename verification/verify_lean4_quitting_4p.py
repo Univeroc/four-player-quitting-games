@@ -63,6 +63,8 @@ def main():
         "wave10b_unnormalized_taylor_ratio_bound",
         "kaltsit_theorem_I_secant_prefix_bound",
         "kaltsit_theorem_III_hybrid_cycle_contraction",
+        "kaltsit_theorem_VI_conical_ray_cubic_obstruction",
+        "kaltsit_theorem_VII_negative_region_viability_bound",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

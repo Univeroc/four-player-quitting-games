@@ -10,11 +10,11 @@ passage to infinite returns and the game-theoretic interpretation
 remain analytic.
 
 The file \texttt{Quitting4P/\allowbreak CoreTheorems.lean} inside
-\texttt{lean4\_\allowbreak quitting\_\allowbreak 4p} proves twenty-four results
+\texttt{lean4\_\allowbreak quitting\_\allowbreak 4p} proves twenty-six results
 over an abstract ordered field. Names are relative to \texttt{Quitting4P}.
 In the audit column, 0 means no axioms, P means \texttt{propext},
 and C means \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. All twenty-four \texttt{\#print axioms} outputs in
+\texttt{Quot.sound}. All twenty-six \texttt{\#print axioms} outputs in
 Lean 4.14.0 show zero uses of \texttt{sorry} and zero custom axioms.
 
 \begin{center}
@@ -72,6 +72,10 @@ $p'\ge ap,\ h'\le bh,\ p'm\le h'cJ,\ cbh\le aKp\Rightarrow m\le KJ$. & 0\\
 $e_t=a_t+\lambda_te_{t+1},\ e_H=0,\ |S_t|\le M\Rightarrow|e_0|\le M$. & P\\
 \verb|kaltsit_theorem_III_hybrid_cycle_contraction| &
 $0\le c_*\le\rho,\ G\le R\varepsilon+Rc_*^m+R\rho^m\Rightarrow G\le R\varepsilon+2R\rho^m$. & 0\\
+\verb|kaltsit_theorem_VI_conical_ray_cubic_obstruction| &
+$m>0,\ 0\le 3\alpha\le1,\ c_2\ge0,\ c_2+c_3\ge0,\ -\alpha h'(0)-h(0)\ge0\Rightarrow\bot$. & 0\\
+\verb|kaltsit_theorem_VII_negative_region_viability_bound| &
+$d_t\le1-\rho_0,\ G_0\le2R,\ 0\le G_{t+1}\le d_tG_t\Rightarrow G_H\le2R(1-\rho_0)^H$. & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -94,7 +98,7 @@ temporary directory and Python interpreter paths. Adjust those paths
 and the Lean wrapper's Lake and Elan paths on relocation. Check 27
 cleans and rebuilds the Lean package. The runner counts missing
 scripts against the total and accepts a check only on exit code zero.
-The complete run returned 41 passes.
+The complete run returned 42 passes.
 
 In the tables, R denotes Python \texttt{Fraction}, S denotes SymPy,
 B denotes exact Bernstein subdivision, and Z denotes Z3
@@ -137,7 +141,7 @@ No. & Subject & Tier & Method & Script\\\midrule
 24 & HF5 \#7 and unbounded $a$ & 2,3 & RSDZ & \verb|verify_sp3_sp4_switching.py|\\
 25 & SP3.3 and twelve digraphs & 2,3 & SBZ & \verb|verify_sp33_down_player_and_nonsc.py|\\
 26 & Cycle and two-phase example & 2,3 & SZ & \verb|verify_sp7_multistate_cycle_sp33.py|\\
-27 & Twenty-four declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
+27 & Twenty-six declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
 28 & Graph 595, dual and words & 2,3 & RSBZ & \verb|verify_wave4a_dynamic_floor_and_dual.py|\\
 29 & SC 8/9 obstructions \& 694 & 2,3 & RBZ & \verb|verify_wave5_sc8_and_694_dichotomy.py|\\
 30 & 4D cubic dual, kink \& lift & 2,3 & RSZ & \verb|verify_wave5_cubic_kink_and_lift.py|\\
@@ -152,6 +156,7 @@ No. & Subject & Tier & Method & Script\\\midrule
 39 & Unnorm Core4 50-cell SOS & 2 & R & \verb|verify_wave10b_unnormalized_cubic.py|\\
 40 & Kal'tsit I--II: rounding \& 13-class & 2,3 & RSZ & \verb|verify_wave11_task3.py|\\
 41 & Kal'tsit III--V: hybrid 625 \& neg-cut & 2,3 & RSBZ & \verb|verify_wave12_hybrid_jump_drift.py|\\
+42 & Kal'tsit VI--VII: 21-class ray \& 60D & 2,3 & RSBZ & \verb|verify_wave13_kaltsit6_7.py|\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -195,7 +200,10 @@ Theorem~\ref{thm:return-schedule}, and the perturbed Taylor ratio bound
 of Theorem~\ref{thm:core4-unnorm-deg4}, the pathwise secant prefix bound
 of Kal'tsit Theorem~I (Theorem~\ref{thm:kaltsit-1}), and the hybrid
 jump-drift cycle contraction of Kal'tsit Theorem~III
-(Theorem~\ref{thm:kaltsit-3}).
+(Theorem~\ref{thm:kaltsit-3}), the conical-ray cubic contradiction of
+Kal'tsit Theorem~VI (Theorem~\ref{thm:kaltsit-6}), and the
+negative-region viability contraction of Kal'tsit Theorem~VII
+(Theorem~\ref{thm:kaltsit-7}).
 Checks 29 and 32 certify all $21/21$ residual obstructions (including code
 $694$) and the Graph~$595$ separation for Theorem~\ref{thm:upper-set};
 Check 30 checks the 4D 35-monomial cubic identities, strict-kink example,
@@ -230,7 +238,14 @@ Check 41 certifies the $60$-parameter hybrid Core4 open ball \texttt{GOOD}
 and the negative-cut obstruction tables \texttt{B625} and \texttt{B660}
 ($12$ native Z3 extinction UNSATs, $957$ exact Bernstein stationary nodes,
 compatible upper-set and alternating-pair exclusions) of Kal'tsit
-Theorems~III--V (Theorems~\ref{thm:kaltsit-3}--\ref{thm:kaltsit-5}). Check 26 reconstructs 22 support
+Theorems~III--V (Theorems~\ref{thm:kaltsit-3}--\ref{thm:kaltsit-5}); and
+Check 42 certifies the SymPy conical-ray identities, Core4 $M_{625}^{-1}\ge0$
+($45{,}000m$ bound), all $21/21$ residual-class unnormalized $C^4$ witnesses
+of Kal'tsit Theorem~VI (Theorem~\ref{thm:kaltsit-6}), and the two
+$60$-parameter negative-cut open balls around \texttt{B625} and
+\texttt{B660} ($8$ Z3 extinction UNSATs, $195+381$ exact interval
+Bernstein nodes, strict signed-parallelepiped contraction) of Kal'tsit
+Theorem~VII (Theorem~\ref{thm:kaltsit-7}). Check 26 reconstructs 22 support
 systems for the example following Theorem~\ref{thm:sp71-cycle}.
 The transfers are analytic. Checks 21 and 24 supply the polynomial
 tests in Theorem~\ref{thm:core4-unbounded}. For the dual results,
@@ -262,12 +277,12 @@ perpetual continuation with $\theta^\top E_0\to0$ and
 \end{enumerate}
 \end{problem}
 Polynomial completeness and Corollary~\ref{cor:no-quad-barrier}
-give the first equivalence (and Theorems~\ref{thm:core4-degree4},
-\ref{thm:sc670-bare-deg4}, and~\ref{thm:sc755-jump-deg4} already push
-the required total degree to at least four across three distinct
-strongly connected residual classes, including bare exclusions on a full
-$12$-parameter open ball around class~$670$ regardless of collision
-completion). Equation~\eqref{eq:frozen-regret} gives
+give the first equivalence (and Kal'tsit Theorem~VI together with
+Theorems~\ref{thm:core4-degree4}, \ref{thm:sc670-bare-deg4}, and
+\ref{thm:sc755-jump-deg4} already push the required total degree to at
+least four across all $21/21$ residual classes, including unnormalized
+conical-ray exclusions with explicit $C^4$ lower bounds regardless of
+collision completion). Equation~\eqref{eq:frozen-regret} gives
 sufficiency of the second assertion. Conversely if $D=0$, take
 deterministic words approaching the infimum as public profiles.
 All conditional premiums vanish. The quantifier is existential over

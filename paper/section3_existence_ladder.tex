@@ -889,3 +889,85 @@ most $Rh$ per step. Meanwhile, alternating pairs $01$ and $23$ at
 $q=\tfrac12$ visits strictly negative mixing continuations $B/2<0$ with
 strict waiting slack, certifying $d_*=0$ by Theorem~\ref{thm:kaltsit-3}.
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem VII: All-$n$ negative-region viability
+and 60D open negative-cut balls on classes~625 and~660]\label{thm:kaltsit-7}
+\leavevmode
+\begin{enumerate}
+\item \emph{All-$n$ negative-region and signed-graph viability.} Let
+$\Gamma$ be any finite $n$-player quitting game ($n\ge2$) in
+solo-centered coordinates ($s=0$). Suppose there exists a finite directed
+graph of nonempty compact sets $K_1,\ldots,K_m\subset\R^n$ with union
+$K=\bigcup_{r=1}^m K_r$ such that:
+\begin{enumerate}
+\item[(i)] no $y\in K$ admits a forced-quit Nash equilibrium
+($\max_i q_i=1$);
+\item[(ii)] every $y\in K$ satisfies $\min_i y_i<0$ ($K\cap Q_+=\varnothing$)
+and admits no lone-actor Nash equilibrium (in particular, this holds
+automatically whenever $K\subset(-\infty,0)^n$, or whenever $K$ avoids
+all coordinate hyperplanes $\{y_j=0\}$); and
+\item[(iii)] for every $r$ and every $y\in K_r$, there exist an outgoing
+edge $r\to r'$ and a Nash equilibrium $q\in N(y)$ with
+$F(q,y)\in K_{r'}$.
+\end{enumerate}
+Then there exists a uniform constant $\rho_0\in(0,1]$ such that every
+$y\in K$ and every $q\in N(y)$ satisfy $\max_i d_i(q)\le 1-\rho_0<1$.
+Every infinite backward-viable orbit $(y_t,q_t)$ in $K$ (not required to
+be periodic) yields finite truncations $W_H=(q_{H-1},\ldots,q_0)$ before
+perpetual continuation obeying
+\[
+ G(W_H)\le 2R(1-\rho_0)^H\longrightarrow 0,\qquad
+ \text{hence } d_*(\Gamma)=0.
+\]
+The identical proof lifts directly to any finite-state quitting game or
+retry cycle admitting a state-indexed compact negative-cut viable family
+$\{K(s)\}_{s\in\Omega}$ obeying~(i)--(iii).
+\item \emph{Full-dimensional $60$-parameter open negative-cut balls on
+classes~$625$ and~$660$.} Varying all $60$ non-solo entries of either
+\textup{\texttt{B625}} (strongly connected class~$625$) or
+\textup{\texttt{B660}} (class~$660$) independently within a closed ball
+of radius $\varepsilon=10^{-8}$ preserves simultaneously throughout both
+$60$-dimensional balls: (a)~all $11$ principal minors nonzero, uniform
+drift finiteness, zero forced-quit extinction ($4\times$ native Z3
+\textup{\texttt{QF\_NRA}} UNSAT per ball), zero stationary equilibrium
+($195$ and $381$ exact interval Bernstein nodes across all $11$ supports),
+and \emph{no} simultaneous Nash jump connecting nonnegative continuations
+$x,y\ge0$ (so the negative-cut adjacent-macroscopic-jump necessity of
+Theorem~\ref{thm:kaltsit-5} holds across both full $60$-dimensional
+balls); and (b)~explicit zero-free compact negative-cut sets
+$K_0\leftrightarrow K_1$ disjoint from $Q_+$ satisfying strict
+two-step interval contraction $\|P^{-1}DF_2 P\|_\infty\le0.7596<1$
+(\textup{\texttt{B625}}) and $\le0.9163<1$ (\textup{\texttt{B660}}) with
+uniform two-step opponent survival $\le0.1260<1$, proving $d_*(\Gamma)=0$
+everywhere on both $60$-dimensional open balls by part~(1).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), fix any $y\in K$ and $q\in N(y)$. Since $\min_i y_i<0$,
+$q=0$ is not Nash; since no lone-actor equilibrium exists on $K$,
+$|\supp(q)|\ge2$; since no forced-quit equilibrium exists on $K$,
+$\max_k q_k<1$. Consequently every player $i$ has some opponent $j\ne i$
+with $q_j\in(0,1)$, so $d_i(q)=\prod_{j\ne i}(1-q_j)<1$. Because the
+graph of the Nash correspondence $\{(y,q):y\in K,\,q\in N(y)\}$ is
+compact (by upper hemicontinuity of $N$ and compactness of $K$),
+$\sup_{y\in K,q\in N(y)}\max_i d_i(q)\le 1-\rho_0<1$ for some
+$\rho_0>0$. By backward induction along any viable orbit $(y_t,q_t)$,
+replacing the virtual terminal payoff $y_0$ by perpetual continuation
+costs at most $2R$ at the tail and contracts by at most $d_i(q_t)\le
+1-\rho_0$ at each step, yielding $G(W_H)\le 2R(1-\rho_0)^H\to0$
+(machine-verified in Lean~4.14.0). The multistate lift replaces $K$ by
+$\bigsqcup_{s\in\Omega}K(s)$ with the same compactness and contraction
+argument. In part~(2), \texttt{verify\_\allowbreak wave13\_\allowbreak
+kaltsit6\_\allowbreak 7.py} certifies on both $60$-parameter balls of
+radius $\varepsilon=10^{-8}$ all $11$ nonzero interval minors, drift
+finiteness, $8$ native Z3 \texttt{QF\_NRA} extinction UNSAT proofs,
+$195+381$ exact interval Bernstein stationary nodes, strict negative
+collision margins ($\ge 4999999/10^8$) and exceptional-pair loser
+margins ($\ge 24999999/5\cdot10^7$ and $\ge 99999999/5\cdot10^7$) ruling
+out every nonnegative simultaneous jump, and exact rational interval
+mean-value self-mapping of the zero-free compact parallelepiped
+$K_0=y_0+P[-\delta,\delta]^4$ ($\delta=1/5000$) under $F_2=T_{23}\circ
+T_{01}$ with strict waiting slacks on both phases ($K_1=T_{01}(K_0)$)
+and uniform two-step opponent survival $\le0.12593$ (\texttt{B625}) and
+$\le0.12583$ (\texttt{B660}).
+\end{proof}
