@@ -692,6 +692,90 @@ certified residual matrices (minimum witness bound $41.54m$, and
 entrywise inverse-positivity on classes~$625$, $660$, and~$597$).
 \end{proof}
 
+\begin{theorem}[Kal'tsit Theorem XI: Tightened ray threshold and exact
+all-integer degree-$4$ sharpness on unnormalized Core4]\label{thm:kaltsit-11}
+\leavevmode
+\begin{enumerate}
+\item \emph{Tightened universal conical-ray cubic threshold.} Under the
+hypotheses of Theorem~\ref{thm:kaltsit-6} at $z=0$ with $Mp=\alpha x^*$
+($s=1/\alpha>0$) and $r=\max_i x^*_i\in(0,1]$ (so $x^*/r\in B=[0,1]^n$),
+every cubic polynomial obeys the exact inequality
+\[
+ (2+r-s)\bigl(H(0)-m\bigr)\ge sm,
+\]
+sharpening cubic exclusion to $s\ge 2+r$ on $B=[0,1]^n$ and $s\ge 2$ on
+all of $\R_+^n$ (where $H\ge m$ on $\R_+^n$ forces $c_3\le0$).
+\item \emph{Exact all-integer degree-$4$ sharpness on unnormalized Core4
+($M_{625}$).} On central Core4 ($M_{625}$), set $z=(c+d)/2$, $w=(c-d)/2$,
+$\ell(x)=7a+11b+6c+6d$, $W(x)=abcd$, and
+\[
+\begin{aligned}
+ P(x)={}&(a+2z)^4+(18b+z)^4+24{,}000{,}000\,abz(b+z)+2{,}000{,}000\,ab^3\\
+ &+10^8\bigl(w^2(a+2b+2z)^2+w^4\bigr).
+\end{aligned}
+\]
+Then the explicit all-integer degree-$4$ polynomial
+\[
+ H(x)=1-2\ell(x)+10^9\bigl(P(x)-24{,}085{,}333\,abcd\bigr)
+\]
+satisfies on \emph{all} of $\R_+^4$: (a)~global positivity
+$H(x)\ge 893/1000>0$; (b)~uniform strict lower-face slack
+$(A_jH)(x)\ge 1$ on all four faces $\{x\in\R_+^4:x_j=0\}$; and (c)~a
+strictly interior global minimizer $x^*\in(0,2/125)^4\subset(0,1)^4$
+(obeying $\ell(x^*)<259/1000<2$, $\nabla H(x^*)=0$, and
+$D^2H(x^*)\succeq0$). Meanwhile, upper-face normalization~\textup{\texttt{(U)}}
+fails on $U(M_{625})$ at $(1,-1,1/2,-1/2)$ where $\partial_a H<0$.
+Hence total degree four is \emph{exact} for the unnormalized Core4
+problem on $\R_+^4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), writing $h(u)=m+c_2(1-u)^2+c_3(1-u)^3$ along $u\mapsto ux^*$
+with $A=c_2+c_3=H(0)-m$, evaluation at $u=1/r\in[1,\infty)$ gives
+$h(1/r)-m=((1-r)^2/r^3)(rc_2-(1-r)c_3)\ge0$, so $rc_2-(1-r)c_3\ge0$.
+Adding $\alpha(rc_2-(1-r)c_3)\ge0$ to the lower-face inequality
+$\alpha(2c_2+3c_3)-(m+A)\ge0$ yields the exact identity
+$m\le((2+r)\alpha-1)A$ (machine-verified with zero axioms in Lean~4.14.0);
+multiplying by $s=1/\alpha$ gives $(2+r-s)A\ge sm$. On $\R_+^n$, letting
+$r\downarrow0$ forces $c_3\le0$ and excludes cubics for all $s\ge2$.
+
+In part~(2), direct symbolic expansion in \texttt{verify\_\allowbreak
+wave15\_\allowbreak kaltsit11\_\allowbreak 12.py} verifies exact bubble
+invisibility $(A_j W)|_{x_j=0}\equiv0$ and $(A_j(1-2\ell))|_{x_j=0}\equiv1$
+for $j=0,1,2,3$, while every monomial coefficient of
+$(-M_{625}^j\cdot\nabla P)|_{x_j=0}$ is strictly positive (minimum
+coefficients $1/2,1/4,6,6$), so
+$(A_jP)|_{x_j=0}=3P|_{x_j=0}+(-M_{625}^j\cdot\nabla P)|_{x_j=0}\ge0$ and
+$(A_jH)|_{x_j=0}\ge1$ on all of $\partial\R_+^4$. For global positivity
+and interior minimization, setting $Q_\lambda(x)=P(x)-\lambda abcd$ with
+$\lambda=24{,}085{,}333=24\cdot10^6+256000/3-1/3$ yields the exact
+algebraic identity
+\[
+\begin{aligned}
+ Q_\lambda(x)={}&\bigl(a-\tfrac23z\bigr)^2\bigl(a^2+\tfrac{28}{3}az+36z^2\bigr)
+ +6az\bigl(2000b-\tfrac{32}{9}z\bigr)^2+\tfrac13 abz^2\\
+ &+(18b+z)^4+2\cdot10^6ab^3+10^8\bigl(w^2(a+2b+2z)^2+w^4\bigr)+\lambda abw^2,
+\end{aligned}
+\]
+manifestly nonnegative on $\R_+^4$ and obeying the exact coercivity bound
+$Q_\lambda(x)\ge\tfrac1{10}a^4+18^4b^4+\tfrac1{10}z^4+10^8w^4$ (via
+$a^2+\tfrac{28}{3}az+36z^2\ge(a-\tfrac23z)^2$ and
+$a^4\le8(a-\tfrac23z)^4+\tfrac{128}{81}z^4$). Using exact rational Young
+inequalities ($c_qt^4-c_{\mathrm{lin}}t+C\ge0\iff
+27c_{\mathrm{lin}}^4\le256c_qC^3$): on $\partial\R_+^4$ (where $W=0$),
+$2\ell\le14(a+2z)+\tfrac{11}{9}(18b+z)$ gives $-2\ell+Q_\lambda\ge-17$;
+globally on $\R_+^4$, $-2\ell+Q_\lambda\ge-(35+1+71)=-107$; and any
+minimizer $u^*$ of $-2\ell+Q_\lambda$ obeys $u^*\in[0,8)\times[0,1)\times
+[0,16)^2$ (splitting $\tfrac1{10}=\tfrac1{20}+\tfrac1{20}$ yields
+$\tfrac1{20}a^4+\tfrac{18^4}{2}b^4+\tfrac1{20}z^4\le134$). Meanwhile, at
+the explicit interior rational point $u_{\mathrm{test}}=(4/3,4/1125,2,2)$,
+$-2\ell(u_{\mathrm{test}})+Q_\lambda(u_{\mathrm{test}})<-48<-17$, so the
+global minimum $u^*$ on $\R_+^4$ is strictly interior. Scaling by
+$\kappa=10^9$ ($\kappa^{1/3}=1000$) places $x^*=u^*/1000\in(0,2/125)^4$
+with $\ell(x^*)<259/1000<2$ and $H(x^*)\ge1-107/1000=893/1000>0$, while
+direct evaluation gives $\partial_a H(1,-1,1/2,-1/2)<0$.
+\end{proof}
+
 \subsection{Independent words and public information}
 \begin{theorem}[4A.4]\label{thm:indep-word}
 Let $\pi_W$ be the first-exit law of an independent word, including

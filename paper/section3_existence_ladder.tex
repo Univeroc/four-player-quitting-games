@@ -1102,3 +1102,120 @@ certifying the period-$6$ negative-cut cycle; a companion table
 disjoint-row analytic obstruction to all three alternating pairs even with
 arbitrary time-varying probabilities.
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem XII: Uniform small-step hazard bound,
+global macroscopic recurrence equivalence, and coexisting escapes of
+classes~660 and~625]\label{thm:kaltsit-12}
+Let $\Gamma$ be any finite $n$-player quitting game ($n\ge2$) in
+solo-centered coordinates ($s=0$) on the compact payoff box
+$K=\operatorname{conv}\{r(S)\}\subset\R^n$, with stage hazard
+$H(q)=-\log c(q)$ and $H_{\sup}=\sup\sum_{t=0}^{T-1}H(q^t)$ over all
+finite backward Nash chains $y^0\in K$, $q^t\in\mathrm{NE}(y^t)$,
+$y^{t+1}=F(q^t,y^t)$.
+\begin{enumerate}
+\item \emph{Uniform small-step hazard bound under bounded continuous
+drift.} Assume every continuous backward lone-actor drift trajectory
+$\dot{Y}(s)=M\lambda(s)-Y(s)$ in $Q_+\cap K$ ($\lambda(s)\in\Delta_n$,
+$\lambda_i(s)Y_i(s)=0$ a.e.) has finite total hazard (equivalently, by
+compactness, uniformly bounded hazard $\le S_{\mathrm{cont}}<\infty$).
+Then, without assuming negative collisions, $R_0$, or no stationarity,
+there exist $\rho>0$ and $C_\rho<\infty$ such that every finite backward
+Nash chain with $\max_t\|q^t\|_\infty<\rho$ obeys
+$\sum_{t=0}^{T-1}H(q^t)\le C_\rho$. In particular, every nonzero periodic
+backward Nash cycle satisfies $\max_t\|q^t\|_\infty\ge\rho$.
+\item \emph{Global macroscopic recurrence, nilpotency, bounded-potential,
+and integer-rank equivalence.} Assume in addition that no $y\in K$ admits
+a forced-quit Nash equilibrium ($\max_i q_i=1$), so
+$\sup_{y\in K,q\in\mathrm{NE}(y)}H(q)\le\overline{H}<\infty$. Fix $\rho>0$
+as in part~(1), let $\mathcal{S}_\rho$ and $\mathcal{L}_\rho$ denote the
+small-step ($\|q\|_\infty<\rho$) and macroscopic-step
+($\|q\|_\infty\ge\rho$) backward Nash relations on $K$, and define the
+macroscopic return relation $\mathcal{R}_\rho=\mathcal{L}_\rho\circ
+\mathcal{S}_\rho^*$. Then the following five conditions are equivalent:
+\begin{enumerate}
+\item[(a)] $H_{\sup}=\infty$;
+\item[(b)] finite backward Nash chains contain arbitrarily many
+macroscopic stages ($\|q^t\|_\infty\ge\rho$);
+\item[(c)] $\mathcal{R}_\rho$ is not nilpotent
+($\mathcal{R}_\rho^m(K)\ne\varnothing$ for all $m\ge1$);
+\item[(d)] there exists no bounded global hazard potential
+$V:K\to[0,\infty)$ obeying $V(y)\ge H(q)+V(F(q,y))$ for all $y\in K$,
+$q\in\mathrm{NE}(y)$;
+\item[(e)] there exists no bounded integer rank
+$J:K\to\{0,\ldots,N\}$ obeying
+$J(y)\ge J(F(q,y))+\mathbf{1}_{\{\|q\|_\infty\ge\rho\}}$ for all $y\in K$,
+$q\in\mathrm{NE}(y)$.
+\end{enumerate}
+Moreover, any pushforward-invariant Borel probability measure $\mu$ on the
+compact Nash graph $\mathcal{E}=\{(y,q):y\in K,\,q\in\mathrm{NE}(y)\}$
+with $\int H\,d\mu>0$ implies $H_{\sup}=\infty$; and if $\Gamma$ also has
+no nonzero stationary equilibrium, then $H_{\sup}=\infty$ implies
+$d_*(\Gamma)=0$ (via Theorem~\ref{thm:kaltsit-8}(2b)).
+\item \emph{Coexistence of local $\mathcal{Z}_3$ attraction and global
+exact periodic escape.} Both negative-collision sharpness counterexamples
+of Theorem~\ref{thm:kaltsit-8}(3ii) satisfy $H_{\sup}=\infty$ and
+$d_*(\Gamma)=0$ despite their locally contracting finite-hazard basins
+into~$\mathcal{Z}_3$:
+\begin{enumerate}
+\item[(i)] the class~$660$ table (with $\mathrm{NE}(0)=\{0\}$) admits an
+exact period-$4$ rotating adjacent-pair Nash cycle wholly outside $Q_+$,
+$y^0=(-1/2,1,1,-1/2)$ and $q^0=(1/2,1/2,0,0)$ with cyclic shifts, having
+all four one-period opponent survivals equal to~$1/64$;
+\item[(ii)] the class~$625$ ($\deg(-M)=+1$) table (with
+$\mathrm{NE}(0,0,0,1)=\{0\}$) admits an exact period-$3$ lone-actor Nash
+cycle
+\[
+ \bigl(\tfrac14,0,0,-\tfrac1{40}\bigr)
+ \xrightarrow{q_2=1/5}\bigl(0,\tfrac15,0,-\tfrac1{25}\bigr)
+ \xrightarrow{q_0=1/6}\bigl(0,0,\tfrac16,\tfrac3{10}\bigr)
+ \xrightarrow{q_1=1/4}\bigl(\tfrac14,0,0,-\tfrac1{40}\bigr)
+\]
+passing deliberately through $Q_+$ at $y^2=(0,0,1/6,3/10)$, with
+one-period opponent survivals $(3/5,2/3,5/8,1/2)$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), suppose to the contrary that for $\rho_k=1/k$ there exist
+finite backward Nash chains $(y^{k,t},q^{k,t})$ with
+$\max_t\|q^{k,t}\|_\infty<1/k$ and total hazard exceeding a fixed
+$T>S_{\mathrm{cont}}$. Truncating at the first step whose cumulative
+hazard $s_{k,t}=\sum_{r<t}H(q^{k,r})$ reaches $T$ and piecewise-linearly
+interpolating $y^k(s)$ on $[0,T]$ gives uniformly Lipschitz curves in $K$
+obeying $y^{k,t}_i\ge-C_1/k$ (from Nash best-response inequalities
+$Q_i\le C_i+d_i y_i$ with $Q_i=O(1/k)$, $C_i=O(1/k)$) and
+$F(q,y)-y=H(q)(M\lambda-y)+O(H(q)/k)$ where $\lambda_i=q_i/\sum_jq_j$.
+By Arzel\`a--Ascoli and weak-* compactness in $L^\infty([0,T],\Delta_n)$,
+a subsequence converges to a Lipschitz curve $Y:[0,T]\to Q_+\cap K$ and
+measurable $\lambda:[0,T]\to\Delta_n$ solving $\dot{Y}=M\lambda-Y$ a.e.;
+since $\sum_t q_i^{k,t}|y_i^{k,t}|=O(T/k)\to0$, we have
+$\int_0^T\lambda_i Y_i\,ds=0$ and hence $\lambda_i Y_i=0$ a.e.,
+contradicting $T>S_{\mathrm{cont}}$. (The same compactness argument shows
+finiteness of every drift curve implies a uniform bound
+$S_{\mathrm{cont}}<\infty$.)
+
+In part~(2), every finite backward Nash chain decomposes uniquely into $k$
+macroscopic stages separated by $k+1$ small-step blocks, each of hazard at
+most $C_\rho$ by part~(1), giving the double bound
+$k(-\log(1-\rho))\le\sum_{t<T}H(q^t)\le C_\rho+k(C_\rho+\overline{H})$,
+which proves (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c). If a bounded
+potential $V\ge0$ obeys $V(y)\ge H(q)+V(F(q,y))$, telescoping (machine-verified
+with zero axioms in Lean~4.14.0) yields $\sum_{t<T}H(q^t)\le V(y^0)$, so
+$H_{\sup}\le\sup V<\infty$; conversely, if $H_{\sup}<\infty$, the Bellman
+supremum $V^*(y)=\sup\{\sum_{t<T}H(q^t):y^0=y\}\in[0,H_{\sup}]$ obeys
+$V^*(y)\ge H(q)+V^*(F(q,y))$, proving (a)$\Leftrightarrow$(d), and the
+identical construction with stage cost $\mathbf{1}_{\{\|q\|_\infty\ge\rho\}}$
+proves (b)$\Leftrightarrow$(e). By Berge's maximum theorem on compact
+$\mathcal{E}$, finite-horizon suprema $V_T$ are upper semicontinuous, so
+$V^*=\sup_T V_T$ is bounded Borel measurable; integrating
+$V^*(y)\ge H(q)+V^*(F(q,y))$ against any invariant Borel probability
+measure $\mu$ yields $\int H\,d\mu\le0$ whenever $H_{\sup}<\infty$,
+proving the measure criterion. Under no nonzero stationary equilibrium,
+Theorem~\ref{thm:kaltsit-8}(2b) converts $H_{\sup}=\infty$ to unbounded
+minimum opponent hazard and hence $d_*(\Gamma)=0$. Part~(3) is verified in
+exact rational \texttt{Fraction} arithmetic in
+\texttt{verify\_\allowbreak wave15\_\allowbreak kaltsit11\_\allowbreak
+12.py} (all active Nash differences vanish identically, all inactive
+differences are nonpositive, and both cycles close identically with
+one-period opponent survivals $1/64$ and $(3/5,2/3,5/8,1/2)$).
+\end{proof}

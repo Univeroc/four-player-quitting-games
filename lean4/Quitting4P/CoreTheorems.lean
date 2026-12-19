@@ -1968,6 +1968,124 @@ theorem kaltsit_theorem_X_product_rule_regret_bound
   rw [hlhs, hrhs]
   exact h12
 
+/- =========================================================================
+   THEOREM 29 (Kal'tsit Theorem XI — Wave 15 Tightened Ray Threshold):
+   Over any ordered field K, for a cubic section h(u) = m + c2*(1-u)^2 + c3*(1-u)^3
+   with alpha >= 0, weighted lower-face inequality
+     0 <= alpha * (2*c2 + 3*c3) - (m + (c2 + c3)),
+   and upper-ray floor condition 0 <= r*c2 - (1 - r)*c3 (coming from h(1/r) >= m
+   on [0,1]^4 where r = max_i x*_i, or r = 0 on R_+^4 where c3 <= 0):
+     m <= (((1 + 1) + r) * alpha - 1) * (c2 + c3).
+   Multiplying by s = 1/alpha > 0 yields (2 + r - s)*(H(0) - m) >= s*m,
+   excluding cubics whenever s >= 2 + r on [0,1]^4 (and s >= 2 on R_+^4).
+   ========================================================================= -/
+theorem kaltsit_theorem_XI_ray_threshold_tight
+    (m c2 c3 alpha r : K)
+    (halpha0 : 𝟎 ≤ alpha)
+    (hA : 𝟎 ≤ alpha * ((𝟏 + 𝟏) * c2 + (𝟏 + 𝟏 + 𝟏) * c3) - (m + (c2 + c3)))
+    (hbound : 𝟎 ≤ r * c2 - (𝟏 - r) * c3) :
+    m ≤ (((𝟏 + 𝟏) + r) * alpha - 𝟏) * (c2 + c3) := by
+  let two := 𝟏 + 𝟏
+  let three := 𝟏 + 𝟏 + 𝟏
+  have h1 : 𝟎 ≤ alpha * (r * c2 - (𝟏 - r) * c3) :=
+    OrderedField.mul_nonneg halpha0 hbound
+  have hsum : 𝟎 ≤ (alpha * (two * c2 + three * c3) - (m + (c2 + c3)))
+                 + alpha * (r * c2 - (𝟏 - r) * c3) := by
+    have := add_le_add hA h1
+    rwa [zero_add] at this
+  have hinner : (two * c2 + three * c3) + (r * c2 - (𝟏 - r) * c3)
+              = (two + r) * (c2 + c3) := by
+    have hc2 : two * c2 + r * c2 = (two + r) * c2 := by rw [← right_distrib]
+    have hc3 : three * c3 - (𝟏 - r) * c3 = (two + r) * c3 := by
+      have hsub : three - (𝟏 - r) = two + r := by
+        change (two + 𝟏) - (𝟏 - r) = two + r
+        rw [OrderedField.sub_eq_add_neg (two + 𝟏) (𝟏 - r),
+            OrderedField.sub_eq_add_neg 𝟏 r]
+        have hneg : -(𝟏 + -r) = -𝟏 + r := by
+          apply add_left_cancel (c := 𝟏 + -r)
+          rw [OrderedField.add_comm (𝟏 + -r) (-(𝟏 + -r)), neg_add,
+              OrderedField.add_assoc 𝟏 (-r) (-𝟏 + r),
+              OrderedField.add_comm (-r) (-𝟏 + r),
+              OrderedField.add_assoc (-𝟏) r (-r),
+              OrderedField.add_comm r (-r), neg_add, OrderedField.add_zero,
+              OrderedField.add_comm 𝟏 (-𝟏), neg_add]
+        rw [hneg, OrderedField.add_assoc two 𝟏 (-𝟏 + r),
+            ← OrderedField.add_assoc 𝟏 (-𝟏) r,
+            OrderedField.add_comm 𝟏 (-𝟏), neg_add, zero_add]
+      rw [← sub_mul, hsub]
+    rw [OrderedField.sub_eq_add_neg (r * c2) ((𝟏 - r) * c3),
+        OrderedField.add_assoc (two * c2) (three * c3) (r * c2 + -((𝟏 - r) * c3)),
+        ← OrderedField.add_assoc (three * c3) (r * c2) (-((𝟏 - r) * c3)),
+        OrderedField.add_comm (three * c3) (r * c2),
+        OrderedField.add_assoc (r * c2) (three * c3) (-((𝟏 - r) * c3)),
+        ← OrderedField.sub_eq_add_neg (three * c3) ((𝟏 - r) * c3),
+        ← OrderedField.add_assoc (two * c2) (r * c2) (three * c3 - (𝟏 - r) * c3),
+        hc2, hc3, ← OrderedField.left_distrib]
+  have hid : (alpha * (two * c2 + three * c3) - (m + (c2 + c3)))
+             + alpha * (r * c2 - (𝟏 - r) * c3)
+           = ((two + r) * alpha - 𝟏) * (c2 + c3) - m := by
+    let X := alpha * (two * c2 + three * c3)
+    let Y := alpha * (r * c2 - (𝟏 - r) * c3)
+    let S := c2 + c3
+    have hXY : X + Y = ((two + r) * alpha) * S := by
+      change alpha * (two * c2 + three * c3) + alpha * (r * c2 - (𝟏 - r) * c3) = _
+      rw [← OrderedField.left_distrib, hinner,
+          ← OrderedField.mul_assoc, OrderedField.mul_comm alpha (two + r)]
+    have hneg_sum : -(m + S) = -m + -S := by
+      apply add_left_cancel (c := m + S)
+      rw [OrderedField.add_comm (m + S) (-(m + S)), neg_add,
+          OrderedField.add_assoc m S (-m + -S),
+          OrderedField.add_comm S (-m + -S),
+          OrderedField.add_assoc (-m) (-S) S,
+          neg_add, OrderedField.add_zero,
+          OrderedField.add_comm m (-m), neg_add]
+    change (X - (m + S)) + Y = ((two + r) * alpha - 𝟏) * S - m
+    rw [OrderedField.sub_eq_add_neg X (m + S),
+        OrderedField.add_assoc X (-(m + S)) Y,
+        OrderedField.add_comm (-(m + S)) Y,
+        ← OrderedField.add_assoc X Y (-(m + S)),
+        hXY, hneg_sum,
+        OrderedField.add_comm (-m) (-S),
+        ← OrderedField.add_assoc (((two + r) * alpha) * S) (-S) (-m),
+        ← OrderedField.sub_eq_add_neg (((two + r) * alpha) * S) S,
+        ← OrderedField.sub_eq_add_neg (((two + r) * alpha) * S - S) m]
+    have hfac : ((two + r) * alpha) * S - S = ((two + r) * alpha - 𝟏) * S := by
+      rw [sub_mul, one_mul]
+    rw [hfac]
+  rw [hid] at hsum
+  have hfin := add_le_add_right hsum m
+  rwa [zero_add, sub_add_cancel] at hfin
+
+/- =========================================================================
+   THEOREM 30 (Kal'tsit Theorem XII — Wave 15 Hazard-Potential Telescoping):
+   Over any ordered field K, if a nonnegative potential V : Nat -> K obeys
+   H t + V (t + 1) <= V t for all t : Nat, then for every horizon T : Nat,
+     ksum H T <= V 0.
+   ========================================================================= -/
+theorem kaltsit_theorem_XII_hazard_potential_telescope
+    (V H : Nat → K)
+    (hVnn : ∀ t : Nat, 𝟎 ≤ V t)
+    (hstep : ∀ t : Nat, H t + V (t + 1) ≤ V t) :
+    ∀ T : Nat, ksum H T ≤ V 0 := by
+  have hmain : ∀ T : Nat, ksum H T + V T ≤ V 0 := by
+    intro T
+    induction T with
+    | zero =>
+      unfold ksum
+      rw [zero_add]
+      exact OrderedField.le_refl (V 0)
+    | succ k ih =>
+      unfold ksum
+      rw [OrderedField.add_assoc (ksum H k) (H k) (V (k + 1))]
+      have h1 : ksum H k + (H k + V (k + 1)) ≤ ksum H k + V k :=
+        OrderedField.add_le_add_left (hstep k) (ksum H k)
+      exact OrderedField.le_trans h1 ih
+  intro T
+  have h0 : ksum H T ≤ ksum H T + V T := by
+    have := OrderedField.add_le_add_left (hVnn T) (ksum H T)
+    rwa [OrderedField.add_zero] at this
+  exact OrderedField.le_trans h0 (hmain T)
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1999,5 +2117,7 @@ end OrderedFieldLemmas
 #print axioms kaltsit_theorem_VII_negative_region_viability_bound
 #print axioms kaltsit_theorem_VIII_maximal_activity_depth
 #print axioms kaltsit_theorem_X_product_rule_regret_bound
+#print axioms kaltsit_theorem_XI_ray_threshold_tight
+#print axioms kaltsit_theorem_XII_hazard_potential_telescope
 
 end Quitting4P
