@@ -2086,6 +2086,273 @@ theorem kaltsit_theorem_XII_hazard_potential_telescope
     rwa [OrderedField.add_zero] at this
   exact OrderedField.le_trans h0 (hmain T)
 
+/- =========================================================================
+   THEOREM 31 (Kal'tsit Theorem XIII — Wave 16 Cone Fixed-Point A Priori Bound):
+   Over any ordered field K, for xj, xk, xl >= 0, Mmax >= ai, Mmax >= Pp,
+   and (bi - Li) * xj * ((1 + xk) * (1 + xl)) <= xk * (ai + Pp * xl):
+     (bi - Li) * xj <= Mmax.
+   ========================================================================= -/
+theorem kaltsit_theorem_XIII_cone_apriori_bound
+    (xj xk xl ai Pp bi Li Mmax : K)
+    (hxk0 : 𝟎 ≤ xk) (hxl0 : 𝟎 ≤ xl) (hM0 : 𝟎 ≤ Mmax)
+    (hai : ai ≤ Mmax) (hPp : Pp ≤ Mmax)
+    (hineq : (bi - Li) * xj * ((𝟏 + xk) * (𝟏 + xl)) ≤ xk * (ai + Pp * xl)) :
+    (bi - Li) * xj ≤ Mmax := by
+  have h1pxk_pos : 𝟎 < 𝟏 + xk := by
+    have h1 := OrderedField.add_le_add_left hxk0 𝟏
+    rw [OrderedField.add_zero] at h1
+    exact lt_of_lt_of_le OrderedField.zero_lt_one h1
+  have h1pxl_pos : 𝟎 < 𝟏 + xl := by
+    have h1 := OrderedField.add_le_add_left hxl0 𝟏
+    rw [OrderedField.add_zero] at h1
+    exact lt_of_lt_of_le OrderedField.zero_lt_one h1
+  have hden_pos : 𝟎 < (𝟏 + xk) * (𝟏 + xl) := OrderedField.mul_pos h1pxk_pos h1pxl_pos
+  have hxk_le : xk ≤ 𝟏 + xk := by
+    have := add_le_add_right (le_of_lt OrderedField.zero_lt_one) xk
+    rwa [zero_add] at this
+  have hlin : ai + Pp * xl ≤ Mmax * (𝟏 + xl) := by
+    have h1 : Pp * xl ≤ Mmax * xl := mul_le_mul_of_nonneg_right hPp hxl0
+    have h2 : ai + Pp * xl ≤ Mmax + Mmax * xl := add_le_add hai h1
+    have hrhs : Mmax + Mmax * xl = Mmax * (𝟏 + xl) := by
+      rw [OrderedField.left_distrib, OrderedField.mul_one]
+    rw [hrhs] at h2
+    exact h2
+  have hM1xl_nn : 𝟎 ≤ Mmax * (𝟏 + xl) := OrderedField.mul_nonneg hM0 (le_of_lt h1pxl_pos)
+  have hstep1 : xk * (ai + Pp * xl) ≤ xk * (Mmax * (𝟏 + xl)) :=
+    mul_le_mul_of_nonneg_left hlin hxk0
+  have hstep2 : xk * (Mmax * (𝟏 + xl)) ≤ (𝟏 + xk) * (Mmax * (𝟏 + xl)) :=
+    mul_le_mul_of_nonneg_right hxk_le hM1xl_nn
+  have hrearr : (𝟏 + xk) * (Mmax * (𝟏 + xl)) = Mmax * ((𝟏 + xk) * (𝟏 + xl)) := by
+    rw [← OrderedField.mul_assoc, OrderedField.mul_comm (𝟏 + xk) Mmax, OrderedField.mul_assoc]
+  rw [hrearr] at hstep2
+  have hprod : (bi - Li) * xj * ((𝟏 + xk) * (𝟏 + xl)) ≤ Mmax * ((𝟏 + xk) * (𝟏 + xl)) :=
+    OrderedField.le_trans (OrderedField.le_trans hineq hstep1) hstep2
+  cases OrderedField.le_total ((bi - Li) * xj) Mmax with
+  | inl h => exact h
+  | inr hge =>
+    have hsub_nn : 𝟎 ≤ (bi - Li) * xj - Mmax := sub_nonneg_of_le hge
+    have hdiff_le : ((bi - Li) * xj - Mmax) * ((𝟏 + xk) * (𝟏 + xl)) ≤ 𝟎 := by
+      have h1 := add_le_add_right hprod (-(Mmax * ((𝟏 + xk) * (𝟏 + xl))))
+      rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg, ← sub_mul] at h1
+      exact h1
+    cases OrderedField.le_total ((bi - Li) * xj - Mmax) 𝟎 with
+    | inl hle0 =>
+      have := add_le_add_right hle0 Mmax
+      rwa [sub_add_cancel, zero_add] at this
+    | inr _ =>
+      by_cases heq : (bi - Li) * xj ≤ Mmax
+      · exact heq
+      · exfalso
+        have hpos : 𝟎 < (bi - Li) * xj - Mmax := by
+          rw [OrderedField.lt_iff_le_not_le]
+          refine ⟨hsub_nn, fun hle0 => heq ?_⟩
+          have := add_le_add_right hle0 Mmax
+          rwa [sub_add_cancel, zero_add] at this
+        exact not_le_of_lt (OrderedField.mul_pos hpos hden_pos) hdiff_le
+
+/- =========================================================================
+   THEOREM 32 (Kal'tsit Theorem XIV — Wave 16 Core4 Productive 3-Cycle):
+   Over any ordered field K, for strictly positive A, B, Bp, C, Cp, D, E, Fv,
+   H, I, w1, w2, w3, w4 obeying M*w > 0 on the shared-edge double-3-cycle
+   (Core4/625) sign pattern:
+     B*w3 + Bp*w4 < A*w2,   D*w1 < C*w3 + Cp*w4,
+     Fv*w2 < E*w1,          I*w2 < H*w1,
+   it is impossible that both A*C*E <= B*D*Fv and A*Cp*H <= Bp*D*I hold
+   (hence at least one 3-cycle is strictly productive: ACE > BDF or AC'H > B'DI).
+   ========================================================================= -/
+theorem kaltsit_theorem_XIV_core4_productive_cycle
+    (A B Bp C Cp D E Fv H I w1 w2 w3 w4 : K)
+    (hA : 𝟎 < A) (hB : 𝟎 < B) (hBp : 𝟎 < Bp) (hD : 𝟎 < D)
+    (hE : 𝟎 < E) (hH : 𝟎 < H)
+    (hw1 : 𝟎 < w1) (hw2 : 𝟎 < w2) (hw3 : 𝟎 < w3) (hw4 : 𝟎 < w4)
+    (hr1 : B * w3 + Bp * w4 < A * w2)
+    (hr2 : D * w1 < C * w3 + Cp * w4)
+    (hr3 : Fv * w2 < E * w1)
+    (hr4 : I * w2 < H * w1)
+    (hc1 : A * C * E ≤ B * D * Fv)
+    (hc2 : A * Cp * H ≤ Bp * D * I) :
+    False := by
+  have sub_pos_of_lt : ∀ x y : K, x < y → 𝟎 < y - x := by
+    intro x y hxy
+    rw [OrderedField.lt_iff_le_not_le]
+    refine ⟨sub_nonneg_of_le (le_of_lt hxy), fun hle => ?_⟩
+    have := add_le_add_right hle x
+    rw [sub_add_cancel, zero_add] at this
+    exact not_le_of_lt hxy this
+  have lt_of_sub_pos : ∀ x y : K, 𝟎 < y - x → x < y := by
+    intro x y hpos
+    rw [OrderedField.lt_iff_le_not_le]
+    refine ⟨?_, fun hle => ?_⟩
+    · have := add_le_add_right (le_of_lt hpos) x
+      rwa [sub_add_cancel, zero_add] at this
+    · have := add_le_add_right hle (-x)
+      rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+      exact not_le_of_lt hpos this
+  have mul_lt_r : ∀ x y z : K, x < y → 𝟎 < z → x * z < y * z := by
+    intro x y z hxy hz
+    apply lt_of_sub_pos
+    rw [← sub_mul]
+    exact OrderedField.mul_pos (sub_pos_of_lt x y hxy) hz
+  have mul_lt_l : ∀ x y z : K, x < y → 𝟎 < z → z * x < z * y := by
+    intro x y z hxy hz
+    rw [OrderedField.mul_comm z x, OrderedField.mul_comm z y]
+    exact mul_lt_r x y z hxy hz
+  have add_lt : ∀ a b c d : K, a < b → c < d → a + c < b + d := by
+    intro a b c d hab hcd
+    apply lt_of_sub_pos
+    have hpos := add_pos (sub_pos_of_lt a b hab) (sub_pos_of_lt c d hcd)
+    have hid : (b - a) + (d - c) = (b + d) - (a + c) := by
+      apply add_left_cancel (c := a + c)
+      rw [OrderedField.add_comm (a + c) ((b + d) - (a + c)), sub_add_cancel,
+          OrderedField.add_assoc a c ((b - a) + (d - c)),
+          ← OrderedField.add_assoc c (b - a) (d - c),
+          OrderedField.add_comm c (b - a),
+          OrderedField.add_assoc (b - a) c (d - c),
+          OrderedField.add_comm c (d - c), sub_add_cancel,
+          ← OrderedField.add_assoc a (b - a) d,
+          OrderedField.add_comm a (b - a), sub_add_cancel]
+    rwa [hid] at hpos
+  have lt_tr : ∀ x y z : K, x < y → y < z → x < z :=
+    fun x y z hxy hyz => lt_of_le_of_lt (le_of_lt hxy) hyz
+  have hAEHw2 : 𝟎 < A * E * H * w2 :=
+    OrderedField.mul_pos (OrderedField.mul_pos (OrderedField.mul_pos hA hE) hH) hw2
+  have hstep1 : (D * w1) * (A * E * H * w2) < (C * w3 + Cp * w4) * (A * E * H * w2) :=
+    mul_lt_r _ _ _ hr2 hAEHw2
+  have hterm1 : (C * w3) * (A * E * H * w2) ≤ (B * D * Fv) * (H * w2 * w3) := by
+    have hHw2w3 : 𝟎 ≤ H * w2 * w3 := le_of_lt (OrderedField.mul_pos (OrderedField.mul_pos hH hw2) hw3)
+    have h := mul_le_mul_of_nonneg_right hc1 hHw2w3
+    have heq : (C * w3) * (A * E * H * w2) = (A * C * E) * (H * w2 * w3) := by
+      have h1 : C * (A * E * H) = (A * C * E) * H := by
+        rw [← OrderedField.mul_assoc C (A * E) H,
+            OrderedField.mul_comm C (A * E),
+            OrderedField.mul_assoc A E C, OrderedField.mul_comm E C,
+            ← OrderedField.mul_assoc A C E]
+      rw [OrderedField.mul_comm C w3,
+          OrderedField.mul_assoc w3 C (A * E * H * w2),
+          OrderedField.mul_comm w3 (C * (A * E * H * w2)),
+          ← OrderedField.mul_assoc C (A * E * H) w2, h1,
+          OrderedField.mul_assoc (A * C * E) H w2,
+          OrderedField.mul_assoc (A * C * E) (H * w2) w3]
+    rw [heq]
+    exact h
+  have hterm1_lt : (B * D * Fv) * (H * w2 * w3) < (B * D * E * H * w1) * w3 := by
+    have hBDHw3 : 𝟎 < B * D * H * w3 :=
+      OrderedField.mul_pos (OrderedField.mul_pos (OrderedField.mul_pos hB hD) hH) hw3
+    have h := mul_lt_r _ _ _ hr3 hBDHw3
+    have hl : (Fv * w2) * (B * D * H * w3) = (B * D * Fv) * (H * w2 * w3) := by
+      rw [OrderedField.mul_comm (Fv * w2) (B * D * H * w3),
+          OrderedField.mul_assoc (B * D) H w3,
+          OrderedField.mul_assoc (B * D) (H * w3) (Fv * w2),
+          OrderedField.mul_comm (H * w3) (Fv * w2),
+          ← OrderedField.mul_assoc (B * D) (Fv * w2) (H * w3),
+          ← OrderedField.mul_assoc (B * D) Fv w2,
+          OrderedField.mul_assoc (B * D * Fv) w2 (H * w3),
+          OrderedField.mul_comm w2 (H * w3),
+          OrderedField.mul_assoc H w3 w2, OrderedField.mul_comm w3 w2,
+          ← OrderedField.mul_assoc H w2 w3]
+    have hr : (E * w1) * (B * D * H * w3) = (B * D * E * H * w1) * w3 := by
+      rw [OrderedField.mul_comm (E * w1) (B * D * H * w3),
+          OrderedField.mul_assoc (B * D * H) w3 (E * w1),
+          OrderedField.mul_comm w3 (E * w1),
+          ← OrderedField.mul_assoc (B * D * H) (E * w1) w3,
+          ← OrderedField.mul_assoc (B * D * H) E w1,
+          OrderedField.mul_assoc (B * D) H E, OrderedField.mul_comm H E,
+          ← OrderedField.mul_assoc (B * D) E H]
+    rw [hl, hr] at h
+    exact h
+  have hterm2 : (Cp * w4) * (A * E * H * w2) ≤ (Bp * D * I) * (E * w2 * w4) := by
+    have hEw2w4 : 𝟎 ≤ E * w2 * w4 := le_of_lt (OrderedField.mul_pos (OrderedField.mul_pos hE hw2) hw4)
+    have h := mul_le_mul_of_nonneg_right hc2 hEw2w4
+    have heq : (Cp * w4) * (A * E * H * w2) = (A * Cp * H) * (E * w2 * w4) := by
+      have h1 : Cp * (A * E * H) = (A * Cp * H) * E := by
+        rw [← OrderedField.mul_assoc Cp (A * E) H,
+            OrderedField.mul_comm Cp (A * E),
+            OrderedField.mul_assoc A E Cp, OrderedField.mul_comm E Cp,
+            ← OrderedField.mul_assoc A Cp E,
+            OrderedField.mul_assoc (A * Cp) E H, OrderedField.mul_comm E H,
+            ← OrderedField.mul_assoc (A * Cp) H E]
+      rw [OrderedField.mul_comm Cp w4,
+          OrderedField.mul_assoc w4 Cp (A * E * H * w2),
+          OrderedField.mul_comm w4 (Cp * (A * E * H * w2)),
+          ← OrderedField.mul_assoc Cp (A * E * H) w2, h1,
+          OrderedField.mul_assoc (A * Cp * H) E w2,
+          OrderedField.mul_assoc (A * Cp * H) (E * w2) w4]
+    rw [heq]
+    exact h
+  have hterm2_lt : (Bp * D * I) * (E * w2 * w4) < (Bp * D * E * H * w1) * w4 := by
+    have hBpDEw4 : 𝟎 < Bp * D * E * w4 :=
+      OrderedField.mul_pos (OrderedField.mul_pos (OrderedField.mul_pos hBp hD) hE) hw4
+    have h := mul_lt_r _ _ _ hr4 hBpDEw4
+    have hl : (I * w2) * (Bp * D * E * w4) = (Bp * D * I) * (E * w2 * w4) := by
+      rw [OrderedField.mul_comm (I * w2) (Bp * D * E * w4),
+          OrderedField.mul_assoc (Bp * D) E w4,
+          OrderedField.mul_assoc (Bp * D) (E * w4) (I * w2),
+          OrderedField.mul_comm (E * w4) (I * w2),
+          ← OrderedField.mul_assoc (Bp * D) (I * w2) (E * w4),
+          ← OrderedField.mul_assoc (Bp * D) I w2,
+          OrderedField.mul_assoc (Bp * D * I) w2 (E * w4),
+          OrderedField.mul_comm w2 (E * w4),
+          OrderedField.mul_assoc E w4 w2, OrderedField.mul_comm w4 w2,
+          ← OrderedField.mul_assoc E w2 w4]
+    have hr : (H * w1) * (Bp * D * E * w4) = (Bp * D * E * H * w1) * w4 := by
+      rw [OrderedField.mul_comm (H * w1) (Bp * D * E * w4),
+          OrderedField.mul_assoc (Bp * D * E) w4 (H * w1),
+          OrderedField.mul_comm w4 (H * w1),
+          ← OrderedField.mul_assoc (Bp * D * E) (H * w1) w4,
+          ← OrderedField.mul_assoc (Bp * D * E) H w1]
+    rw [hl, hr] at h
+    exact h
+  have ht1 : (C * w3) * (A * E * H * w2) < (B * D * E * H * w1) * w3 :=
+    lt_of_le_of_lt hterm1 hterm1_lt
+  have ht2 : (Cp * w4) * (A * E * H * w2) < (Bp * D * E * H * w1) * w4 :=
+    lt_of_le_of_lt hterm2 hterm2_lt
+  have hsum : (C * w3 + Cp * w4) * (A * E * H * w2)
+            < (D * E * H * w1) * (B * w3 + Bp * w4) := by
+    rw [right_distrib]
+    have hadd := add_lt _ _ _ _ ht1 ht2
+    have hrhs : (B * D * E * H * w1) * w3 + (Bp * D * E * H * w1) * w4
+              = (D * E * H * w1) * (B * w3 + Bp * w4) := by
+      have ha : (B * D * E * H * w1) * w3 = (D * E * H * w1) * (B * w3) := by
+        rw [OrderedField.mul_comm B D,
+            OrderedField.mul_assoc D B E, OrderedField.mul_comm B E, ← OrderedField.mul_assoc D E B,
+            OrderedField.mul_assoc (D * E) B H, OrderedField.mul_comm B H, ← OrderedField.mul_assoc (D * E) H B,
+            OrderedField.mul_assoc (D * E * H) B w1, OrderedField.mul_comm B w1, ← OrderedField.mul_assoc (D * E * H) w1 B,
+            OrderedField.mul_assoc (D * E * H * w1) B w3]
+      have hb : (Bp * D * E * H * w1) * w4 = (D * E * H * w1) * (Bp * w4) := by
+        rw [OrderedField.mul_comm Bp D,
+            OrderedField.mul_assoc D Bp E, OrderedField.mul_comm Bp E, ← OrderedField.mul_assoc D E Bp,
+            OrderedField.mul_assoc (D * E) Bp H, OrderedField.mul_comm Bp H, ← OrderedField.mul_assoc (D * E) H Bp,
+            OrderedField.mul_assoc (D * E * H) Bp w1, OrderedField.mul_comm Bp w1, ← OrderedField.mul_assoc (D * E * H) w1 Bp,
+            OrderedField.mul_assoc (D * E * H * w1) Bp w4]
+      rw [ha, hb, ← OrderedField.left_distrib]
+    rwa [hrhs] at hadd
+  have hDEHw1 : 𝟎 < D * E * H * w1 :=
+    OrderedField.mul_pos (OrderedField.mul_pos (OrderedField.mul_pos hD hE) hH) hw1
+  have hstep3 : (D * E * H * w1) * (B * w3 + Bp * w4) < (D * E * H * w1) * (A * w2) :=
+    mul_lt_l _ _ _ hr1 hDEHw1
+  have hfinal : (D * w1) * (A * E * H * w2) < (D * E * H * w1) * (A * w2) :=
+    lt_tr _ _ _ (lt_tr _ _ _ hstep1 hsum) hstep3
+  have hmatch : (D * w1) * (A * E * H * w2) = (D * E * H * w1) * (A * w2) := by
+    have hAEH : A * E * H = A * (E * H) := OrderedField.mul_assoc A E H
+    rw [hAEH,
+        OrderedField.mul_assoc D w1 (A * (E * H) * w2),
+        OrderedField.mul_comm w1 (A * (E * H) * w2),
+        OrderedField.mul_assoc (A * (E * H)) w2 w1,
+        OrderedField.mul_comm w2 w1,
+        ← OrderedField.mul_assoc (A * (E * H)) w1 w2,
+        ← OrderedField.mul_assoc D (A * (E * H) * w1) w2,
+        ← OrderedField.mul_assoc D (A * (E * H)) w1,
+        ← OrderedField.mul_assoc D A (E * H), OrderedField.mul_comm D A,
+        OrderedField.mul_assoc A D (E * H),
+        OrderedField.mul_assoc A (D * (E * H)) w1,
+        OrderedField.mul_assoc A (D * (E * H) * w1) w2,
+        OrderedField.mul_comm A ((D * (E * H) * w1) * w2),
+        OrderedField.mul_assoc (D * (E * H) * w1) w2 A,
+        OrderedField.mul_comm w2 A,
+        ← OrderedField.mul_assoc D E H]
+  rw [hmatch] at hfinal
+  exact not_le_of_lt hfinal (OrderedField.le_refl _)
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -2119,5 +2386,7 @@ end OrderedFieldLemmas
 #print axioms kaltsit_theorem_X_product_rule_regret_bound
 #print axioms kaltsit_theorem_XI_ray_threshold_tight
 #print axioms kaltsit_theorem_XII_hazard_potential_telescope
+#print axioms kaltsit_theorem_XIII_cone_apriori_bound
+#print axioms kaltsit_theorem_XIV_core4_productive_cycle
 
 end Quitting4P

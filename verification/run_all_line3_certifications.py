@@ -1,5 +1,5 @@
 """Master Reproducible Verification Runner for Four-Player and General Quitting Games.
-Runs all 45 Tier 1 (Lean 4.14.0), Tier 2 (Exact Rational / SymPy / Bernstein), and
+Runs all 47 Tier 1 (Lean 4.14.0), Tier 2 (Exact Rational / SymPy / Bernstein), and
 Tier 3 (Z3 SMT / Outward-Rounded Interval Arithmetic) certification scripts in sequence.
 """
 import os
@@ -38,7 +38,7 @@ CHECKS = [
     ("24. Wave 2: HF5 #7 71D Interval Return (8/8) & Unbounded-a Bridge",   "verify_sp3_sp4_switching.py"),
     ("25. Wave 3: SP3.3 Multi-Down-Player (U) & 12 Non-SC Exact Audit",     "verify_sp33_down_player_and_nonsc.py"),
     ("26. Wave 4B: SP7.1 Multistate Cycle SP3.3 Lift (22 supports + Z3)",   "verify_sp7_multistate_cycle_sp33.py"),
-    ("27. Lean 4.14.0 Kernel Formalization (30/30 Core Theorems, 0 sorry)", "verify_lean4_quitting_4p.py"),
+    ("27. Lean 4.14.0 Kernel Formalization (32/32 Core Theorems, 0 sorry)", "verify_lean4_quitting_4p.py"),
     ("28. Wave 4A: Dynamic-Floor SP3.3, Quadratic Dual & Word Bound (Z3)",  "verify_wave4a_dynamic_floor_and_dual.py"),
     ("29. Wave 5: SC Residual Obstructions (20/21) & Graph 694 Dichotomy",  "verify_wave5_sc8_and_694_dichotomy.py"),
     ("30. Wave 5: 4D Cubic Dual, Strict-Kink Sunspot & Subgame Lifting",    "verify_wave5_cubic_kink_and_lift.py"),
@@ -57,6 +57,8 @@ CHECKS = [
     ("43. Kal'tsit Theorems VIII & X (Wave 14: NC Selection, (BE) & LCP)",      "verify_wave14_kaltsit8_10.py"),
     ("44. Kal'tsit Theorem IX (Wave 14: 60D TRUE_SUPER660 & Period-6 Cycle)",   "verify_wave14_kaltsit9_code660.py"),
     ("45. Kal'tsit Theorems XI-XII (Wave 15: Core4 Deg-4 Sharpness & Escapes)", "verify_wave15_kaltsit11_12.py"),
+    ("46. Kal'tsit Theorem XIII (Wave 16: 660 Cone Index & Krawczyk Cycle)",    "verify_wave16_kaltsit13_cone_index.py"),
+    ("47. Kal'tsit Theorem XIV (Wave 16: Core4 3-Cycle & Comp-660 Index)",      "verify_wave16_kaltsit14_core4_and_660.py"),
 ]
 
 def main():
@@ -68,7 +70,7 @@ def main():
     t_all = time.time()
     passed = 0
     print("=" * 88)
-    print("FOUR-PLAYER & GENERAL QUITTING GAMES — MASTER CERTIFICATION SUITE (45 CHECKS)")
+    print("FOUR-PLAYER & GENERAL QUITTING GAMES — MASTER CERTIFICATION SUITE (47 CHECKS)")
     print("=" * 88)
     for label, script in selected:
         path = DIR / script

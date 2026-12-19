@@ -1219,3 +1219,211 @@ exact rational \texttt{Fraction} arithmetic in
 differences are nonpositive, and both cycles close identically with
 one-period opponent survivals $1/64$ and $(3/5,2/3,5/8,1/2)$).
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem XIII: LCP degree forcing, three-player
+inconsistency, and alternating-pair positive-cone annular index theorem on
+class~660]\label{thm:kaltsit-13}
+\leavevmode
+\begin{enumerate}
+\item \emph{Stationary degree forcing and three-player inconsistency.}
+For every $n\ge2$, if a solo-centered quitting game $\Gamma$ satisfies no
+forced-quit equilibrium~\textup{(1)}, no nonzero stationary
+equilibrium~\textup{(2)}, and $R_0$, then the complementarity normal map
+$\Phi_M(x)=x-[x-Mx]_+$ has local degree $\operatorname{ind}_{\mathrm{LCP}}(M)
+=+1$, so there exists $w\ge0$ with $Mw\ge\ones$. For $n=3$, hypotheses
+\textup{(1)}, \textup{(2)}, and bounded continuous drift~\textup{(3)}
+cannot hold simultaneously (without assuming negative collisions): $M$
+must be a directed $3$-cycle with $a_1a_2a_3>b_1b_2b_3$, producing a
+periodic continuous lone-actor trajectory in $Q_+\cap K$.
+\item \emph{Alternating-pair positive-cone annular index theorem on strict
+class~$660$.} Let $\Gamma$ be any four-player quitting game whose
+singleton matrix $M$ has strict class~$660$ sign pattern (mutual-positive
+pairs $\{1,2\}$ and $\{3,4\}$, all cross-pair entries strictly negative)
+and whose participant collisions satisfy $r_i(S)\le0$ for all $|S|\ge2$,
+$i\in S$ (in particular under negative collisions~\textup{\texttt{(NC)}}).
+Assume positive feasibility ($\exists w>0$ with $Mw>0$, which follows
+automatically from~\textup{(1)}+\textup{(2)}+$R_0$ by part~(1)) and that
+for \emph{either} cross-pair matching---say $A=\{1,3\}$, $B=\{2,4\}$---the
+four intra-pair participant collisions obey
+\[
+ M_{ij}<r_i(\{i,j\})\le0 \qquad (\{i,j\}\in\{A,B\}).
+\]
+With \emph{no} sign or magnitude restrictions on any of the remaining
+collision payoffs (in particular arbitrary signed outsider payoffs
+$P_i=r_i(\{k,\ell\})$), there exists a strictly positive period-$2$
+alternating-pair backward Nash orbit $(y^A,q^A)\leftrightarrow(y^B,q^B)$
+in $K$, whence $H_{\sup}=\infty$ and $d_*(\Gamma)=0$.
+\item \emph{Forced-pair outsider necessity and certified mixed-sign
+class~$660$ witness \textup{\texttt{Q7\_CYC660}}.} Under~\textup{(1)}
+and~\textup{\texttt{(NC)}}, whenever $r_i(\{i,j\})\ge M_{ij}$ and
+$r_j(\{i,j\})\ge M_{ji}$, some nonparticipant $k\notin\{i,j\}$ must obey
+$r_k(\{i,j\})<r_k(\{i,j,k\})\le-\delta<0$. Conversely, the explicit
+all-half-integer cyclic-breaker table \textup{\texttt{Q7\_CYC660}} (with
+$M_{ii}=0$, mutual-positive $+3$, cross-pair $-1$, participant collisions
+$\le-1/2$, and mixed-sign cross-pair outsider payoffs $+1$ and $-2$)
+simultaneously satisfies all $11$ nonzero principal minors (eigenvalues
+$-3,-3,5,1$), $R_0$, uniform bounded continuous drift $\le\log(1+U)$,
+\textup{\texttt{(NC)}} ($\delta=1/2$), zero forced-quit equilibrium for
+all $y\in\R^4$ ($4\times$ native Z3 \textup{\texttt{QF\_NRA}} UNSAT),
+zero stationary equilibrium ($145$ exact Bernstein nodes), failure of
+subgame lifting and static SP3.3 ($m_i\le-1/2<0$), and admits a
+Krawczyk-certified strictly positive period-$2$ alternating-pair Nash
+orbit ($x_0=x_1\approx0.54933$, $x_2=x_3\approx0.78070$, one-period
+opponent survivals $\le0.23395<1$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), writing $B_i(q)=C_i(q)-(1-d_i(q))Q_i(q)$ and
+$y=(1-c)^{-1}\sum_{S\ne\varnothing}\Pr_q(S)r(S)\in K$ for $q\ne0$ gives
+$(1-c)(C_i+d_i y_i-Q_i)=B_i(q)$, so~\textup{(1)}+\textup{(2)} imply that
+$G(x)=x-\Pi_{[0,1]^n}(x-B(\Pi_{[0,1]^n}x))$ has unique zero $x=0$ with
+global degree $+1$. Since $B(q)=Mq+O(\|q\|^2)$ and $M\in R_0$, the
+straight-line homotopy to $\Phi_M(x)=x-[x-Mx]_+$ has no zeros on a small
+sphere, giving $\operatorname{ind}_{\mathrm{LCP}}(M)=+1$ and hence
+$\exists w\ge0$ with $Mw\ge\ones$. For $n=3$, every column has a negative
+entry by $R_0$, which forces $w>0$ and a directed $3$-cycle sign pattern
+with $a_1a_2a_3>b_1b_2b_3$; the lone-actor return map $P=f_3\circ f_2\circ
+f_1$ satisfies $P'(0)=a_1a_2a_3/(b_1b_2b_3)>1$ and $P(u)<a_3$, yielding a
+fixed point $u_*>0$ and a periodic continuous drift orbit contained in
+$Q_+\cap K$ by convexity, contradicting~\textup{(3)}.
+
+In part~(2), label for each player $i$ their mutual-positive partner
+$k(i)$, active-pair partner $j(i)$, and remaining opponent $\ell(i)$, and
+set $a_i=M_{ik}>0$, $b_i=-M_{ij}>0$, $d_i^*=-M_{i\ell}>0$,
+$L_i=-r_i(\{i,j\})\in[0,b_i)$, $P_i=r_i(\{k,\ell\})=P_i^+-P_i^-$. In odds
+$x_i=q_i/(1-q_i)>0$, active indifference forces $u_i=(b_i-L_i)x_j>0$ and
+$v_i=-L_i x_j/(1+x_j)\le0$, and closure at the inactive stage is
+equivalent to $x=\mathcal{T}(x)$ on $\R_+^4$, where
+\[
+ \mathcal{T}_{k(i)}(x)=\frac{d_i^*x_\ell+(b_i-L_i)x_j(1+x_k)(1+x_\ell)
+ +L_i x_j/(1+x_j)+P_i^- x_k x_\ell}{a_i+P_i^+ x_\ell}.
+\]
+At $x=0$, $D\mathcal{T}(0)w<w\iff Mw>0$, so $\mathcal{T}$ is a strict
+contraction in $\|\cdot\|_w$ on a small cone ball $\{\|x\|_w\le r\}$,
+giving $\operatorname{ind}_{\R_+^4}(\mathcal{T},\{\|x\|_w<r\})=+1$.
+Whenever $x\ge0$ satisfies $\mathcal{T}(x)\le x$, dropping nonnegative
+numerator terms yields $(b_i-L_i)x_j(1+x_k)(1+x_\ell)\le x_k(a_i+P_i^+x_\ell)$,
+whence $(b_i-L_i)x_j\le\max(a_i,P_i^+)$ (machine-verified in Lean~4.14.0);
+thus the translation homotopy $\mathcal{T}+s\ones$ has no boundary fixed
+points on a large cone ball $\{\|x\|_w<R\}$ and no fixed points for large
+$s$, giving $\operatorname{ind}_{\R_+^4}(\mathcal{T},\{\|x\|_w<R\})=0$
+and annular index $-1$. Any boundary fixed point $x_k=0$ forces
+$x_j=x_\ell=0$ and then $x_i=0$, so the annular fixed point is strictly
+positive ($x>0$). Inactive best-response holds strictly since
+$Q_i\le0<u_i$ (as $r_i(S)\le0$ for $|S|\ge2,i\in S$), and $y^A,y^B\in K$
+by convex combination of absorbing payoffs.
+
+In part~(3), if $r_k(\{i,j,k\})\le r_k(\{i,j\})$ for both outsiders, the
+pure profile $e_i+e_j$ would be a forced-quit Nash equilibrium. For
+\texttt{Q7\_CYC660}, every $2\times2$, $3\times3$, and $4\times4$
+principal minor is nonzero (so continuous drift is piecewise lone-actor
+and cannot switch once a player acts, bounding total hazard by
+$\log(1+U)$); all algebraic identities, $4\times$ native Z3
+\texttt{QF\_NRA} extinction UNSATs, $145$-node exact Bernstein stationarity
+exclusion, and outward-rounded Krawczyk interval Newton certification of
+the period-$2$ orbit are verified in \texttt{verify\_\allowbreak
+wave16\_\allowbreak kaltsit13\_\allowbreak cone\_\allowbreak index.py}.
+\end{proof}
+
+\begin{theorem}[Kal'tsit Theorem XIV: Core4 productive $3$-cycle cone
+index, complementary class~660 finite-box index, and nonnegative-outsider
+obstruction]\label{thm:kaltsit-14}
+\leavevmode
+\begin{enumerate}
+\item \emph{Productive $3$-cycle and $3$-inequality lone-actor cone index
+on the shared-edge double-$3$-cycle (Core4 / class~$625$) pattern.}
+Let $M$ have the strict Core4 sign pattern ($M_{12}=A$, $M_{13}=-B$,
+$M_{14}=-B'$, $M_{21}=-D$, $M_{23}=C$, $M_{24}=C'$, $M_{31}=E$,
+$M_{32}=-F$, $M_{34}=-G'$, $M_{41}=H$, $M_{42}=-I$, $M_{43}=-G$, all
+letters strictly positive) with $Mw>0$ for some $w>0$ (automatic from
+\textup{(1)}+\textup{(2)}+$R_0$ by Theorem~\ref{thm:kaltsit-13}(1)). Then:
+\begin{enumerate}
+\item[(a)] at least one of the two $3$-cycles is strictly productive:
+$ACE>BDF$ or $AC'H>B'DI$ (machine-verified in Lean~4.14.0);
+\item[(b)] whenever $ACE>BDF$, setting $L=ACE/(BDF)>1$,
+$\beta=E/F$, $\gamma=A/B$, $J=1+\beta+\beta\gamma$, there is a unique
+strictly positive period-$3$ lone-actor odds triple
+$a=(L-1)/J$, $b=\beta a/(1+a)$, $c=\gamma b/(1+b)$ (annular cone index
+$-1$), with spectator continuation $z=((1+c)a/\Delta)\Xi$
+($\Delta=(1+a)(1+b)(1+c)-1$, $\Xi=H-IE/F-GD/C$),
+$h=(z-Gc)/(1+c)$, $k=(h+Ha)/(1+a)$. Under~\textup{\texttt{(NC)}}, the
+lone-actor schedule $\{1\}\to\{2\}\to\{3\}\to\{1\}$ is a backward Nash
+orbit (whence $H_{\sup}=\infty$ and $d_*(\Gamma)=0$) \emph{if and only if}
+at most three participant pair-collision entries obey
+$r_4(\{1,4\})\le H+h/a$, $r_4(\{2,4\})\le -I+k/b$, and
+$r_4(\{3,4\})\le -G+z/c$ (all remaining collision entries unrestricted);
+when $\Xi\ge0$ only the single inequality $r_4(\{3,4\})\le-G+z/c$ is
+needed, and when $\Xi\ge Gc\Delta/((1+c)a)$ \emph{zero} additional
+collision inequalities beyond~\textup{\texttt{(NC)}} are needed. In
+particular, an explicit Core4 game with $H=21/10$ ($\Xi=0$, $R_0$,
+$\deg(-M)=+1$, $4\times$ Z3 extinction UNSAT for all $y\in\R^4$, $571$
+Bernstein nodes) closes via a period-$3$ lone-actor cycle dipping outside
+$Q_+$ at $h=-1/50<0$ using only $r_4(\{3,4\})=-1/5\le-1/10$.
+\end{enumerate}
+\item \emph{Finite-box annular cone index and nonnegative-outsider sign
+obstruction on complementary class~$660$.} On strict class~$660$ with
+$Mw>0$ ($w>0$) and~\textup{\texttt{(NC)}}:
+\begin{enumerate}
+\item[(a)] even when cross-pair collisions reverse
+($L_i=-r_i(\{i,s(i)\})>-M_{i,s(i)}=G_i$, forcing negative active inputs
+$u_i=-(L_i-G_i)x_{s(i)}<0$), the finite-box annular cone-index lemma
+($\operatorname{ind}_{\rm small}=+1$, $\operatorname{ind}_{\rm large}=0$
+via irreducible lower bound $B$ and single quadratic expansion
+$\kappa\eta^2\rho>1$) produces strictly positive period-$2$ backward Nash
+orbits ($H_{\sup}=\infty$) for both cross-pair alternation (under
+$h_i=L_i/(1+\rho)-(L_i-G_i)(1+\rho)^2>0$, $(K_{i_0}/P_{i_0})\eta^2\rho>1$,
+and $L_{i,p(i)}\ge(L_i-G_i)(1+\rho)^2P_i/h_i$, allowing mixed-sign
+outsider payoffs $N_i-\rho R_i^+>0$) and mutual-positive-pair alternation
+(under $(K_{i_0}/(a_{i_0}D_\rho))\eta^2\rho>1$ and
+$L_{ij}\ge(a_i/P_i)N_{ij}$, $T_i\ge(a_i/P_i)K_i$);
+\item[(b)] \emph{sharp nonnegative-outsider sign obstruction}: if all
+four relevant nonparticipant pair payoffs obey $R_i\ge0$, then \emph{no}
+strictly positive period-$2$ affine orbit exists for either cross-pair
+alternation (when $L_i>G_i$) or mutual-positive-pair alternation;
+\item[(c)] \emph{exact cross-pair blocker necessity}: under~\textup{(1)}
+and~\textup{\texttt{(NC)}} on strict class~$660$, every player $j$ must
+have a cross-pair blocker $k$ with $M_{kj}<r_k(\{k,j\})<0$ (otherwise
+$e_j$ is a pure solo forced-quit equilibrium at $r(\varnothing)$ and a
+stationary equilibrium at $r(\{j\})$); hence the full-reversal regime
+$r_i(\{i,j\})<M_{ij}$ on all eight cross-pair entries (and in particular
+the mutual-positive-pair inequality $L_{ij}\ge(a_i/P_i)N_{ij}$)
+automatically triggers solo extinction and violates~\textup{(1)}
+and~\textup{(2)}.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1a), if both $ACE\le BDF$ and $AC'H\le B'DI$, multiplying
+$Dw_1<Cw_3+C'w_4$ by $AEHw_2>0$ and substituting $Fw_2<Ew_1$, $Iw_2<Hw_1$,
+and $Bw_3+B'w_4<Aw_2$ yields the strict contradiction
+$ADEHw_1w_2<ADEHw_1w_2$ (machine-verified in Lean~4.14.0). In part~(1b),
+eliminating $b,c$ from $Da=Cf(c)$, $Fb=Ef(a)$, $Bc=Af(b)$ yields the
+inverse return map $\mathcal{T}(a)=a/(L-Ja)$ with annular index $-1$ and
+unique fixed point $a=(L-1)/J$; solving player~$4$'s affine cycle gives
+$z=((1+c)a/\Delta)\Xi$, all six inactive inequalities for players
+$1,2,3$ hold automatically by~\textup{\texttt{(NC)}}, and player~$4$'s
+three inactive inequalities reduce to the stated bounds (which collapse to
+one inequality when $\Xi\ge0$ since $k\ge Ib>0$ and $h>-Ha$, and to zero
+when $z\ge Gc$).
+
+In part~(2a), on the closed box $\overline{B}_\rho=[0,\rho]^4$,
+$D\mathcal{T}(0)w<w\iff Mw>0$ gives $\operatorname{ind}_{\rm small}=+1$,
+while $\mathcal{T}\ge Bx$ (irreducible of diameter~$2$) propagates
+$\|x\|_\infty=\rho$ to $x_\ell\ge\eta\rho$ on all coordinates so the
+single quadratic term $\kappa x_u x_v\ge\kappa\eta^2\rho^2>\rho$ excludes
+boundary fixed points of $\mathcal{T}+t\ones$ ($t\ge0$), giving
+$\operatorname{ind}_{\rm large}=0$, annular index $-1$, and a strictly
+positive fixed point obeying the output Nash inequalities. In part~(2b),
+if $R_i\ge0$ on a positive solution $x>0$, dropping positive nonlinear
+terms gives $P_i x_{p(i)}<G_i x_{s(i)}+N_i x_{n(i)}$ (cross-pair) or
+$P_i x_{s(i)}<N_{ij}x_j+N_{ik}x_k$ (mutual-positive-pair); choosing
+$\ell\in\arg\max_m(x_m/w_m)$ contradicts $Mw>0$. In part~(2c), if
+$r_i(\{i,j\})\le M_{ij}$ for all $i\ne j$ (which holds automatically for
+the mutual-positive partner under~\textup{\texttt{(NC)}}), then
+$e_j\in\mathrm{NE}(y)$ whenever $y_j\le0$, yielding forced-quit
+equilibrium at $r(\varnothing)$ and stationary equilibrium at $r(\{j\})$.
+All symbolic identities, the Core4 Corollary~1A/1B witnesses ($571$
+Bernstein nodes, $4\times$ Z3 UNSAT), and the negative-input period-$2$
+check are verified in \texttt{verify\_\allowbreak wave16\_\allowbreak
+kaltsit14\_\allowbreak core4\_\allowbreak and\_\allowbreak 660.py}.
+\end{proof}

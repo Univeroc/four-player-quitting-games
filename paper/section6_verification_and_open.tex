@@ -10,11 +10,11 @@ passage to infinite returns and the game-theoretic interpretation
 remain analytic.
 
 The file \texttt{Quitting4P/\allowbreak CoreTheorems.lean} inside
-\texttt{lean4\_\allowbreak quitting\_\allowbreak 4p} proves thirty results
+\texttt{lean4\_\allowbreak quitting\_\allowbreak 4p} proves thirty-two results
 over an abstract ordered field. Names are relative to \texttt{Quitting4P}.
 In the audit column, 0 means no axioms, P means \texttt{propext},
 and C means \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. All thirty \texttt{\#print axioms} outputs in
+\texttt{Quot.sound}. All thirty-two \texttt{\#print axioms} outputs in
 Lean 4.14.0 show zero uses of \texttt{sorry} and zero custom axioms.
 
 \begin{center}
@@ -84,6 +84,10 @@ $A,B\ge0,\ A+B=z_1z_2,\ \mu\le b,c,\ bA,cB\le R_{\max}\Rightarrow\mu z_1z_2\le2R
 $\alpha\ge0,\ A_0\ge0,\ rc_2\ge(1-r)c_3\Rightarrow m\le((2+r)\alpha-1)(c_2+c_3)$. & 0\\
 \verb|kaltsit_theorem_XII_hazard_potential_telescope| &
 $V_t\ge0,\ H_t+V_{t+1}\le V_t\Rightarrow\sum_{t<T}H_t\le V_0$. & 0\\
+\verb|kaltsit_theorem_XIII_cone_apriori_bound| &
+$(b_i-L_i)x_j(1+x_k)(1+x_\ell)\le x_k(a_i+P_i^+x_\ell)\Rightarrow(b_i-L_i)x_j\le M_{\max}$. & C\\
+\verb|kaltsit_theorem_XIV_core4_productive_cycle| &
+$Mw>0$ on Core4 excludes $ACE\le BDF\wedge AC'H\le B'DI$. & P\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -106,7 +110,7 @@ temporary directory and Python interpreter paths. Adjust those paths
 and the Lean wrapper's Lake and Elan paths on relocation. Check 27
 cleans and rebuilds the Lean package. The runner counts missing
 scripts against the total and accepts a check only on exit code zero.
-The complete run returned 45 passes.
+The complete run returned 47 passes.
 
 In the tables, R denotes Python \texttt{Fraction}, S denotes SymPy,
 B denotes exact Bernstein subdivision, and Z denotes Z3
@@ -149,7 +153,7 @@ No. & Subject & Tier & Method & Script\\\midrule
 24 & HF5 \#7 and unbounded $a$ & 2,3 & RSDZ & \verb|verify_sp3_sp4_switching.py|\\
 25 & SP3.3 and twelve digraphs & 2,3 & SBZ & \verb|verify_sp33_down_player_and_nonsc.py|\\
 26 & Cycle and two-phase example & 2,3 & SZ & \verb|verify_sp7_multistate_cycle_sp33.py|\\
-27 & Thirty declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
+27 & Thirty-two declarations above & 1 & L & \verb|verify_lean4_quitting_4p.py|\\
 28 & Graph 595, dual and words & 2,3 & RSBZ & \verb|verify_wave4a_dynamic_floor_and_dual.py|\\
 29 & SC 8/9 obstructions \& 694 & 2,3 & RBZ & \verb|verify_wave5_sc8_and_694_dichotomy.py|\\
 30 & 4D cubic dual, kink \& lift & 2,3 & RSZ & \verb|verify_wave5_cubic_kink_and_lift.py|\\
@@ -168,6 +172,8 @@ No. & Subject & Tier & Method & Script\\\midrule
 43 & Kal'tsit VIII \& X: NC (BE) \& LCP & 2,3 & RSBZ & \verb|verify_wave14_kaltsit8_10.py|\\
 44 & Kal'tsit IX: 60D TRUE\_SUPER660 & 2,3 & RBZ & \verb|verify_wave14_kaltsit9_code660.py|\\
 45 & Kal'tsit XI--XII: Core4 deg-4 \& escapes & 2 & RS & \verb|verify_wave15_kaltsit11_12.py|\\
+46 & Kal'tsit XIII: 660 cone index & 2,3 & RSBZI & \verb|verify_wave16_kaltsit13_cone_index.py|\\
+47 & Kal'tsit XIV: Core4 \& comp-660 & 2,3 & RSBZ & \verb|verify_wave16_kaltsit14_core4_and_660.py|\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -218,9 +224,12 @@ negative-region viability contraction of Kal'tsit Theorem~VII
 of Kal'tsit Theorem~VIII (Theorem~\ref{thm:kaltsit-8}), the
 product-rule regret lower bound of Kal'tsit Theorem~X
 (Theorem~\ref{thm:kaltsit-10}), the tightened conical-ray threshold of
-Kal'tsit Theorem~XI (Theorem~\ref{thm:kaltsit-11}), and the
+Kal'tsit Theorem~XI (Theorem~\ref{thm:kaltsit-11}), the
 hazard-potential telescoping bound of Kal'tsit Theorem~XII
-(Theorem~\ref{thm:kaltsit-12}).
+(Theorem~\ref{thm:kaltsit-12}), the cone fixed-point a priori bound
+of Kal'tsit Theorem~XIII (Theorem~\ref{thm:kaltsit-13}), and the Core4
+productive $3$-cycle dichotomy of Kal'tsit Theorem~XIV
+(Theorem~\ref{thm:kaltsit-14}).
 Checks 29 and 32 certify all $21/21$ residual obstructions (including code
 $694$) and the Graph~$595$ separation for Theorem~\ref{thm:upper-set};
 Check 30 checks the 4D 35-monomial cubic identities, strict-kink example,
@@ -280,7 +289,18 @@ and Young identities for the all-integer Core4 degree-$4$ quartic
 ($H\ge893/1000$ on $\R_+^4$, $x^*\in(0,2/125)^4$), and exact rational
 period-$4$ and period-$3$ global periodic escapes of Counterexamples~A
 and~B for Kal'tsit Theorems~XI--XII
-(Theorems~\ref{thm:kaltsit-11}--\ref{thm:kaltsit-12}). Check 26 reconstructs 22 support
+(Theorems~\ref{thm:kaltsit-11}--\ref{thm:kaltsit-12}); and Check 46
+certifies the stationary identity, $3$-player return derivative,
+alternating-pair cone-map algebra, and mixed-sign class~$660$ witness
+\texttt{Q7\_CYC660} ($4\times$ Z3 extinction UNSAT for all $y\in\R^4$,
+$145$ Bernstein nodes, outward-rounded Krawczyk interval Newton
+period-$2$ cycle) of Kal'tsit Theorem~XIII
+(Theorem~\ref{thm:kaltsit-13}); and Check 47 certifies the closed-form
+Core4 period-$3$ lone-actor cone index, the $\deg(-M)=+1$ Corollary~1A
+($571$ Bernstein nodes, $4\times$ Z3 UNSAT) and Corollary~1B witnesses,
+the complementary class~$660$ finite-box cone-index identities, and the
+cross-pair blocker solo-extinction test of Kal'tsit Theorem~XIV
+(Theorem~\ref{thm:kaltsit-14}). Check 26 reconstructs 22 support
 systems for the example following Theorem~\ref{thm:sp71-cycle}.
 The transfers are analytic. Checks 21 and 24 supply the polynomial
 tests in Theorem~\ref{thm:core4-unbounded}. For the dual results,
