@@ -71,6 +71,7 @@ def main():
         "kaltsit_theorem_XII_hazard_potential_telescope",
         "kaltsit_theorem_XIII_cone_apriori_bound",
         "kaltsit_theorem_XIV_core4_productive_cycle",
+        "kaltsit_theorem_XV_overlap_obstruction_and_face_cert",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

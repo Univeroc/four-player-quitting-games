@@ -1427,3 +1427,100 @@ Bernstein nodes, $4\times$ Z3 UNSAT), and the negative-input period-$2$
 check are verified in \texttt{verify\_\allowbreak wave16\_\allowbreak
 kaltsit14\_\allowbreak core4\_\allowbreak and\_\allowbreak 660.py}.
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem XV: Blocker-digraph uniqueness,
+negative-output overlap obstruction, and rectangular-to-annular cone
+index for class~660 Subcases~IIa and~IIb]\label{thm:kaltsit-15}
+Let $\Gamma$ be a strict class~$660$ four-player quitting game obeying
+\textup{(1)}, \textup{\texttt{(NC)}}, and $Mw>0$ ($w>0$), and let
+$\mathcal{G}_{\mathrm{blk}}$ be its cross-pair blocker digraph on
+$K_{2,2}$ ($j\to k\iff M_{kj}<r_k(\{k,j\})<0$).
+\begin{enumerate}
+\item \emph{Exact $K_{2,2}$ classification and directed $4$-cycle
+uniqueness under nonnegative outsider pairs.} By
+Theorem~\ref{thm:kaltsit-14}(2c), every vertex has out-degree $\ge1$ in
+$\mathcal{G}_{\mathrm{blk}}$, so up to relabeling either
+$\mathcal{G}_{\mathrm{blk}}$ has a bidirectional perfect matching
+(already closed unconditionally by Theorem~\ref{thm:kaltsit-13}(2)), or
+it is a \emph{directed $4$-cycle} (Subcase~IIa: $0\to1\to2\to3\to0$ in
+cyclic order $(1,3,2,4)$), or it has a single bidirectional edge
+(Subcase~IIb: $1\leftrightarrow3$, $2\to3$, $4\to1$). Moreover, any
+bidirectional edge $i\leftrightarrow j$ requires a negative outsider pair
+payoff ($r_k(\{i,j\})<r_k(\{i,j,k\})\le-\delta<0$ for some
+$k\notin\{i,j\}$); hence whenever all nonparticipant pair payoffs are
+nonnegative ($r_i(\{j,k\})\ge0$), Subcase~IIb and Case~I are impossible
+and $\mathcal{G}_{\mathrm{blk}}$ is \emph{uniquely} the directed $4$-cycle
+(Subcase~IIa).
+\item \emph{Universal negative-output overlap obstruction.} Under
+strict~\textup{\texttt{(NC)}}, every active player's output is strictly
+negative ($v_a=r_a(\{a,b\})q(y)<0$), so no player remaining active at two
+consecutive stages can have a strictly positive required continuation
+input at the second stage (machine-verified in Lean~4.14.0). In
+Subcase~IIa, this unconditionally eliminates the reverse rotating
+overlapping-pair orientation $E_i\to E_{i-1}$ regardless of all
+nonparticipant payoffs.
+\item \emph{Exact $4$-variable reduction, rectangular-to-annular cone
+index, and $60$-dimensional zero-outsider ball in Subcase~IIa.} In the
+forward orientation $E_i=\{i,i+1\}\to E_{i+1}$, overlapping consistency
+$y_{i+1}=(c_i/b_{i+1})q(x_i)$ eliminates four odds with strictly positive
+denominators on $\R_+^4$, leaving $F_i(z)=W_i(z)-h_{i-1}z_i=0$
+($z_i=x_{i-1}$); all four second-inactive-stage Nash inequalities hold
+automatically from~\textup{\texttt{(NC)}}, leaving exactly four
+first-inactive-stage inequalities $J_i(z)\ge0$ (which are genuinely not
+implied by~\textup{\texttt{(NC)}} alone). Whenever a preconditioned
+residual $AF$ ($A\in\mathrm{GL}_4(\R)$) satisfies $(AF)_j>0$ on
+$z_j=\ell_j$ and $(AF)_j<0$ on $z_j=u_j$ on a positive box
+$B=[\ell,u]\subset\R_{++}^4$ with $J_i\ge0$ on~$B$, an explicit compact
+cone map $T:\R_+^4\to\R_+^4$ attains $\operatorname{ind}_{\rm small}=+1$,
+$\operatorname{ind}_{\rm large}=0$, and annular index $-1$, forcing a
+strictly positive period-$4$ rotating overlapping-pair backward Nash
+orbit in~$K$ ($H_{\sup}=\infty$, $d_*(\Gamma)=0$). On the explicit
+rational zero-outsider table \textup{\texttt{Q10\_IIa\_997}}
+($P=997/330$, $d_i=2$, $c_i=1/2$, \emph{all} nonparticipant collision
+payoffs equal to~$0$---so all mutual-positive-pair period-$2$ cycles fail
+by Theorem~\ref{thm:kaltsit-14}(2b)), $R_0$, bounded continuous drift,
+zero extinction for all $y\in\R^4$ ($4\times$ Z3 UNSAT), and zero
+stationarity ($483$ Bernstein nodes) hold, while an exact period-$4$
+cycle ($x_i=3$, $y_i=3/8$, all four one-period opponent survivals equal
+to $8/1331$) and outward-rounded interval certification on
+$B=[29/10,31/10]^4$ close a full $60$-dimensional open ball of radius
+$\varepsilon=10^{-6}$.
+\item \emph{Disjoint one-way-pair period-$2$ cone index for Subcase~IIb.}
+In Subcase~IIb ($2\to3$, $4\to1$, $1\leftrightarrow3$), alternating the
+disjoint one-way pairs $\{2,3\}\leftrightarrow\{1,4\}$ avoids both the
+overlap sign obstruction and the negative outsider entries of $\{1,3\}$,
+reduces to four orbit residuals $G(x,y,X,Y)=0$ with only two nonautomatic
+inactive inequalities $K_a,K_c\ge0$, and yields annular index $-1$
+($H_{\sup}=\infty$) whenever a preconditioned box satisfies the same
+strict face conditions (illustrated by an exact rational nondegenerate
+certificate at $P=5/2$, $x=X=3$, $y=Y=1/4$ with invertible Jacobian
+$\det(D+E)=9369/400>0$, $\det(D-E)=-7591/400<0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), exhaustive check over all $256$ subgraphs of $K_{2,2}$ (and
+elementary path chasing: $1\to3\implies3\to2\implies2\to4\implies4\to1$)
+shows that out-degree $\ge1$ with no bidirectional edge yields uniquely
+the directed $4$-cycle, while any bidirectional edge $i\leftrightarrow j$
+with $r_k(\{i,j\})\ge0$ for both $k\notin\{i,j\}$ makes $e_i+e_j$ a pure
+forced-quit equilibrium, contradicting~\textup{(1)}. Part~(2) follows
+from $-d_iq(y_i)<0<h_{i-1}x_{i-1}$ (machine-verified in Lean~4.14.0). For
+the rectangular-to-annular cone index in parts~(3) and~(4), define
+$T_1(z)=\max\{0,z_1-\varepsilon(AF)_1(\pi_B z)\}$ and
+$T_j(z)=(\pi_B)_j(z_j+\varepsilon(AF)_j(\pi_B z))$ ($j\ge2$) with
+weighted norm $\|z\|_*=\max\{z_1,z_2/K_2,\ldots,z_n/K_n\}$
+($K_j>u_j/\ell_1$), $r=\ell_1$, $R=u_1$: on $\|z\|_*=r$, $z_1\le\ell_1$
+gives $(AF)_1>0$ and $\|Tz\|_*<r$ ($\operatorname{ind}_C(T,C_r)=+1$); on
+$\|z\|_*=R$, $z=Tz+\lambda e_1$ forces $z_1=u_1$ and $(AF)_1<0$,
+impossible ($\operatorname{ind}_C(T,C_R)=0$); hence annular index $-1$,
+and strict face signs force every annular fixed point into $\intset B$
+with $F(z)=0$ (and the diagonal-dominance box-face derivative bound is
+machine-verified in Lean~4.14.0). All finite-graph checks, symbolic
+identities, $4\times$ Z3 extinction UNSATs, $483$-node Bernstein
+stationarity exclusion, exact period-$4$ cycle ($8/1331$ survivals),
+$60$-dimensional outward-rounded \texttt{mpmath.iv} box-face
+certification ($\varepsilon=10^{-6}$), Section~9 inactive-inequality
+counterexample ($V=-113/50<-6/5$), and Subcase~IIb local certificate are
+verified in \texttt{verify\_\allowbreak wave17\_\allowbreak
+kaltsit15\_\allowbreak subcase\_\allowbreak II.py}.
+\end{proof}

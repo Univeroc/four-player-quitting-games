@@ -2353,6 +2353,107 @@ theorem kaltsit_theorem_XIV_core4_productive_cycle
   rw [hmatch] at hfinal
   exact not_le_of_lt hfinal (OrderedField.le_refl _)
 
+/- =========================================================================
+   THEOREM 33 (Kal'tsit Theorem XV — Wave 17 Overlap Sign Obstruction &
+   Box-Face Derivative Certificate):
+   Over any ordered field K:
+   (1) Negative-output overlap sign obstruction: for d > 0, y > 0, h > 0, x > 0,
+       -(d * (y / (1 + y))) = h * x is impossible (ruling out any consecutive
+       overlap where a strictly negative active output must match a strictly
+       positive required input, in particular the reverse rotating orientation).
+   (2) Rectangular box-face derivative certificate: if gamma * eta > absFm + S_off
+       with -absFm <= Fm <= absFm, then both Fm + gamma * eta - S_off > 0 and
+       Fm - gamma * eta + S_off < 0.
+   ========================================================================= -/
+theorem kaltsit_theorem_XV_overlap_obstruction_and_face_cert
+    (d y h x Fm absFm gamma eta Soff : K)
+    (hd : 𝟎 < d) (hy : 𝟎 < y) (hh : 𝟎 < h) (hx : 𝟎 < x)
+    (hFm_lo : -absFm ≤ Fm) (hFm_hi : Fm ≤ absFm)
+    (hdom : absFm + Soff < gamma * eta) :
+    (¬ (-(d * (y / (𝟏 + y))) = h * x))
+    ∧ (𝟎 < Fm + gamma * eta - Soff)
+    ∧ (Fm - gamma * eta + Soff < 𝟎) := by
+  have h1py : 𝟎 < 𝟏 + y := by
+    have h1 := OrderedField.add_le_add_left (le_of_lt hy) 𝟏
+    rw [OrderedField.add_zero] at h1
+    exact lt_of_lt_of_le OrderedField.zero_lt_one h1
+  have hdiv : 𝟎 < y / (𝟏 + y) := by
+    rw [OrderedField.lt_iff_le_not_le]
+    refine ⟨(le_div_iff_of_pos h1py).mpr ?_, fun hle => ?_⟩
+    · rw [zero_mul]
+      exact le_of_lt hy
+    · have hy0 := (div_le_iff_of_pos h1py).mp hle
+      rw [zero_mul] at hy0
+      exact not_le_of_lt hy hy0
+  have hlhs_pos : 𝟎 < d * (y / (𝟏 + y)) := OrderedField.mul_pos hd hdiv
+  have hrhs_pos : 𝟎 < h * x := OrderedField.mul_pos hh hx
+  have hno_eq : ¬ (-(d * (y / (𝟏 + y))) = h * x) := by
+    intro heq
+    have hsum_pos : 𝟎 < d * (y / (𝟏 + y)) + h * x := add_pos hlhs_pos hrhs_pos
+    rw [← heq, OrderedField.add_comm (d * (y / (𝟏 + y))) (-(d * (y / (𝟏 + y)))), neg_add] at hsum_pos
+    exact not_le_of_lt hsum_pos (OrderedField.le_refl 𝟎)
+  have hlo : 𝟎 < Fm + gamma * eta - Soff := by
+    have h1 : absFm + Soff + (-absFm - Soff) < gamma * eta + (-absFm - Soff) := by
+      rw [OrderedField.lt_iff_le_not_le]
+      refine ⟨add_le_add_right (le_of_lt hdom) _, fun hle => ?_⟩
+      have h2 := add_le_add_right hle (absFm + Soff)
+      have hcancel : ∀ a b : K, a + (-absFm - Soff) + (absFm + Soff) = a := by
+        intro a _
+        rw [OrderedField.sub_eq_add_neg (-absFm) Soff,
+            OrderedField.add_assoc a (-absFm + -Soff) (absFm + Soff),
+            OrderedField.add_assoc (-absFm) (-Soff) (absFm + Soff),
+            OrderedField.add_comm (-Soff) (absFm + Soff),
+            OrderedField.add_assoc absFm Soff (-Soff),
+            OrderedField.add_comm Soff (-Soff), neg_add, OrderedField.add_zero,
+            neg_add, OrderedField.add_zero]
+      rw [hcancel (gamma * eta) 𝟎, hcancel (absFm + Soff) 𝟎] at h2
+      exact not_le_of_lt hdom h2
+    have hz : absFm + Soff + (-absFm - Soff) = 𝟎 := by
+      rw [OrderedField.sub_eq_add_neg (-absFm) Soff,
+          OrderedField.add_assoc absFm Soff (-absFm + -Soff),
+          OrderedField.add_comm Soff (-absFm + -Soff),
+          OrderedField.add_assoc (-absFm) (-Soff) Soff,
+          neg_add, OrderedField.add_zero,
+          OrderedField.add_comm absFm (-absFm), neg_add]
+    rw [hz] at h1
+    have hstep : gamma * eta + (-absFm - Soff) ≤ Fm + gamma * eta - Soff := by
+      have h2 := add_le_add_right hFm_lo (gamma * eta - Soff)
+      have hl : -absFm + (gamma * eta - Soff) = gamma * eta + (-absFm - Soff) := by
+        rw [OrderedField.sub_eq_add_neg (gamma * eta) Soff,
+            OrderedField.sub_eq_add_neg (-absFm) Soff,
+            OrderedField.add_comm (-absFm) (gamma * eta + -Soff),
+            OrderedField.add_assoc (gamma * eta) (-Soff) (-absFm),
+            OrderedField.add_comm (-Soff) (-absFm)]
+      have hr : Fm + (gamma * eta - Soff) = Fm + gamma * eta - Soff := by
+        rw [OrderedField.sub_eq_add_neg (gamma * eta) Soff,
+            OrderedField.sub_eq_add_neg (Fm + gamma * eta) Soff,
+            OrderedField.add_assoc Fm (gamma * eta) (-Soff)]
+      rwa [hl, hr] at h2
+    exact lt_of_lt_of_le h1 hstep
+  have hhi : Fm - gamma * eta + Soff < 𝟎 := by
+    have h1 : absFm + Soff - gamma * eta < 𝟎 := by
+      rw [OrderedField.lt_iff_le_not_le]
+      refine ⟨?_, fun hle => ?_⟩
+      · have := add_le_add_right (le_of_lt hdom) (-(gamma * eta))
+        rwa [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg] at this
+      · have := add_le_add_right hle (gamma * eta)
+        rw [sub_add_cancel, zero_add] at this
+        exact not_le_of_lt hdom this
+    have hstep : Fm - gamma * eta + Soff ≤ absFm + Soff - gamma * eta := by
+      have h2 := add_le_add_right hFm_hi (Soff - gamma * eta)
+      have hl : Fm + (Soff - gamma * eta) = Fm - gamma * eta + Soff := by
+        rw [OrderedField.sub_eq_add_neg Soff (gamma * eta),
+            OrderedField.sub_eq_add_neg Fm (gamma * eta),
+            OrderedField.add_comm Soff (-(gamma * eta)),
+            ← OrderedField.add_assoc Fm (-(gamma * eta)) Soff]
+      have hr : absFm + (Soff - gamma * eta) = absFm + Soff - gamma * eta := by
+        rw [OrderedField.sub_eq_add_neg Soff (gamma * eta),
+            OrderedField.sub_eq_add_neg (absFm + Soff) (gamma * eta),
+            OrderedField.add_assoc absFm Soff (-(gamma * eta))]
+      rwa [hl, hr] at h2
+    exact lt_of_le_of_lt hstep h1
+  exact ⟨hno_eq, hlo, hhi⟩
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -2388,5 +2489,6 @@ end OrderedFieldLemmas
 #print axioms kaltsit_theorem_XII_hazard_potential_telescope
 #print axioms kaltsit_theorem_XIII_cone_apriori_bound
 #print axioms kaltsit_theorem_XIV_core4_productive_cycle
+#print axioms kaltsit_theorem_XV_overlap_obstruction_and_face_cert
 
 end Quitting4P
