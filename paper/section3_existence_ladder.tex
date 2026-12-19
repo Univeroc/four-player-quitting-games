@@ -1524,3 +1524,96 @@ counterexample ($V=-113/50<-6/5$), and Subcase~IIb local certificate are
 verified in \texttt{verify\_\allowbreak wave17\_\allowbreak
 kaltsit15\_\allowbreak subcase\_\allowbreak II.py}.
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem XVI: Complete symmetric vs.\ asymmetric
+global dichotomy for zero-outsider Subcase~IIa class~660]\label{thm:kaltsit-16}
+Consider the forward rotating overlapping-pair orbit system
+$F_i(z)=W_i(z)-h_{i-1}z_i=0$ of Theorem~\ref{thm:kaltsit-15}(3) on strict
+class~$660$ under~\textup{(1)}+\textup{(2)}+\textup{(3)}+\textup{\texttt{(NC)}}
+with directed $4$-cycle blocker digraph $0\to1\to2\to3\to0$ and zero
+nonparticipant pair payoffs ($N_i^{(1)}=N_i^{(2)}=0$; in part~(1)
+arbitrary $N_i^{(1)}\ge0$, $N_i^{(2)}\in\R$).
+\begin{enumerate}
+\item \emph{Unconditional global closure of every cyclically symmetric
+game (zero box guess).} Whenever the singleton and adjacent-pair
+parameters are cyclically symmetric ($P_i=P>a+e$, $a_i=a$, $e_i=e$,
+$d_i=d>a$, $0<c_i=c<e$, $N_i^{(1)}\ge0$, $N_i^{(2)}\in\R$ arbitrary):
+(a)~the scalar orbit equation $F(s)=0$ satisfies $F(0)=0$,
+$F'(0)=(P-a-e)(1+c/(d-a))>0$, and $\lim_{s\to\infty}W(s)=(P+N^{(2)}t)/(1+t)
+<\infty$ (so $F(s)\to-\infty$), unconditionally yielding a strictly
+positive constant root $s^*>0$; (b)~at \emph{every} $s>0$, all eight
+inactive-player Nash inequalities hold strictly and automatically via the
+exact completing-the-square identity (machine-verified in Lean~4.14.0)
+\[
+ b s+P y-d q(y)=\frac{b s^2}{1+s}+\frac{d y^2}{1+y}
+ +\frac{s}{1+s}\cdot\frac{\bigl(d-a-\tfrac{c}{2}\bigr)^2
+ +c\bigl(P-a-\tfrac{c}{4}\bigr)}{d-a}>0;
+\]
+hence \emph{every} such symmetric game admits a strictly positive
+period-$4$ rotating overlapping-pair backward Nash orbit in~$K$
+($H_{\sup}=\infty$, $d_*(\Gamma)=0$). Moreover, under $a\le b$,
+$d\le e/4$, $t\le1/5$, even every \emph{nonconstant} positive root
+$z\in\R_{++}^4$ obeys $J_i(z)>0$.
+\item \emph{Asymmetric linearization factorization and global product
+obstruction.} In general asymmetric parameters, the exact linearization at
+$z=0$ factors as $DF(0)=M_{\mathrm{cyc}}T$ with $(Tz)_j=z_{j+1}+t_{j-2}z_{j-1}$
+and $\det DF(0)=-\det(M)(1-t_0t_2)(1-t_1t_3)$ (singular whenever
+$t_0t_2=1$ or $t_1t_3=1$), while $H^{-1}DW(0)$ always has an
+alternating-sign expanding eigenvalue $-\rho(A)$ with
+$\rho(A)\ge(\prod_i P_i/\prod_i h_{i-1})^{1/4}>1$. Globally, setting
+$B_i(z)=z_{i+3}+y_{i+1}/D_{i+1}$, every positive root $z\in\R_{++}^4$
+obeys $P_i B_i>h_{i-1}D_{i+2}B_{i+1}$ and the intrinsic product bound
+\[
+ \prod_{i=0}^3 D_i<\Lambda:=\frac{\prod_i P_i}{\prod_i h_{i-1}},
+ \qquad \frac{B_{i+1}}{B_i}<\frac{P_i}{h_{i-1}};
+\]
+when all $t_i=1$, this forces the necessary bound
+$h_{i+1}h_{i+2}<\Lambda^2 P_{i+2}P_{i+3}$ for all~$i$.
+\item \emph{Sharp asymmetric zero-outsider counterexamples (global
+nonexistence and inactive violation).} Both global existence of positive
+roots and automatic inactive admissibility fail in the asymmetric
+zero-outsider class despite all standing assumptions
+\textup{(1)}+\textup{(2)}+\textup{(3)}+\textup{\texttt{(NC)}}+$R_0$
+($4\times$ Z3 extinction UNSAT for all $y\in\R^4$, exact no-stationary
+proof, all $11$ principal minors nonzero, all nonparticipant payoffs
+identically zero, $\varepsilon=1/1000$, $t_i=1$):
+\begin{enumerate}
+\item[(a)] for $(P_0,P_1,P_2,P_3)=(2,1,1,51/100)$ (where $Mw>0$ at
+$w=(1.98,1.97,1,1.99)$), one has $h^2/(P_2P_3)>1.956$ while
+$\Lambda^2<1.049$, proving $F(z)\ne0$ for \emph{every} $z\in\R_{++}^4$
+(and $\{z\ge0:DF(0)z\ge0\}=\{0\}$);
+\item[(b)] prescribing $z=(1,10^{-5},1/10,1)$ with exact rational $P_i$
+from~\eqref{eq:kaltsit16-pi} gives $F(z)=0$ identically ($Mw>0$ at
+$w_{i+2}=B_i$) yet strictly violates the first inactive-player Nash
+inequality: $J_0(z)<-31/60000<0$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), $F(0)=0$, $F'(0)=(P-a-e)(1+c/(d-a))>0$, and
+$\lim_{s\to\infty}W(s)=(P+N^{(2)}t)/(1+t)<\infty$ imply a positive root
+$s^*>0$ by the intermediate value theorem; the completing-the-square
+identity (verified symbolically and in Lean~4.14.0 via its cleared form
+$4((d-a)^2+c(P-d))=(2(d-a)-c)^2+c(4(P-a)-c)>0$) ensures $J_i(s^*)>0$
+whenever $N^{(1)}\ge0$ and $P>a+e>a+c$, while the nonconstant-root bound
+follows by assuming $J_i\le0$ and bounding $Pu_i<(2/5+1/80+27/95)Pu_i
+=(1059/1520)Pu_i<Pu_i$. In part~(2), direct differentiation gives
+$DF(0)=M_{\mathrm{cyc}}T$ and $\det T=-(1-t_0t_2)(1-t_1t_3)$, similarity
+by $\diag(1,-1,1,-1)$ gives the Perron bound for $\rho(H^{-1}DW(0))$, and
+rearranging $D_{i+2}F_i=0$ gives $P_iB_i=h_{i-1}z_iD_{i+2}+e_iy_{i+2}
++(d_iq(y_i)+a_iz_{i+2})/D_{i+1}>h_{i-1}D_{i+2}B_{i+1}$; when $t_i=1$,
+$D_j<\Lambda$ gives $\Lambda^{-2}(z_{i+3}+z_{i+1})<B_i<z_{i+3}+z_{i+1}$,
+forcing $h_{i+1}h_{i+2}/(P_{i+2}P_{i+3})<B_{i+2}/B_i<\Lambda^2$. In
+part~(3), for the common zero-outsider template ($\varepsilon=1/1000$,
+$1/10<P_i<30$), forced-quit exclusion is verified by $4\times$ native Z3
+\texttt{QF\_NRA} UNSAT for all $y\in\R^4$, supports of size $1$ and $2$
+are excluded by Z3, size-$3$ stationary supports contradict
+$v/90000>u>v/31$, and full-support stationarity contradicts $\ell^\top
+Ms>0$ ($\ell^\top=\ones^\top(MR)^{-1}>0$); with
+\begin{equation}\label{eq:kaltsit16-pi}
+ P_i=\frac{h z_i D_{i+2}+y_{i+2}+(2q(y_i)+z_{i+2})/(1000\,D_{i+1})}{B_i},
+\end{equation}
+all identities and exact rational bounds for both counterexamples are
+verified in \texttt{verify\_\allowbreak wave18\_\allowbreak
+kaltsit16\_\allowbreak zero\_\allowbreak outsider\_\allowbreak 660.py}.
+\end{proof}

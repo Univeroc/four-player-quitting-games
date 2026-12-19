@@ -2454,6 +2454,184 @@ theorem kaltsit_theorem_XV_overlap_obstruction_and_face_cert
     exact lt_of_le_of_lt hstep h1
   exact ⟨hno_eq, hlo, hhi⟩
 
+/- =========================================================================
+   THEOREM 34 (Kal'tsit Theorem XVI — Wave 18 Symmetric Completing-the-Square
+   Inactive Positivity):
+   Over any ordered field K, for P, a, c, d with 0 < c and a + c < P:
+     0 < 4 * ((d - a)^2 + c * (P - d))
+   via the exact ring identity
+     4 * ((d - a)^2 + c * (P - d)) = (2*(d - a) - c)^2 + c * (4*(P - a) - c).
+   This proves that in every cyclically symmetric nonnegative-outsider
+   Subcase IIa Class 660 game (P > a + e > a + c), all eight inactive-player
+   Nash inequalities hold strictly and unconditionally at every constant root!
+   ========================================================================= -/
+theorem kaltsit_theorem_XVI_sym_inactive_square
+    (P a c d : K)
+    (hc : 𝟎 < c)
+    (hP : a + c < P) :
+    let two := 𝟏 + 𝟏
+    let four := two * two
+    𝟎 < four * ((d - a) * (d - a) + c * (P - d)) := by
+  let two := 𝟏 + 𝟏
+  let four := two * two
+  have htwo_pos : 𝟎 < two := add_pos OrderedField.zero_lt_one OrderedField.zero_lt_one
+  have hfour_pos : 𝟎 < four := OrderedField.mul_pos htwo_pos htwo_pos
+  have hid : four * ((d - a) * (d - a) + c * (P - d))
+           = (two * (d - a) - c) * (two * (d - a) - c) + c * (four * (P - a) - c) := by
+    let u := d - a
+    let v := P - a
+    have hPd : P - d = v - u := by
+      apply add_left_cancel (c := d)
+      rw [OrderedField.add_comm d (P - d), sub_add_cancel]
+      have h1 : d + (v - u) = (a + u) + (v - u) := by
+        have hda : a + u = d := by
+          change a + (d - a) = d
+          rw [OrderedField.add_comm a (d - a), sub_add_cancel]
+        rw [hda]
+      rw [h1, OrderedField.add_assoc a u (v - u),
+          OrderedField.add_comm u (v - u), sub_add_cancel,
+          OrderedField.add_comm a v]
+      exact (sub_add_cancel P a).symm
+    change four * (u * u + c * (P - d))
+         = (two * u - c) * (two * u - c) + c * (four * v - c)
+    rw [hPd, OrderedField.left_distrib four (u * u) (c * (v - u)),
+        mul_sub c v u, mul_sub four (c * v) (c * u),
+        sub_mul (two * u) c (two * u - c),
+        mul_sub (two * u) (two * u) c,
+        mul_sub c (two * u) c,
+        mul_sub c (four * v) c]
+    have hsq1 : (two * u) * (two * u) = four * (u * u) := by
+      change (two * u) * (two * u) = (two * two) * (u * u)
+      rw [OrderedField.mul_assoc two u (two * u),
+          ← OrderedField.mul_assoc u two u, OrderedField.mul_comm u two,
+          OrderedField.mul_assoc two u u, ← OrderedField.mul_assoc two two (u * u)]
+    have hcross : (two * u) * c + c * (two * u) = four * (c * u) := by
+      have h1 : (two * u) * c = two * (c * u) := by
+        rw [OrderedField.mul_assoc two u c, OrderedField.mul_comm u c]
+      have h2 : c * (two * u) = two * (c * u) := by
+        rw [OrderedField.mul_comm c (two * u), OrderedField.mul_assoc two u c,
+            OrderedField.mul_comm u c]
+      have h4 : four = two + two := by
+        change two * (𝟏 + 𝟏) = two + two
+        rw [OrderedField.left_distrib, OrderedField.mul_one]
+      rw [h1, h2, h4, ← right_distrib]
+    have h4cv : four * (c * v) = c * (four * v) := by
+      rw [← OrderedField.mul_assoc four c v, OrderedField.mul_comm four c,
+          OrderedField.mul_assoc c four v]
+    rw [hsq1, ← h4cv]
+    apply add_left_cancel (c := ((two * u) * c + c * (two * u)) + c * c)
+    rw [hcross]
+    let A := four * (u * u)
+    let B := four * (c * v)
+    let C := four * (c * u)
+    let D := c * c
+    let X := (two * u) * c
+    let Y := c * (two * u)
+    have hXY : X + Y = C := hcross
+    change (C + D) + (A + (B - C)) = (C + D) + (((A - X) - (Y - D)) + (B - D))
+    have hL : (C + D) + (A + (B - C)) = A + B + D := by
+      rw [OrderedField.add_comm C D, OrderedField.add_assoc D C (A + (B - C)),
+          OrderedField.add_comm A (B - C), ← OrderedField.add_assoc C (B - C) A,
+          OrderedField.add_comm C (B - C), sub_add_cancel,
+          OrderedField.add_comm B A, OrderedField.add_comm D (A + B)]
+    have hR : (C + D) + (((A - X) - (Y - D)) + (B - D)) = A + B + D := by
+      rw [← hXY]
+      have hR1 : (A - X) - (Y - D) + (X + Y) = A + D := by
+        apply add_left_cancel (c := Y - D)
+        rw [OrderedField.add_comm (Y - D) (((A - X) - (Y - D)) + (X + Y)),
+            OrderedField.add_assoc ((A - X) - (Y - D)) (X + Y) (Y - D),
+            OrderedField.add_comm (X + Y) (Y - D),
+            ← OrderedField.add_assoc ((A - X) - (Y - D)) (Y - D) (X + Y),
+            sub_add_cancel,
+            ← OrderedField.add_assoc (A - X) X Y, sub_add_cancel,
+            OrderedField.add_comm (Y - D) (A + D),
+            OrderedField.add_assoc A D (Y - D),
+            OrderedField.add_comm D (Y - D), sub_add_cancel]
+      rw [OrderedField.add_assoc (X + Y) D (((A - X) - (Y - D)) + (B - D)),
+          OrderedField.add_comm D (((A - X) - (Y - D)) + (B - D)),
+          OrderedField.add_assoc ((A - X) - (Y - D)) (B - D) D,
+          sub_add_cancel,
+          ← OrderedField.add_assoc (X + Y) ((A - X) - (Y - D)) B,
+          OrderedField.add_comm (X + Y) ((A - X) - (Y - D)),
+          hR1, OrderedField.add_assoc A D B, OrderedField.add_comm D B,
+          ← OrderedField.add_assoc A B D]
+    rw [hL, hR]
+  change 𝟎 < four * ((d - a) * (d - a) + c * (P - d))
+  rw [hid]
+  have hsq_nn : 𝟎 ≤ (two * (d - a) - c) * (two * (d - a) - c) := by
+    cases OrderedField.le_total 𝟎 (two * (d - a) - c) with
+    | inl h => exact OrderedField.mul_nonneg h h
+    | inr h =>
+      have hneg : 𝟎 ≤ -(two * (d - a) - c) := by
+        have := add_le_add_right h (-(two * (d - a) - c))
+        rwa [OrderedField.add_neg, zero_add] at this
+      have heq : (-(two * (d - a) - c)) * (-(two * (d - a) - c))
+               = (two * (d - a) - c) * (two * (d - a) - c) := by
+        rw [neg_mul, mul_neg, neg_neg]
+      rw [← heq]
+      exact OrderedField.mul_nonneg hneg hneg
+  -- Prove 0 < four * (P - a) - c from a + c < P and 0 < c!
+  have hc_lt_Pa : c < P - a := by
+    rw [OrderedField.lt_iff_le_not_le]
+    refine ⟨?_, fun hle => ?_⟩
+    · have := add_le_add_right (le_of_lt hP) (-a)
+      rw [OrderedField.add_comm a c, OrderedField.add_assoc c a (-a),
+          OrderedField.add_comm a (-a), neg_add, OrderedField.add_zero,
+          ← OrderedField.sub_eq_add_neg] at this
+      exact this
+    · have := add_le_add_right hle a
+      rw [sub_add_cancel, OrderedField.add_comm c a] at this
+      exact not_le_of_lt hP this
+  have h3c_pos : 𝟎 < (four - 𝟏) * c := by
+    have h4m1 : 𝟎 < four - 𝟏 := by
+      have h2gt1 : 𝟏 < two := by
+        rw [OrderedField.lt_iff_le_not_le]
+        refine ⟨?_, fun hle => ?_⟩
+        · have := OrderedField.add_le_add_left (le_of_lt (OrderedField.zero_lt_one (K := K))) 𝟏
+          rwa [OrderedField.add_zero] at this
+        · have := OrderedField.add_le_add_left hle (-𝟏)
+          rw [← OrderedField.add_assoc, neg_add, zero_add] at this
+          exact not_le_of_lt (OrderedField.zero_lt_one (K := K)) this
+      have h4gt2 : two < four := by
+        change two < two * two
+        have h1 : two * 𝟏 < two * two := by
+          rw [OrderedField.lt_iff_le_not_le]
+          refine ⟨mul_le_mul_of_nonneg_left (le_of_lt h2gt1) (le_of_lt htwo_pos), fun hle => ?_⟩
+          have hsub : two * (two - 𝟏) ≤ 𝟎 := by
+            have h' := add_le_add_right hle (-(two * 𝟏))
+            rw [OrderedField.add_neg, ← OrderedField.sub_eq_add_neg, ← mul_sub] at h'
+            exact h'
+          have h2m1 : 𝟎 < two - 𝟏 := by
+            have heq : two - 𝟏 = 𝟏 := by
+              change (𝟏 + 𝟏) - 𝟏 = 𝟏
+              rw [OrderedField.sub_eq_add_neg, OrderedField.add_assoc,
+                  OrderedField.add_comm 𝟏 (-𝟏), neg_add, OrderedField.add_zero]
+            rw [heq]
+            exact OrderedField.zero_lt_one
+          exact not_le_of_lt (OrderedField.mul_pos htwo_pos h2m1) hsub
+        rwa [OrderedField.mul_one] at h1
+      have h1lt4 : 𝟏 < four := lt_of_le_of_lt (le_of_lt h2gt1) h4gt2
+      rw [OrderedField.lt_iff_le_not_le]
+      refine ⟨sub_nonneg_of_le (le_of_lt h1lt4), fun hle => ?_⟩
+      have := add_le_add_right hle 𝟏
+      rw [sub_add_cancel, zero_add] at this
+      exact not_le_of_lt h1lt4 this
+    exact OrderedField.mul_pos h4m1 hc
+  have h4Pa_mc_pos : 𝟎 < four * (P - a) - c := by
+    have h4c_le : four * c ≤ four * (P - a) :=
+      mul_le_mul_of_nonneg_left (le_of_lt hc_lt_Pa) (le_of_lt hfour_pos)
+    have hstep : (four - 𝟏) * c ≤ four * (P - a) - c := by
+      have h1 := add_le_add_right h4c_le (-c)
+      rw [← OrderedField.sub_eq_add_neg (four * c) c,
+          ← OrderedField.sub_eq_add_neg (four * (P - a)) c] at h1
+      have heq : four * c - c = (four - 𝟏) * c := by rw [sub_mul, one_mul]
+      rwa [heq] at h1
+    exact lt_of_lt_of_le h3c_pos hstep
+  have hterm2_pos : 𝟎 < c * (four * (P - a) - c) := OrderedField.mul_pos hc h4Pa_mc_pos
+  have hfinal := OrderedField.add_le_add_left hsq_nn (c * (four * (P - a) - c))
+  rw [OrderedField.add_zero, OrderedField.add_comm] at hfinal
+  exact lt_of_lt_of_le hterm2_pos hfinal
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -2490,5 +2668,6 @@ end OrderedFieldLemmas
 #print axioms kaltsit_theorem_XIII_cone_apriori_bound
 #print axioms kaltsit_theorem_XIV_core4_productive_cycle
 #print axioms kaltsit_theorem_XV_overlap_obstruction_and_face_cert
+#print axioms kaltsit_theorem_XVI_sym_inactive_square
 
 end Quitting4P

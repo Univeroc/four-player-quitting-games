@@ -1,6 +1,6 @@
 # Uniform Approximate Equilibria in Four-Player and General Quitting Games
 
-**Preprint, Lean 4.14.0 Kernel Formalization, and 48-Check Machine-Verification Suite**
+**Preprint, Lean 4.14.0 Kernel Formalization, and 49-Check Machine-Verification Suite**
 
 Companion repository to the working preprint:
 
@@ -31,6 +31,7 @@ Companion repository to the working preprint:
    - **Kal'tsit Theorem XIII (`thm:kaltsit-13`, LCP Degree Forcing, Three-Player Inconsistency & Alternating-Pair Cone Annular Index on Class `660`)**: Proves stationary degree forcing $\operatorname{ind}_{\mathrm{LCP}}(M)=+1$, proves three-player inconsistency of `(1)+(2)+(3)`, establishes an alternating-pair positive-cone annular fixed-point index theorem ($\operatorname{ind}_{\rm large}-\operatorname{ind}_{\rm small}=0-1=-1$) closing every strict class `660` game with nonpositive participant collisions and $M_{ij}<r_i(\{i,j\})\le0$ on either cross-pair matching regardless of all other collision entries, proves necessary negative outsider payoffs under `(1)+(NC)`, and certifies the mixed-sign all-half-integer witness `Q7_CYC660` (`4x` Z3 extinction UNSAT for all $y\in\R^4$, `145` Bernstein nodes, outward-rounded Krawczyk interval Newton period-$2$ cycle).
    - **Kal'tsit Theorem XIV (`thm:kaltsit-14`, Core4 Productive $3$-Cycle Cone Index, Complementary Class `660` Finite-Box Index & Nonnegative-Outsider Obstruction)**: Proves at least one $3$-cycle on strict Core4 (`625`) with $Mw>0$ is always strictly productive ($ACE>BDF$ or $AC'H>B'DI$), reducing period-$3$ lone-actor closure under `(NC)` to at most three spectator pair-collision inequalities (one when $\Xi\ge0$, zero when $\Xi\ge Gc\Delta/((1+c)a)$, certified on a $\deg(-M)=+1$ Core4 witness with `571` Bernstein nodes and `4x` Z3 UNSAT), establishes finite-box annular cone-index theorems for negative-input period-$2$ cycles on complementary class `660`, proves the sharp nonnegative-outsider sign obstruction ($R_i\ge0$ rules out all disjoint-pair period-$2$ affine orbits), and proves exact cross-pair blocker necessity under `(1)+(NC)` on strict class `660`.
    - **Kal'tsit Theorem XV (`thm:kaltsit-15`, $K_{2,2}$ Blocker-Digraph Uniqueness, Negative-Output Overlap Obstruction & Preconditioned Rectangular-to-Annular Cone Index on Class `660` Subcases IIa–IIb)**: Completes the $K_{2,2}$ blocker-digraph classification on strict class `660` (proving directed $4$-cycle uniqueness under nonnegative outsider pairs), eliminates the reverse rotating orientation by a universal negative-output overlap obstruction ($-d_iq(y_i)\ne h_{i-1}x_{i-1}$), establishes preconditioned rectangular-to-annular cone-index theorems ($\operatorname{ind}_{\rm small}=+1, \operatorname{ind}_{\rm large}=0, \operatorname{ind}_{\rm annulus}=-1$) for Subcase IIa's $4$-variable rotating overlapping-pair cycle and Subcase IIb's disjoint one-way-pair period-$2$ cycle, and certifies a full **$60$-dimensional open ball ($\varepsilon=10^{-6}$)** around the zero-outsider witness `Q10_IIa_997` (`4x` Z3 extinction UNSAT for all $y\in\R^4$, `483` Bernstein nodes, exact period-$4$ opponent survivals all equal to `8/1331`).
+   - **Kal'tsit Theorem XVI (`thm:kaltsit-16`, Symmetric vs.\ Asymmetric Global Dichotomy for Zero-Outsider Subcase IIa Class `660`)**: Proves unconditional global closure ($d_*=0$, zero box guess) of **every** cyclically symmetric strict class `660` game with $P>a+e$, $d>a$, $0<c<e$, and $N^{(1)}\ge0$ via exact completing-the-square inactive positivity ($4((d-a)^2+c(P-d))=(2(d-a)-c)^2+c(4(P-a)-c)>0$, plus an all-roots criterion for nonconstant roots), while establishing the exact asymmetric factorization $DF(0)=M_{\mathrm{cyc}}T$ ($\det T=-(1-t_0t_2)(1-t_1t_3)$), an intrinsic global product obstruction $\prod D_i<\Lambda$, and two Z3-certified rational asymmetric zero-outsider counterexamples exhibiting global nonexistence of any positive rotating root (`P=(2,1,1,51/100)`) and strict inactive-inequality violation (`J_0 < -31/60000`).
    - **Small-Coalition Subgame Lifting (`thm:subgame-lift`)**: Lifts any solvable subcoalition $S \subsetneq N$ (in particular $|S| \le 3$) to $d_*(\Gamma) = 0$ under outsider deterrence, regardless of internal collisions.
    - **Multistate Retry-Cycle Upper-Set & Polyhedral Lifts (`thm:sp71-cycle`, `thm:multistate-upper-set`, `thm:multistate-polyhedral`)**: Lifts closed upper-set chains and multiplicative-retry polyhedral half-space criteria (via exact convex decomposition $Q_i^k(q,y_i)=\alpha_i^k(q)R_i^{k,\mathrm{abs}}(\tilde q^k)+(1-\alpha_i^k(q))y_i$ and automatic empty-visit upper-set invariance) to $d$-phase deterministic retry cycles and finite transient-to-cycle Markov kernels without external stopping theorems, strictly separated from static and rectangular phase chains on a two-phase retry game (`thm:open-595-family`).
    - **Fixed-Prefix Criterion (`thm:fixed-prefix`)**, **Schur-Complement Local Support-Switching Lemma (`thm:sp41-switch`)**, **Core4 Unbounded-$a$ Bridge (`thm:core4-unbounded`)**, **`HF5` 8/8 Closure**, and outward-rounded corner-homoclinic returns.
@@ -57,8 +58,8 @@ Companion repository to the working preprint:
 ## Repository Structure
 
 - [`paper/`](paper/) — Self-contained pure-ASCII arXiv-ready LaTeX source (`main.tex`, Sections 1–6, `references.bib`) and compiled PDF ([`paper/main.pdf`](paper/main.pdf)).
-- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **33/33** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
-- [`verification/`](verification/) — Reproducible **48-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
+- [`lean4/`](lean4/) — Zero-dependency **Lean 4.14.0** kernel formalization ([`Quitting4P/CoreTheorems.lean`](lean4/Quitting4P/CoreTheorems.lean)): **34/34** core algebraic and inductive theorems machine-verified with **zero `sorry`**, **zero warnings**, and **zero custom axioms**.
+- [`verification/`](verification/) — Reproducible **49-check** certification suite (`run_all_line3_certifications.py`) plus supplemental exact/interval scripts (`verify_dense_dominance.py`, `verify_core4_middle*.py`, `verify_core4_upper.py`, `verify_hf5_returns.py`).
 
 ---
 
@@ -69,7 +70,7 @@ Companion repository to the working preprint:
 pip install -r requirements.txt
 ```
 
-### 2. Lean 4.14.0 Kernel Formalization (33/33 Theorems, 0 `sorry`)
+### 2. Lean 4.14.0 Kernel Formalization (34/34 Theorems, 0 `sorry`)
 Requires [Lean 4.14.0](https://github.com/leanprover/elan) (`lake` on `PATH` or `ELAN_HOME` set):
 ```bash
 cd lean4
@@ -80,12 +81,12 @@ Or via the wrapper:
 python verification/verify_lean4_quitting_4p.py
 ```
 
-### 3. Master 48-Check Certification Suite
+### 3. Master 49-Check Certification Suite
 ```bash
-# Run all 48 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~5 min total)
+# Run all 49 checks (Checks #6 and #7 run full mpmath.iv interval proofs and take ~5 min total)
 python verification/run_all_line3_certifications.py
 
-# Run the recent core checks #23-#48 (SP1 218-digraphs, Waves 2-17, Kal'tsit I-XV, Lean 4.14.0) in ~3 minutes
+# Run the recent core checks #23-#49 (SP1 218-digraphs, Waves 2-18, Kal'tsit I-XVI, Lean 4.14.0) in ~3 minutes
 python verification/run_all_line3_certifications.py --from 23
 ```
 
