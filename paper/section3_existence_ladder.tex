@@ -971,3 +971,134 @@ T_{01}$ with strict waiting slacks on both phases ($K_1=T_{01}(K_0)$)
 and uniform two-step opponent survival $\le0.12593$ (\texttt{B625}) and
 $\le0.12583$ (\texttt{B660}).
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem VIII: All-$n$ negative-collision
+maximal-activity selection, total-hazard reduction, $\mathcal{Z}_3$
+boundary excitation, and sharpness]\label{thm:kaltsit-8}
+Let $\Gamma$ be a finite $n$-player quitting game ($n\ge2$) in
+solo-centered coordinates ($s=0$, bounded payoffs on compact $K\subset\R^n$).
+\begin{enumerate}
+\item \emph{Zero-free-relaxed global negative-cut viability.} Assume no
+pure solo forced-quit equilibrium exists ($\forall i,\ \exists j\ne i$
+with $r_j(\{i,j\})>M_{ji}$) and no lone-actor stationary equilibrium
+exists ($\forall i,\ \forall q_i\in(0,1),\ \exists j\ne i$ with
+$q_ir_j(\{i,j\})>M_{ji}$). If any compact set $K_-\subset K\setminus Q_+$
+(with $\sup_{y\in K_-}\min_i y_i<0$, requiring neither zero-freeness nor
+periodicity) is backward-Nash viable ($T(y)\cap K_-\ne\varnothing$ for all
+$y\in K_-$), then $d_*(\Gamma)=0$.
+\item \emph{Maximal-activity selection, total-hazard reduction, and
+$|J|\le2$ elimination under negative collisions.} Suppose participant
+collisions are uniformly negative ($r_i(S)\le-\delta<0$ for all $|S|\ge2$,
+$i\in S$, with arbitrary spectator payoffs and singletons~$M$) and no
+forced-quit equilibrium ($\max_i q_i=1$) exists for any $y\in K$. Then:
+\begin{enumerate}
+\item[(a)] every player $j$ has a strict blocker $k\ne j$ with
+$B_{kj}=M_{kj}-r_k(\{k,j\})<0$, and every lone-actor equilibrium extends
+maximally to output strictly outside~$Q_+$; hence every maximal-activity
+selection $q^t\in\arg\max_{q\in\mathrm{NE}(y^t)}\|q\|_\infty$ stays in
+$K\setminus Q_+$ forever with
+$m(y^{t+1})\ge\delta\|q^t\|_\infty\ge(\delta/L)m(y^t)$, where
+$m(y)=\max\{0,-\min_i y_i\}$;
+\item[(b)] along all finite backward Nash chains, total scalar hazard
+$H(q)=-\log c(q)$ controls minimum opponent hazard $h_i(q)=-\log d_i(q)$
+via $\sum_t H(q^t)\le C_0+C_1\min_i\sum_t h_i(q^t)$, so divergent total
+hazard implies $d_*(\Gamma)=0$;
+\item[(c)] every finite-hazard maximal-activity orbit converges to a point
+$z\in\mathcal{Z}_3=\{z\in K\cap Q_+:\#\{i:z_i=0\}\ge3\}$ (all faces with
+$1$ or $2$ zero coordinates are excluded by Nash index $-B_{ab}B_{ba}<0$);
+consequently, if every $z\in\mathcal{Z}_3$ obeys robust boundary
+excitation \textup{\texttt{(BE)}} ($\exists U_z\ni z,\rho_z>0$ with
+$\max_{q\in\mathrm{NE}(y)}\|q\|_\infty\ge\rho_z$ on $U_z\cap(K\setminus Q_+)$,
+for instance a nonzero regular equilibrium at every $z\in\mathcal{Z}_3$),
+then $d_*(\Gamma)=0$.
+\end{enumerate}
+\item \emph{Complete sharpness on classes~$660$ and~$625$.}
+(i)~If $r_i(S)\ge0$ for all $i\in S$, then $T(K)\subseteq Q_+$ ($K_\infty
+=\varnothing$ at step~$1$); an explicit all-integer cyclic class~$660$
+table ($r_i(S)=0$ for $i\in S$) satisfies $R_0$, no extinction ($4\times$
+Z3 UNSAT for all $y\in\R^4$), and no stationary equilibrium ($15/15$ Z3
+UNSAT), while Theorem~\ref{thm:sp33-ext} closes it immediately.
+(ii)~Under negative collisions, no extinction, no stationary equilibrium,
+$R_0$, and uniformly bounded continuous drift, \textup{\texttt{(BE)}} is
+\emph{not} automatic: two explicit rational four-player tables---on
+class~$660$ (Lyapunov $V(X)=\min(X_0,X_2)+\min(X_1,X_3)$, $291$ Bernstein
+nodes, Z3 $\mathrm{NE}(0)=\{0\}$) and on class~$625$ with $\deg(-M)=+1$
+(Lyapunov $W(X)=|2X_2-X_3|$, $637$ Bernstein nodes, Z3
+$\mathrm{NE}(0,0,0,1)=\{0\}$)---admit unique locally contracting
+finite-hazard backward Nash orbits governed by
+$a'=D_{JJ}B_{JJ}^{-1}a+O(\|a\|^2)$ ($a_t\le(6/11)^ta_0$ and
+$\|a^t\|_\infty\le0.12^t\|a^0\|_\infty$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), if $\prod_t d_i(q^t)>0$, then $q^t_{-i}\to0$: a subsequence
+with $q^t_i\to0$ yields $0\in\mathrm{NE}(y^*)$ for $y^*\in K_-$,
+impossible; while $\liminf q^t_i>0$ drives $y^t_j\to M_{ji}$ for $j\ne i$,
+passing $Q_j\le C_j+d_j y_j$ to $q^*_i r_j(\{i,j\})\le M_{ji}$,
+contradicting the two hypotheses. In part~(2), evaluating $e_j$ at
+$y=g\le0$ gives a strict blocker $B_{kj}<0$; maximizing lone-actor odds
+$x$ along $y_i+xB_{ij}\ge0$ hits a blocker $k$ with output
+$F_k=\bar p r_k(\{j,k\})\le-\delta\bar p<0$, giving
+$m(y^{t+1})\ge\delta\|q^t\|_\infty$, and the depth-retention step
+$\delta m(y^t)\le L m(y^{t+1})$ is machine-verified in Lean~4.14.0. For
+(2b), comparing $q^t$ with $q^t_j e_j$ on blocker~$k$ yields
+$y_k^{t+1}-y_k^t\le -|M_{kj}|q^t_j+C''(1-d_j(q^t))$, bounding
+$\sum q^t_j$ linearly by $\sum h_j(q^t)$. For (2c), finite hazard gives
+$y^t\to z\in\partial Q_+$ and localization $\supp(q^t)\subseteq J$;
+$|J|=1$ forces $y^t\in Q_+$, while $|J|=2$ forces both $a,b\in J$ active
+with unique small regular equilibrium of determinant $-B_{ab}B_{ba}<0$
+(index $-1$), forcing a macroscopic equilibrium of index sum $+2$ outside
+a fixed neighborhood of~$0$, contradicting $q^t\to0$. Part~(3) is
+independently verified by exact algebra, native Z3 \texttt{QF\_NRA}, and
+exact Bernstein subdivision in \texttt{verify\_\allowbreak wave14\_\allowbreak
+kaltsit8\_\allowbreak 10.py}.
+\end{proof}
+
+\begin{theorem}[Kal'tsit Theorem IX: Six-way class~660 separation and 60D
+period-$6$ negative-cut ball]\label{thm:kaltsit-9}
+\leavevmode
+\begin{enumerate}
+\item \emph{Universal failure of subgame lifting on strict class~$660$.}
+No game with strict class~$660$ singleton signs (arbitrary magnitudes and
+collisions) satisfies Theorem~\ref{thm:subgame-lift}.
+\item \emph{60-dimensional open ball \textup{\texttt{TRUE\_SUPER660}}.}
+Varying all $60$ non-solo entries of the explicit centered rational class
+$660$ table \textup{\texttt{TRUE\_SUPER660}} (certified in
+\textup{\texttt{verify\_\allowbreak wave14\_\allowbreak kaltsit9\_\allowbreak
+code660.py}}) within radius $\varepsilon=10^{-9}$ preserves
+simultaneously throughout the entire $60$-dimensional ball: (a)~strict
+class~$660$ signs ($R_0$, $\deg(-M)=+1$, zero switch arcs), zero
+extinction ($4\times$ Z3 \textup{\texttt{QF\_NRA}} UNSAT), zero
+stationary equilibrium ($713$ exact interval Bernstein nodes), and
+failure of Theorem~\ref{thm:subgame-lift}, Condition~(A), acyclic bonuses,
+static SP3.3, \emph{every} Wave~8B polyhedral half-space, every
+$Q_+\to Q_+$ simultaneous Nash jump, every $1$-jump plus drift hybrid
+cycle (Theorem~\ref{thm:kaltsit-3}), and \emph{all three} complementary
+alternating-pair cycles ($01\mid23$, $02\mid13$, $03\mid12$) even in
+negative-cut ($6\times$ native Z3 \textup{\texttt{QF\_NRA}} UNSAT); and
+(b)~unconditional $d_*(\Gamma)=0$ via a unique super-contractive
+period-$6$ multi-support negative-cut limit cycle
+$(0,1,2,3)\to(2,3)\to(0,1,2,3)\to(2,3)\to(1,3)\to(0,1,2)$ with player~$2$
+strictly negative at every cut ($\le-0.02387$) and one-period opponent
+survival $\le0.12051<1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), every column of a strict class~$660$ matrix has two negative
+entries and one positive partner, so every nonempty proper subset
+$S\subsetneq\{0,1,2,3\}$ (all $14$ subsets) has an outsider $j\notin S$
+and $i\in S$ with $M_{ji}<0=s_j$. In part~(2),
+\texttt{verify\_\allowbreak wave14\_\allowbreak kaltsit9\_\allowbreak
+code660.py} certifies all exclusions across the $60$-dimensional ball
+(including $4$ extinction UNSATs, $713$ interval Bernstein nodes, regular
+positive-index pair~$03$ dominating $r(N)$, strict negative collision
+margins defeating all $Q_+\to Q_+$ jumps, and $6$ alternating-pair
+UNSATs) together with exact $17$-variable forward-mode rational interval
+Newton--Kantorovich contraction ($\Delta=10^{-5}$,
+$\|Lf(v_*,P)\|_\infty\le4.48\cdot10^{-9}<\Delta/4$,
+$\|I-LD_vf\|_\infty\le0.011<1/4$, all $7$ waiting slacks $\ge0.113$)
+certifying the period-$6$ negative-cut cycle; a companion table
+\textup{\texttt{ExpA\_660}} ($681$ Bernstein nodes) further gives a
+disjoint-row analytic obstruction to all three alternating pairs even with
+arbitrary time-varying probabilities.
+\end{proof}

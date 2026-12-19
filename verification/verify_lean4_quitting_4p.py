@@ -65,6 +65,8 @@ def main():
         "kaltsit_theorem_III_hybrid_cycle_contraction",
         "kaltsit_theorem_VI_conical_ray_cubic_obstruction",
         "kaltsit_theorem_VII_negative_region_viability_bound",
+        "kaltsit_theorem_VIII_maximal_activity_depth",
+        "kaltsit_theorem_X_product_rule_regret_bound",
     ]
     for name in expected:
         if f"'Quitting4P.{name}'" not in out:

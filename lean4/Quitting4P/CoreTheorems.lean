@@ -1921,6 +1921,53 @@ theorem kaltsit_theorem_VII_negative_region_viability_bound
     rw [h4] at h3
     exact OrderedField.le_trans (OrderedField.le_trans h1 h2) h3
 
+/- =========================================================================
+   THEOREM 27 (Kal'tsit Theorem VIII — Wave 14 Maximal-Activity Depth Retention):
+   Under negative collisions and maximal-activity selection, m(y^t) <= L * q_t
+   and delta * q_t <= m(y^{t+1}) with 0 <= delta and 0 <= L imply
+     delta * m(y^t) <= L * m(y^{t+1}).
+   ========================================================================= -/
+theorem kaltsit_theorem_VIII_maximal_activity_depth
+    (m_t m_next q_t delta L : K)
+    (hdelta0 : 𝟎 ≤ delta)
+    (hL0 : 𝟎 ≤ L)
+    (hm_hi : m_t ≤ L * q_t)
+    (hm_lo : delta * q_t ≤ m_next) :
+    delta * m_t ≤ L * m_next := by
+  have h1 : delta * m_t ≤ delta * (L * q_t) := mul_le_mul_of_nonneg_left hm_hi hdelta0
+  have h2 : L * (delta * q_t) ≤ L * m_next := mul_le_mul_of_nonneg_left hm_lo hL0
+  have hcomm : delta * (L * q_t) = L * (delta * q_t) := by
+    rw [← OrderedField.mul_assoc, OrderedField.mul_comm delta L, OrderedField.mul_assoc]
+  rw [hcomm] at h1
+  exact OrderedField.le_trans h1 h2
+
+/- =========================================================================
+   THEOREM 28 (Kal'tsit Theorem X — Wave 14 Product-Rule Regret Lower Bound):
+   For any solo-attempt ordering of two mutually negative macroscopic actors
+   with A >= 0, B >= 0, A + B = z1 * z2, 0 <= mu <= b, mu <= c,
+   b * A <= R1 <= Rmax, c * B <= R2 <= Rmax:
+     mu * (z1 * z2) <= (1 + 1) * Rmax.
+   ========================================================================= -/
+theorem kaltsit_theorem_X_product_rule_regret_bound
+    (A B z1 z2 mu b c R1 R2 Rmax : K)
+    (hA0 : 𝟎 ≤ A) (hB0 : 𝟎 ≤ B)
+    (hsum : A + B = z1 * z2)
+    (hmb : mu ≤ b) (hmc : mu ≤ c)
+    (hR1 : b * A ≤ R1) (hR2 : c * B ≤ R2)
+    (h1m : R1 ≤ Rmax) (h2m : R2 ≤ Rmax) :
+    mu * (z1 * z2) ≤ (𝟏 + 𝟏) * Rmax := by
+  have hmA : mu * A ≤ b * A := mul_le_mul_of_nonneg_right hmb hA0
+  have hmB : mu * B ≤ c * B := mul_le_mul_of_nonneg_right hmc hB0
+  have h1 : mu * A ≤ Rmax := OrderedField.le_trans (OrderedField.le_trans hmA hR1) h1m
+  have h2 : mu * B ≤ Rmax := OrderedField.le_trans (OrderedField.le_trans hmB hR2) h2m
+  have h12 : mu * A + mu * B ≤ Rmax + Rmax := add_le_add h1 h2
+  have hlhs : mu * (z1 * z2) = mu * A + mu * B := by
+    rw [← hsum, OrderedField.left_distrib]
+  have hrhs : (𝟏 + 𝟏) * Rmax = Rmax + Rmax := by
+    rw [right_distrib, one_mul]
+  rw [hlhs, hrhs]
+  exact h12
+
 end OrderedFieldLemmas
 
 -- Axiom audit: confirm zero `sorry` and zero non-standard axioms!
@@ -1950,5 +1997,7 @@ end OrderedFieldLemmas
 #print axioms kaltsit_theorem_III_hybrid_cycle_contraction
 #print axioms kaltsit_theorem_VI_conical_ray_cubic_obstruction
 #print axioms kaltsit_theorem_VII_negative_region_viability_bound
+#print axioms kaltsit_theorem_VIII_maximal_activity_depth
+#print axioms kaltsit_theorem_X_product_rule_regret_bound
 
 end Quitting4P

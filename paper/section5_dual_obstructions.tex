@@ -936,3 +936,79 @@ and strict-$660$ triple signs is certified in
 parts~(1) and~(2) shows that on these $13$ classes, arbitrarily long
 low-seam LCP chains cannot avoid simultaneous macroscopic actor weights.
 \end{proof}
+
+\begin{theorem}[Kal'tsit Theorem X: Complete $k$-macroscopic-weight LCP
+solo-interleaving characterization and sharp product-rule regret
+obstruction]\label{thm:kaltsit-10}
+Under the solo-centered $R_0$ setting of Theorem~\ref{thm:kaltsit-2},
+consider a single LCP macro-step $w=z_0y+\sum_{j\in S}z_jM_j$ with active
+set $S$ ($|S|=k\ge2$), $z_j>0$ ($j\in S$), $z_0+\sum_{j\in S}z_j=1$,
+$w,y\ge0$, and $w_S=0$ (note $z_0>0$ by $R_0$). Set $A=M_{\cdot,S}$,
+$B=M_{S,S}$, and $F(a)=w-Aa$ for $a\in\prod_{j\in S}[0,z_j]$.
+\begin{enumerate}
+\item \emph{Exact complementary-path and grid-reachability equivalence.}
+The macro-step admits a fine-mesh ($\max_\ell q_\ell\to0$) independent
+solo-attempt word realization with vanishing unilateral regret against
+terminal continuation~$y$ (valid for \emph{arbitrary} multi-player
+collision payoffs) if and only if there exists a coordinatewise
+nondecreasing continuous path $a:[0,\sum z_j]\to\prod_{j\in S}[0,z_j]$
+from $0$ to $z$ obeying
+\[
+ Aa(s)\le w,\qquad
+ (-Ba(s))_j\,da_j(s)=0\quad(\forall j\in S),
+\]
+equivalently reachability of~$z$ from~$0$ in the finite directed grid
+graphs $\mathcal{G}_m$ ($F\ge-C/m$, $|F_j|\le C/m$ on $j$-edges) for
+arbitrarily large~$m$. In particular: if $B=B^\top$, realizability holds
+iff $Bz=0$ ($y_S=0$); if $B\le0$, every entry $B_{ij}<0$ imposes a strict
+precedence $i\to j$ (any directed cycle is impossible).
+\item \emph{Global chain conversion and necessity of terminal control.}
+For any sequence of finite LCP chains whose macro-steps each admit a
+complementary path, with seam error $E=\sum_{t<T}\|y_t-w_{t+1}\|_\infty\to0$
+and terminal control $P\|y_T-g\|_\infty\to0$ ($P=\prod_{t=1}^T z_{0t}$),
+concatenated solo-attempt words achieve
+$\max_i\operatorname{Reg}_i\le\varepsilon+2E+P\|y_T-g\|_\infty\to0$ and
+$d_*(\Gamma)=0$ for arbitrary collision payoffs. Without terminal
+control, $R_0$ and divergent weight do not suffice (e.g.\ $M_{ij}=-1$,
+$z_{0t}=z_{1t}=1/2$, $y_T\sim 2^T$ yields $P\|y_T-g\|_\infty=1$).
+\item \emph{Complete two-actor sign classification and sharp product-rule
+obstruction.} When $S=\{1,2\}$, admissibility forces $M_{12}\le0$ and
+$M_{21}\le0$:
+\begin{enumerate}
+\item[(a)] if $M_{12}=M_{21}=0$, the straight line $a(s)=sz$ always works;
+\item[(b)] if $M_{12}<0=M_{21}$, player~$1$ must finish first and
+realizability holds iff the corner $w-z_1M_1\ge0$ (verified by an explicit
+four-player $R_0$ obstruction with $U_3(1/4,0)=-1/3<0$ and feasible
+shifted variant with $U_3=0$);
+\item[(c)] if $M_{12}<0$ and $M_{21}<0$, \emph{every} finite solo-attempt
+word implementing $(z_1,z_2)$ (arbitrary ordering, arbitrary mesh,
+arbitrary collisions) obeys the sharp product-rule regret lower bound
+\[
+ \max_{i\in\{1,2\}}\operatorname{Reg}_i
+ \ge\frac12\min\{|M_{12}|,|M_{21}|\}\,z_1z_2>0,
+\]
+even when $U(a)\ge0$ throughout $[0,z_1]\times[0,z_2]$ (attained on a
+three-player $R_0$ step with $\max_i\operatorname{Reg}_i\ge1/32$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In part~(1), for sufficiency, grid edges of length $h_\ell$ with
+$q_\ell=h_\ell/D(a^\ell)$ give exact compliance~$w$ and deviation regret
+$\le R\max_\ell q_\ell+\delta/z_0^2\to0$ regardless of collisions; for
+necessity, vanishing regret forces $F\ge0$ (via solo quitting at any
+negative cut) and $\int U_i(a)^+da_i=0$ (via omitting own quitting
+attempts whenever $V_{\ell+1,i}>0$), while grid reachability is
+equivalent to a continuous path by threshold crossing and
+Arzel\`a--Ascoli. Part~(2) follows from nonexpansiveness of compliance
+and best-response operators across seams plus replacing $y_T\ge0$ by
+$g=-\ones$. In part~(3), $0=w_1=z_0y_1+z_2M_{12}$ forces $M_{12}\le0$ and
+similarly $M_{21}\le0$; for $M_{12},M_{21}<0$, omitting all own quitting
+attempts yields $\operatorname{Reg}_1\ge|M_{12}|\sum_{\ell:j_\ell=1}h_\ell a_2^\ell$
+and $\operatorname{Reg}_2\ge|M_{21}|\sum_{\ell:j_\ell=2}h_\ell a_1^\ell$,
+whose two sums add exactly to $z_1z_2$, giving
+$2\max_i\operatorname{Reg}_i\ge\min\{|M_{12}|,|M_{21}|\}z_1z_2$
+(machine-verified with zero axioms in Lean~4.14.0; all three explicit
+examples are checked in \texttt{verify\_\allowbreak wave14\_\allowbreak
+kaltsit8\_\allowbreak 10.py}).
+\end{proof}
